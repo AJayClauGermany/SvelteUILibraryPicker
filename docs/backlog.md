@@ -146,6 +146,12 @@ the command can't tell you.
   Sveltestrap 7.1.0 `Input type="select"` renders nothing with `multiple`; Bootstrap Svelte's
   Tooltip doc comment says `placement` defaults to `'right'` but the source sets no default.
 
+## Contributing without git
+
+- **Web editor with Sveltia CMS.** Researched, not started: three blockers (data format, an OAuth
+  server, linking PRs to issues, the last already handled by `contributions.yml`) and a suggested
+  order of issues are in [web-editor.md](web-editor.md).
+
 ## Judgement calls worth a second look
 
 From the 2026-11-04 pass, when most docs hosts were blocked and facts were checked against npm and
