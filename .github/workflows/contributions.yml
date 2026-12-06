@@ -104,7 +104,13 @@ jobs:
           git push --force origin "$BRANCH"
           open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=${GITHUB_REPOSITORY_OWNER}:$BRANCH" --jq length)
           if [ "$open" = 0 ]; then
-            gh api "repos/$GITHUB_REPOSITORY/pulls" -f title='Update contributors' -f head="$BRANCH" \
+            # Needs "Allow GitHub Actions to create and approve pull requests" (repository and, if
+            # set there, organization Settings > Actions). Without it, link to the branch instead.
+            if ! gh api "repos/$GITHUB_REPOSITORY/pulls" -f title='Update contributors' -f head="$BRANCH" \
               -f base="$GITHUB_REF_NAME" \
-              -f body='Weekly update of CONTRIBUTORS.md from merged pull requests and issues closed as completed (scripts/contributions.js). Merge when convenient; the next run rebuilds the branch from the default branch.' > /dev/null
+              -f body='Weekly update of CONTRIBUTORS.md from merged pull requests and issues closed as completed (scripts/contributions.js). Merge when convenient; the next run rebuilds the branch from the default branch.' > /dev/null; then
+              url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$GITHUB_REF_NAME...$BRANCH?expand=1"
+              echo "::warning title=Pull request not created::Actions may not create pull requests in this repository. Open it from $url"
+              echo "Contributors updated on \`$BRANCH\`. [Open the pull request]($url) (Actions aren't allowed to create it here)." >> "$GITHUB_STEP_SUMMARY"
+            fi
           fi

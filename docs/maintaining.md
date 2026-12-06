@@ -68,8 +68,9 @@ so contributors don't have to wait for a maintainer:
 - **Credit.** Every Monday, `.github/contributors.json` and `CONTRIBUTORS.md` are updated from
   merged PRs and issues closed as completed, reading only what changed since the last update. The
   result goes to the `automation/contributors` branch with a PR to merge when convenient. This
-  needs "Allow GitHub Actions to create and approve pull requests" (Settings, Actions, General);
-  without it the branch is still pushed and you can open the PR yourself. Run it now from the
+  needs "Allow GitHub Actions to create and approve pull requests" (Settings, Actions, General; in
+  an organization, an owner must allow it in the organization's Actions settings first). Without
+  it the branch is still pushed, and the run's summary links to open the PR yourself. Run it now from the
   Actions tab ("Run workflow" also runs the stale-claim check).
 
 For a sudden wave of spam, GitHub's temporary interaction limits (repository Settings, Moderation
