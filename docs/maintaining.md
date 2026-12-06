@@ -50,9 +50,40 @@ access), PRs by owners, members and collaborators, and PRs that carry
 PR is edited or labelled; after you label the *issue*, re-run the check from the PR's Checks tab.
 It is not a required check unless you make it one in branch protection.
 
+The [Contributions workflow](../.github/workflows/contributions.yml) (logic in
+`scripts/contributions.js`, rules in its `LIMITS` and `CLAIM_DAYS`) runs the rest of the process,
+so contributors don't have to wait for a maintainer:
+
+- **Claims.** `/take` on an open, unassigned `pr-allowed` issue assigns the commenter; `/release`
+  unassigns them. First-time contributors (anyone whose `author_association` isn't `CONTRIBUTOR`,
+  i.e. without a commit in the repo) can hold one claim, returning contributors two. A daily run
+  releases `/take` claims older than 7 days with no open PR from the claimer that links the issue.
+  Assignments you make by hand are never released, and maintainers have no limits.
+- **Limits.** A new PR or issue that gives an outside author more than their limit (PRs: 1 for
+  first-timers, 2 after; issues: 3) is closed with a comment. Bots and "Maintainer request" issues
+  are exempt. It only runs on *opened*, so reopening a closed item lets it through.
+- **Linking.** A new PR whose author holds exactly one claim gets `Closes #<n>` in its description.
+  The "Linked issue" check also accepts a PR whose author holds a claim, since a workflow's edit
+  doesn't re-run it.
+- **Credit.** Every Monday, `.github/contributors.json` and `CONTRIBUTORS.md` are updated from
+  merged PRs and issues closed as completed, reading only what changed since the last update. The
+  result goes to the `automation/contributors` branch with a PR to merge when convenient. This
+  needs "Allow GitHub Actions to create and approve pull requests" (Settings, Actions, General; in
+  an organization, an owner must allow it in the organization's Actions settings first). Without
+  it the branch is still pushed, and the run's summary links to open the PR yourself. Run it now from the
+  Actions tab ("Run workflow" also runs the stale-claim check).
+
+For a sudden wave of spam, GitHub's temporary interaction limits (repository Settings, Moderation
+options) restrict who can open issues and PRs for up to six months.
+
+Move open-ended issues (questions, ideas, "should we...") to Discussions with "Convert to
+discussion" in the issue's sidebar, and open an issue from a discussion once it has a concrete,
+one-PR outcome.
+
 The weekly health workflow creates the labels this process uses (`pr-allowed`,
-`good first issue`, `help wanted`, `site`, `data-health`); the issue templates also set
-`library-request`, `data` and `maintainer-request`.
+`good first issue`, `help wanted`, `site`, `data-health`, and `library-request`, `data` and
+`maintainer-request`, which the issue forms set). A form only applies labels that already exist, so
+run the workflow once by hand on a new fork or repository.
 
 ## The weekly routine
 
@@ -115,6 +146,10 @@ and check commands you need next. Add `--dry-run` to see the file first.
 | Every PR | `pnpm changes` in the job summary, with a warning when it touches more than one entry | [ci.yml](../.github/workflows/ci.yml) |
 | Every push to `main` | Build and deploy to GitHub Pages | [deploy.yml](../.github/workflows/deploy.yml) |
 | Every PR (opened, edited, labelled) | Links an issue labelled `pr-allowed`, unless a maintainer opened it | [pr-scope.yml](../.github/workflows/pr-scope.yml) |
+| Every `/take` or `/release` comment on an issue | Claims or releases the issue | [contributions.yml](../.github/workflows/contributions.yml) |
+| Every new PR or issue | Closes it if its outside author is over the limit; links a new PR to its author's claimed issue | [contributions.yml](../.github/workflows/contributions.yml) |
+| Daily | Releases `/take` claims older than 7 days without a PR | [contributions.yml](../.github/workflows/contributions.yml) |
+| Mondays, or by hand | Updates `CONTRIBUTORS.md` on the `automation/contributors` branch, with a PR | [contributions.yml](../.github/workflows/contributions.yml) |
 | Mondays, or by hand | `check:updates`, `check:links`, `status` into the `data-health` issue, a link to the issues waiting for triage, and the process labels | [health.yml](../.github/workflows/health.yml) |
 
 ## Where to change what

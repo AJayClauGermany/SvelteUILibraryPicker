@@ -2,6 +2,10 @@ name: Site bug or idea
 description: Something on the site is broken, confusing, or could work better.
 labels: [site]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        No git needed: a maintainer or another contributor can turn a clear issue into the change. One bug or idea per issue, please, with a source we can open. Not sure what the change should be yet? Start a [discussion](https://github.com/AJayClauGermany/SvelteUILibraryPicker/discussions) instead.
   - type: dropdown
     id: type
     attributes:
