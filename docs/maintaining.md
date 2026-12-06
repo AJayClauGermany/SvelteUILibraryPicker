@@ -80,8 +80,9 @@ discussion" in the issue's sidebar, and open an issue from a discussion once it 
 one-PR outcome.
 
 The weekly health workflow creates the labels this process uses (`pr-allowed`,
-`good first issue`, `help wanted`, `site`, `data-health`); the issue templates also set
-`library-request`, `data` and `maintainer-request`.
+`good first issue`, `help wanted`, `site`, `data-health`, and `library-request`, `data` and
+`maintainer-request`, which the issue forms set). A form only applies labels that already exist, so
+run the workflow once by hand on a new fork or repository.
 
 ## The weekly routine
 

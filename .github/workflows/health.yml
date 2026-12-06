@@ -69,6 +69,11 @@ jobs:
           gh label create "good first issue" --color 7057FF --description "Small and well defined; good for a first PR" --force
           gh label create "help wanted" --color 008672 --description "Ready for a contributor to pick up" --force
           gh label create site --color C5DEF5 --description "Site bug or improvement" --force
+          # Set by the issue forms; a form only applies labels that already exist. maintainer-request
+          # also exempts an issue from the per-person limit (contributions.yml).
+          gh label create maintainer-request --color D93F0B --description "From a maintainer of a listed library; prioritised" --force
+          gh label create library-request --color BFD4F2 --description "Suggests a library to list" --force
+          gh label create data --color FBCA04 --description "Data correction" --force
           number=$(gh issue list --label data-health --state open --json number --jq '.[0].number')
           if [ -n "$number" ]; then
             gh issue edit "$number" --body-file body.md
