@@ -80,3 +80,13 @@ that says what changed since the decision was made. Open work lives in [backlog.
   checks the sources and answers review comments; PRs opened by an agent on its own are closed.
   Sweeping updates are done by maintainers from the weekly `data-health` issue. See
   [CONTRIBUTING.md](../CONTRIBUTING.md).
+- **Issues are actionable, discussions are open-ended** (2026-12-06). An issue is one concrete
+  change that someone (or an agent) can finish in one PR; questions, ideas and direction go to
+  GitHub Discussions until they settle into an issue. Blank issues stay off, and the issue chooser
+  links to Discussions.
+- **Issues are a complete contribution** (2026-12-06). People who don't use git can report a fact
+  with its source through the issue forms; a maintainer or contributor makes the PR.
+- **Open items are capped per contributor** (2026-12-06): 2 open PRs and 3 open issues for anyone
+  outside the maintainers, enforced by
+  [contribution-limits.yml](../.github/workflows/contribution-limits.yml). Volume is the risk
+  once AI tools make writing cheap; a cap keeps review possible without judging who used what.

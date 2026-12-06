@@ -1,6 +1,10 @@
 # Blank issues are off so every issue starts as a concrete, reviewable task.
+# Issues are for one actionable change; open-ended questions and ideas go to Discussions.
 blank_issues_enabled: false
 contact_links:
+  - name: Questions, ideas and open-ended topics
+    url: https://github.com/AJayClauGermany/SvelteUILibraryPicker/discussions
+    about: Not sure what the change should be yet? Start a discussion. Once it's clear, it becomes an issue.
   - name: How to contribute
     url: https://github.com/AJayClauGermany/SvelteUILibraryPicker/blob/main/CONTRIBUTING.md
-    about: How we work (issue first, one change per PR) and how to use AI tools here.
+    about: How we work (issue first, one change per PR), how to help without git, and how to use AI tools here.

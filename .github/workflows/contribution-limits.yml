@@ -1,0 +1,76 @@
+name: Contribution limits
+
+# Keeps the queue reviewable: an outside contributor can have at most MAX_OPEN_PRS pull requests
+# and MAX_OPEN_ISSUES issues open at once. A new one over the limit is closed with a comment that
+# explains why. Owners, members, collaborators and bots are exempt, and so are issues from the
+# "Maintainer request" template. It only runs when an item is opened, so a maintainer can reopen
+# a closed one to let it through.
+# See CONTRIBUTING.md ("Limits") and docs/maintaining.md.
+#
+# pull_request_target runs in the context of the base repository, so the token can comment and
+# close on PRs from forks. This workflow never checks out or runs code from the PR, and user input
+# is only passed through env, never interpolated into the script.
+
+on:
+  pull_request_target:
+    types: [opened]
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+env:
+  MAX_OPEN_PRS: 2
+  MAX_OPEN_ISSUES: 3
+
+jobs:
+  limit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check how many items the author has open
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          IS_PR: ${{ github.event_name == 'pull_request_target' }}
+          NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
+          AUTHOR: ${{ github.event.pull_request.user.login || github.event.issue.user.login }}
+          AUTHOR_TYPE: ${{ github.event.pull_request.user.type || github.event.issue.user.type }}
+          ASSOCIATION: ${{ github.event.pull_request.author_association || github.event.issue.author_association }}
+          LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
+        run: |
+          case "$ASSOCIATION" in
+            OWNER|MEMBER|COLLABORATOR) echo "Opened by a maintainer ($ASSOCIATION): no limit."; exit 0 ;;
+          esac
+          if [ "$AUTHOR_TYPE" = "Bot" ]; then echo "Bot account: no limit."; exit 0; fi
+          if [[ ",$LABELS," == *",maintainer-request,"* ]]; then echo "Maintainer request: no limit."; exit 0; fi
+
+          if [ "$IS_PR" = "true" ]; then max=$MAX_OPEN_PRS; noun="pull requests"; filter='map(select(.pull_request))'
+          else max=$MAX_OPEN_ISSUES; noun="issues"; filter='map(select(.pull_request | not))'; fi
+
+          # The issues endpoint lists both issues and PRs, filtered by creator. (Not the search API:
+          # its index lags, so it can miss the item that triggered this run.)
+          open=0; page=1
+          while :; do
+            gh api -X GET "repos/$REPO/issues" -f state=open -f creator="$AUTHOR" -F per_page=100 -F page=$page > page.json
+            open=$((open + $(jq "$filter | length" page.json)))
+            [ "$(jq length page.json)" -lt 100 ] && break; page=$((page + 1))
+          done
+          echo "$AUTHOR has $open open $noun (limit $max)."
+          if [ "$open" -le "$max" ]; then exit 0; fi
+
+          {
+            echo "Thanks for contributing! To keep reviews manageable, each contributor can have up to $max $noun open at a time, and you currently have $open."
+            echo
+            echo "This one has been closed for now. Please open it again once one of your earlier $noun is merged or closed. If you think this is a mistake, say so here and a maintainer can reopen it."
+            echo
+            echo "See [Limits in CONTRIBUTING.md](${GITHUB_SERVER_URL}/${REPO}/blob/main/CONTRIBUTING.md#limits)."
+          } > comment.md
+          gh api "repos/$REPO/issues/$NUMBER/comments" -F body=@comment.md > /dev/null
+          if [ "$IS_PR" = "true" ]; then
+            gh api -X PATCH "repos/$REPO/pulls/$NUMBER" -f state=closed > /dev/null
+          else
+            gh api -X PATCH "repos/$REPO/issues/$NUMBER" -f state=closed -f state_reason=not_planned > /dev/null
+          fi
+          echo "::notice title=Over the limit::Closed #$NUMBER: $AUTHOR has $open open $noun (limit $max)."

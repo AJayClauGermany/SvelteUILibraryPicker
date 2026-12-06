@@ -5,6 +5,25 @@ library and then go to the official docs. That only works if every fact is check
 change is easy to review, so we favour **small, focused contributions from people who have
 checked their work themselves**.
 
+## No git? You can still help
+
+You don't need to clone the repo or open a pull request to contribute. Spotted a wrong version, a
+broken link or a missing library? [Open an issue](https://github.com/AJayClauGermany/SvelteUILibraryPicker/issues/new/choose):
+the forms ask for what's wrong and a source, and a maintainer or another contributor turns a clear
+issue into the change. A precise issue with a link we can open is a complete contribution.
+
+## Issues or discussions?
+
+- **Issues** are for one concrete, checkable change: this fact is wrong (here's the source), add
+  this library, this page is broken. Someone should be able to pick it up and finish it in one
+  small PR. Issues are also what agents and scripts work from, so they need to be specific.
+- **[Discussions](https://github.com/AJayClauGermany/SvelteUILibraryPicker/discussions)** are for
+  everything still open-ended: questions, ideas, "should the site show X?", how to categorise a
+  component, feedback on direction. When a discussion settles on something actionable, it becomes
+  an issue.
+
+If you're not sure which, start a discussion.
+
 ## How we work
 
 1. **Start from an issue labelled `pr-allowed`.** Open an issue with a template, or pick an
@@ -36,6 +55,14 @@ them.
 A maintainer reviews against the [review checklist](docs/playbooks/review-change.md). You can run
 the same checklist on your own PR before you open it.
 
+### Limits
+
+To keep the queue something a few volunteers can actually review, each contributor can have **up
+to 2 pull requests and 3 issues open at a time**. A new one over the limit is closed automatically
+with a note; open it again once an earlier one is merged or closed. Maintainers and the "Maintainer
+request" template aren't limited. Size is limited by the one-concern rule above: CI shows what a PR
+changes in the data and warns when it touches more than one entry.
+
 ### What we don't merge
 
 - PRs for issues that don't have `pr-allowed` yet (open the issue first and wait for triage).
@@ -51,8 +78,9 @@ the same checklist on your own PR before you open it.
 
 ## Using AI tools
 
-You may use AI tools to help, the same way you would use any other tool. You are still the
-author, so:
+You may use AI tools to help, the same way you would use any other tool. They make it cheap to
+write a lot; reviewing it is still a person's time. The aim is contributions a maintainer can check
+and merge quickly. You are still the author, so:
 
 - **Read every line** of the diff before you open the PR, and be able to explain it.
 - **Check the facts yourself.** Open each docs link and source you are submitting. Agents can

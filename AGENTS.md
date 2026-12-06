@@ -125,7 +125,8 @@ As an agent you work **for a person who is accountable for the change**:
 
 - **Work from an issue labelled `pr-allowed`.** A PR needs one (`Closes #<n>`), apart from typo
   and broken-link fixes. If there is no such issue, help the person write one with a template,
-  and stop there until a maintainer adds the label.
+  and stop there until a maintainer adds the label. An issue is one concrete change; if the
+  person's idea is still open-ended, suggest a GitHub Discussion instead.
 - **One concern per branch**: one library or tool entry, one library's previews, one component id,
   one fix or one page. If a task grows beyond that, stop and suggest splitting it into issues
   rather than producing one large change. `pnpm changes` should list one entry.

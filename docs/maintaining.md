@@ -50,6 +50,17 @@ access), PRs by owners, members and collaborators, and PRs that carry
 PR is edited or labelled; after you label the *issue*, re-run the check from the PR's Checks tab.
 It is not a required check unless you make it one in branch protection.
 
+The "Contribution limits" check (`.github/workflows/contribution-limits.yml`) closes a new PR or
+issue that would give its author more than 2 open PRs or 3 open issues, with a comment explaining
+why. Owners, members, collaborators, bots and "Maintainer request" issues are exempt. It only runs
+on *opened*, so reopening a closed item lets it through. Change the numbers in the workflow's
+`env`. For a sudden wave of spam, GitHub's temporary interaction limits (repository Settings,
+Moderation options) restrict who can open issues and PRs for up to six months.
+
+Move open-ended issues (questions, ideas, "should we...") to Discussions with "Convert to
+discussion" in the issue's sidebar, and open an issue from a discussion once it has a concrete,
+one-PR outcome.
+
 The weekly health workflow creates the labels this process uses (`pr-allowed`,
 `good first issue`, `help wanted`, `site`, `data-health`); the issue templates also set
 `library-request`, `data` and `maintainer-request`.
@@ -115,6 +126,7 @@ and check commands you need next. Add `--dry-run` to see the file first.
 | Every PR | `pnpm changes` in the job summary, with a warning when it touches more than one entry | [ci.yml](../.github/workflows/ci.yml) |
 | Every push to `main` | Build and deploy to GitHub Pages | [deploy.yml](../.github/workflows/deploy.yml) |
 | Every PR (opened, edited, labelled) | Links an issue labelled `pr-allowed`, unless a maintainer opened it | [pr-scope.yml](../.github/workflows/pr-scope.yml) |
+| Every new PR or issue | Closes it if it would give an outside author more than 2 open PRs or 3 open issues | [contribution-limits.yml](../.github/workflows/contribution-limits.yml) |
 | Mondays, or by hand | `check:updates`, `check:links`, `status` into the `data-health` issue, a link to the issues waiting for triage, and the process labels | [health.yml](../.github/workflows/health.yml) |
 
 ## Where to change what

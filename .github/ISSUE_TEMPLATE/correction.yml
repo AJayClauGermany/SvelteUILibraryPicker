@@ -2,6 +2,10 @@ name: Data correction
 description: Something about a library is wrong or out of date.
 labels: [data]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        No git needed: a maintainer or another contributor can turn a clear issue into the change. One entry per issue, please, with a source we can open. Not sure what the change should be yet? Start a [discussion](https://github.com/AJayClauGermany/SvelteUILibraryPicker/discussions) instead.
   - type: input
     id: library
     attributes:
@@ -21,6 +25,11 @@ body:
       description: Official docs page, repo file, npm, changelog…
     validations:
       required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested change (optional)
+      description: The corrected value or wording, if you have it. Whoever makes the PR can use it as is.
   - type: checkboxes
     id: pr
     attributes:

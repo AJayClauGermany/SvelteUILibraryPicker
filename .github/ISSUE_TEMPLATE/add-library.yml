@@ -2,6 +2,10 @@ name: Add a library
 description: Suggest a Svelte UI library to list.
 labels: [library-request]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        No git needed: a maintainer or another contributor can turn a clear issue into the change. One library per issue, please, with a source we can open. Not sure what the change should be yet? Start a [discussion](https://github.com/AJayClauGermany/SvelteUILibraryPicker/discussions) instead.
   - type: input
     id: name
     attributes:
