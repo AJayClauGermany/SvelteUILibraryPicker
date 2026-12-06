@@ -28,9 +28,9 @@ If you're not sure which, start a discussion.
 
 1. **Start from an issue labelled `pr-allowed`.** Open an issue with a template, or pick an
    existing one. Maintainers triage new issues every week and add `pr-allowed` to the ones that are
-   ready for a PR (`good first issue` and `help wanted` mark the easier ones). Wait for the label
-   before you open a PR, and comment on the issue to say you're taking it. Typo and broken-link
-   fixes can go straight to a PR.
+   ready for a PR (`good first issue` and `help wanted` mark the easier ones). Wait for the label,
+   then [claim the issue](#claiming-an-issue) with a `/take` comment before you start. Typo and
+   broken-link fixes can go straight to a PR.
 2. **One concern per PR.** One library or tool entry, one preview set (one library), one new
    component id, one bug fix or one page.
 3. **Report what's out of scope, don't fix it.** If you find something else on the way (two docs
@@ -55,13 +55,41 @@ them.
 A maintainer reviews against the [review checklist](docs/playbooks/review-change.md). You can run
 the same checklist on your own PR before you open it.
 
+### Claiming an issue
+
+Comment **`/take`** on an issue labelled `pr-allowed` that nobody is assigned to. A bot assigns
+it to you, so everyone can see it's being worked on, and replies with your deadline.
+
+- **You have 7 days to open a pull request.** After that the claim is released automatically so
+  someone else can pick it up; you can `/take` it again if it's still free. Once your PR is open
+  there's no deadline.
+- **Your PR is linked for you.** If you've claimed one issue, `Closes #<n>` is added to your PR's
+  description when you open it.
+- **Changed your mind?** Comment **`/release`**. No explanation needed.
+- **One at a time to start.** Until your first pull request is merged, you can claim one issue at
+  a time. After that, two.
+
+Don't let an AI agent claim issues for you: claim what you will actually work on and review.
+
 ### Limits
 
-To keep the queue something a few volunteers can actually review, each contributor can have **up
-to 2 pull requests and 3 issues open at a time**. A new one over the limit is closed automatically
-with a note; open it again once an earlier one is merged or closed. Maintainers and the "Maintainer
-request" template aren't limited. Size is limited by the one-concern rule above: CI shows what a PR
-changes in the data and warns when it touches more than one entry.
+To keep the queue something a few volunteers can actually review:
+
+| | First-time contributors | After your first merged PR |
+| --- | --- | --- |
+| Claimed issues | 1 | 2 |
+| Open pull requests | 1 | 2 |
+| Open issues | 3 | 3 |
+
+A new PR or issue over the limit is closed automatically with a note; open it again once an
+earlier one is merged or closed. Maintainers and the "Maintainer request" template aren't limited.
+Size is limited by the one-concern rule above: CI shows what a PR changes in the data and warns
+when it touches more than one entry.
+
+### Credit
+
+[CONTRIBUTORS.md](CONTRIBUTORS.md) updates itself every week. A merged pull request counts, and so
+does an issue you opened that was closed as completed. There's nothing to sign up for.
 
 ### What we don't merge
 

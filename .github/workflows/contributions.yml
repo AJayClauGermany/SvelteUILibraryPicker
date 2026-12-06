@@ -1,0 +1,110 @@
+name: Contributions
+
+# Keeps contributing self-service and the queue reviewable (CONTRIBUTING.md, docs/maintaining.md).
+# The logic lives in scripts/contributions.js; each job only does a sparse checkout of that file.
+#
+# - /take and /release comments claim or release an issue labelled pr-allowed. First-time
+#   contributors can claim one issue at a time, returning contributors two, maintainers any.
+# - New PRs and issues over the per-person limit are closed with a comment. A new PR from someone
+#   with one claimed issue gets "Closes #<n>" added to its description.
+# - Daily: claims made with /take are released after 7 days without a pull request.
+# - Weekly: CONTRIBUTORS.md is updated from merged PRs and issues closed as completed, on the
+#   automation/contributors branch, with a PR for a maintainer to merge.
+#
+# pull_request_target runs with the base repository's code and token, so it can comment on and
+# edit PRs from forks. Nothing from the PR is checked out or run; event data is read from the
+# event file by the script, never interpolated into a shell command.
+
+on:
+  issue_comment:
+    types: [created]
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened]
+  schedule:
+    - cron: '17 4 * * *' # daily: release stale claims
+    - cron: '43 4 * * 1' # Mondays: update contributors
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  event:
+    # Skip runner start-up for ordinary comments: only comments that start with a command.
+    if: >-
+      github.event_name == 'issues' || github.event_name == 'pull_request_target' ||
+      (github.event_name == 'issue_comment' && !github.event.issue.pull_request &&
+       startsWith(github.event.comment.body, '/'))
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: write
+    # One run at a time per person, so parallel /take comments can't get past the claim limit.
+    concurrency:
+      group: contributions-${{ github.event.comment.user.login || github.event.pull_request.user.login || github.event.issue.user.login }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/contributions.js
+          sparse-checkout-cone-mode: false
+      - name: Handle the event
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          COMMAND: ${{ github.event_name == 'issue_comment' && 'comment' || github.event_name == 'issues' && 'issue-opened' || 'pr-opened' }}
+        run: node scripts/contributions.js "$COMMAND"
+
+  stale-claims:
+    if: github.event.schedule == '17 4 * * *' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/contributions.js
+          sparse-checkout-cone-mode: false
+      - name: Release claims older than 7 days without a pull request
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/contributions.js stale
+
+  contributors:
+    if: github.event.schedule == '43 4 * * 1' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/contributions.js
+            .github/contributors.json
+            CONTRIBUTORS.md
+          sparse-checkout-cone-mode: false
+      - name: Update the contributors list
+        id: update
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/contributions.js contributors
+      - name: Open or update the pull request
+        if: steps.update.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: automation/contributors
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -B "$BRANCH"
+          git add .github/contributors.json CONTRIBUTORS.md
+          git commit -m 'Update contributors'
+          git push --force origin "$BRANCH"
+          open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=${GITHUB_REPOSITORY_OWNER}:$BRANCH" --jq length)
+          if [ "$open" = 0 ]; then
+            gh api "repos/$GITHUB_REPOSITORY/pulls" -f title='Update contributors' -f head="$BRANCH" \
+              -f base="$GITHUB_REF_NAME" \
+              -f body='Weekly update of CONTRIBUTORS.md from merged pull requests and issues closed as completed (scripts/contributions.js). Merge when convenient; the next run rebuilds the branch from the default branch.' > /dev/null
+          fi

@@ -72,7 +72,8 @@ We welcome small, focused contributions from people who check their own work: on
 preview set or fix per PR, starting from an issue that maintainers have labelled `pr-allowed`. AI
 tools are fine to use, but a person reads the diff, checks the sources and answers review comments.
 
-- Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+- Start with [CONTRIBUTING.md](CONTRIBUTING.md). Comment `/take` on an issue labelled
+  `pr-allowed` to claim it. Everyone who has helped: [CONTRIBUTORS.md](CONTRIBUTORS.md).
 - Agents (and the people driving them): [AGENTS.md](AGENTS.md). Claude Code, Gemini CLI and Copilot
   have small pointer files (`CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`), and
   Claude Code gets project skills in `.claude/skills/`.

@@ -86,7 +86,15 @@ that says what changed since the decision was made. Open work lives in [backlog.
   links to Discussions.
 - **Issues are a complete contribution** (2026-12-06). People who don't use git can report a fact
   with its source through the issue forms; a maintainer or contributor makes the PR.
-- **Open items are capped per contributor** (2026-12-06): 2 open PRs and 3 open issues for anyone
-  outside the maintainers, enforced by
-  [contribution-limits.yml](../.github/workflows/contribution-limits.yml). Volume is the risk
-  once AI tools make writing cheap; a cap keeps review possible without judging who used what.
+- **Open items are capped per contributor** (2026-12-06). Until their first merged PR, a person
+  can hold 1 claimed issue and 1 open PR; after that, 2 of each. Everyone can have 3 open issues.
+  Maintainers have no limits, so they can't get stuck. Enforced by
+  [contributions.yml](../.github/workflows/contributions.yml). Volume is the risk once AI tools
+  make writing cheap; a cap keeps review possible without judging who used what, and stops mass
+  claiming by people or their agents.
+- **Issues are claimed with `/take`, for 7 days** (2026-12-06). Assignment shows an issue is taken;
+  a claim without a PR after 7 days is released automatically, so abandoned claims don't block
+  anyone. A maintainer's manual assignment never expires.
+- **Credit is automatic** (2026-12-06). `CONTRIBUTORS.md` is rebuilt weekly from merged PRs and
+  issues closed as completed, alphabetically and without counts (no rankings). It arrives as a PR
+  from a bot branch, so `main` only changes when a maintainer merges.

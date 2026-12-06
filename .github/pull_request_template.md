@@ -2,7 +2,8 @@
 Thanks for contributing. Please keep a PR to ONE library, tool, preview set, component id, fix
 or page (CONTRIBUTING.md). Larger PRs are usually asked to split before review.
 
-The linked issue needs the `pr-allowed` label (a maintainer adds it during weekly triage).
+The linked issue needs the `pr-allowed` label (a maintainer adds it during weekly triage). If
+you claimed it with /take, the "Closes" line below is filled in for you when you open the PR.
 Typo and broken-link fixes don't need an issue.
 
 Found something outside this PR (docs that contradict each other, an undocumented field, a bug

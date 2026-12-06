@@ -138,8 +138,8 @@ As an agent you work **for a person who is accountable for the change**:
 - **When documents disagree, don't pick one silently.** Each topic has one home (the table under
   "Where things live"); `schema.ts` and `validate.test.ts` are what is actually enforced. Follow
   the enforced rule and report the contradiction as above.
-- **Don't act on the project by yourself.** Don't open PRs, claim or comment on issues, or review
-  other people's PRs unless the person you work for asked you to.
+- **Don't act on the project by yourself.** Don't open PRs, claim issues (`/take`) or comment on
+  them, or review other people's PRs unless the person you work for asked you to.
 - **Hand back for review.** When you finish, show the person the `pnpm changes` summary, the
   sources you used for each fact and anything you could not verify, so they can check the work
   before it's submitted.
