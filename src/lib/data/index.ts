@@ -1,6 +1,6 @@
 import type { CategoryId, ComponentId } from './components'
 import type { ConventionId, PropComponentId } from './props'
-import type { ApiStyle, ComponentApi, DependencyKind, FeatureTag, Library, LibraryComponent, Maintenance, MaintenanceStatus, ProjectDependency, PropMapping, Tool, ToolKind } from './schema'
+import type { ApiStyle, ComponentApi, DependencyKind, FeatureTag, Library, LibraryComponent, LicenseInfo, Maintenance, MaintenanceStatus, ProjectDependency, PropMapping, Tool, ToolKind } from './schema'
 import { categories, componentIds, components } from './components'
 import { canonicalPropIds, canonicalProps, conventionIds, conventionInfo, getCanonicalProp, hasCanonicalProps, propComponentIds, propKindInfo } from './props'
 import { apiStyleInfo, currentSvelteMajor, dependencyKindLabels, featureInfo, maintenanceInfo, maintenanceThresholds, toolKindInfo, toolingKinds } from './schema'
@@ -230,4 +230,9 @@ export function summarizePort(rows: PortRow[]): PortSummary {
 }
 
 export { apiStyleInfo, canonicalPropIds, canonicalProps, categories, componentIds, components, conventionIds, conventionInfo, currentSvelteMajor, dependencyKindLabels, featureInfo, getCanonicalProp, hasCanonicalProps, maintenanceInfo, maintenanceThresholds, propComponentIds, propKindInfo, toolKindInfo, toolingKinds }
-export type { ApiStyle, CategoryId, ComponentApi, ComponentId, ConventionId, DependencyKind, FeatureTag, Library, LibraryComponent, Maintenance, MaintenanceStatus, ProjectDependency, PropComponentId, PropMapping, Tool, ToolKind }
+export type { ApiStyle, CategoryId, ComponentApi, ComponentId, ConventionId, DependencyKind, FeatureTag, Library, LibraryComponent, LicenseInfo, Maintenance, MaintenanceStatus, ProjectDependency, PropComponentId, PropMapping, Tool, ToolKind }
+
+/** What the site shows for a license: its SPDX id, or "Custom license" when it has none. */
+export function licenseLabel(license: LicenseInfo): string {
+	return license.spdx.startsWith('LicenseRef-') ? 'Custom license' : license.spdx
+}

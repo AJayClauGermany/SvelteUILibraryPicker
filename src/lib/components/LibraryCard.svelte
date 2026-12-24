@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { url } from '#lib/url.ts'
 	import type { Library } from '#lib/data/schema.ts'
+	import { licenseLabel } from '#lib/data/index.ts'
 	import AiPolicyBadge from './AiPolicyBadge.svelte'
 	import DocsLink from './DocsLink.svelte'
 	import MaintenanceBadge from './MaintenanceBadge.svelte'
@@ -13,7 +14,7 @@
 <article class="card">
 	<header>
 		<h3><a href={url(`/libraries/${library.id}/`)}>{library.name}</a></h3>
-		<span class="ulp-chip" title="License">{library.license.spdx}</span>
+		<span class="ulp-chip" title="License">{licenseLabel(library.license)}</span>
 	</header>
 	<p class="desc">{library.description}</p>
 	<SvelteSupport svelte={library.svelte} />

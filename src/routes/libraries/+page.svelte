@@ -9,7 +9,7 @@
 	import { url } from '#lib/url.ts'
 	import LibraryCard from '#lib/components/LibraryCard.svelte'
 	import type { FeatureTag, MaintenanceStatus, ToolingKind } from '#lib/data/index.ts'
-	import { dependencyKindLabels, featureInfo, libraries, maintenanceInfo, maintenanceStatus, maintenanceStatuses, requiredTooling, usedFeatureTags, usedToolingKinds } from '#lib/data/index.ts'
+	import { dependencyKindLabels, featureInfo, libraries, licenseLabel, maintenanceInfo, maintenanceStatus, maintenanceStatuses, requiredTooling, usedFeatureTags, usedToolingKinds } from '#lib/data/index.ts'
 
 	let query = $state('')
 	let svelteMajor = $state('5')
@@ -21,7 +21,7 @@
 	let maintenance = $state<'' | MaintenanceStatus>('')
 
 	const stylingOptions = [...new Set(libraries.flatMap(l => l.styling))].sort()
-	const licenseOptions = [...new Set(libraries.map(l => l.license.spdx))].sort()
+	const licenseOptions = [...new Set(libraries.map(l => licenseLabel(l.license)))].sort()
 
 	const filtered = $derived(
 		libraries.filter((l) => {
@@ -29,7 +29,7 @@
 			if (q && !`${l.name} ${l.description} ${l.packages.join(' ')}`.toLowerCase().includes(q)) return false
 			if (svelteMajor && !l.svelte.supported.includes(Number(svelteMajor) as 3 | 4 | 5)) return false
 			if (styling && !l.styling.includes(styling as never)) return false
-			if (license && l.license.spdx !== license) return false
+			if (license && licenseLabel(l.license) !== license) return false
 			const tools = requiredTooling(l)
 			if (tooling === 'none' && tools.length) return false
 			if (tooling && tooling !== 'none' && !tools.includes(tooling)) return false

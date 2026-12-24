@@ -160,7 +160,11 @@ export interface AiPolicy {
 }
 
 export interface LicenseInfo {
-	/** SPDX identifier, e.g. `MIT`, `Apache-2.0`, `Apache-2.0 OR GPL-3.0-only`. */
+	/**
+	 * SPDX identifier, e.g. `MIT`, `Apache-2.0`, `Apache-2.0 OR GPL-3.0-only`. When the LICENSE
+	 * text matches no SPDX license, `LicenseRef-<id>` plus `notes`; the site then says
+	 * "Custom license" (`licenseLabel()` in `index.ts`).
+	 */
 	spdx: string
 	/** Link to the LICENSE file in the library's repository. */
 	url: string

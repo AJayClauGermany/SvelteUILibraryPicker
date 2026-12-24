@@ -10,7 +10,7 @@
 	import SecondarySourceNotice from '#lib/components/SecondarySourceNotice.svelte'
 	import SvelteSupport from '#lib/components/SvelteSupport.svelte'
 	import ToolingChips from '#lib/components/ToolingChips.svelte'
-	import { componentsByCategory, components, conventionIds, conventionInfo, dependencyKindLabels, featureInfo, toolsUsedBy } from '#lib/data/index.ts'
+	import { componentsByCategory, components, conventionIds, conventionInfo, dependencyKindLabels, featureInfo, licenseLabel, toolsUsedBy } from '#lib/data/index.ts'
 	import { hasPreview, previewPath } from '#lib/previews.ts'
 
 	const { data } = $props()
@@ -57,7 +57,7 @@
 			<tr><th scope="row">Styling</th><td>{lib.styling.join(', ')}</td></tr>
 			<tr><th scope="row">Build tooling</th><td><ToolingChips library={lib} showOptional emptyText="None beyond Svelte" /> <a href="#dependencies" class="ulp-muted">details</a></td></tr>
 			<tr><th scope="row">Features</th><td>{#each lib.features as f (f)}<span class="ulp-chip" title={featureInfo[f].description}>{featureInfo[f].label}</span> {/each} <a href={url('/guide/features/')} class="ulp-muted">what these mean</a></td></tr>
-			<tr><th scope="row">License</th><td><a href={lib.license.url} target="_blank" rel="noopener noreferrer">{lib.license.spdx}</a>{#if lib.license.notes}<div class="ulp-muted">{lib.license.notes}</div>{/if}</td></tr>
+			<tr><th scope="row">License</th><td><a href={lib.license.url} target="_blank" rel="noopener noreferrer">{licenseLabel(lib.license)}</a>{#if lib.license.notes}<div class="ulp-muted">{lib.license.notes}</div>{/if}</td></tr>
 			<tr>
 				<th scope="row">AI policy</th>
 				<td>
