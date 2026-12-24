@@ -81,7 +81,7 @@ Node >= 22, pnpm 10.
 | `src/lib/data/validate.test.ts` | The data rules `pnpm validate` enforces |
 | `previews/src/<library-or-tool>/<component>.svelte` | Live previews (default styling only) |
 | `src/lib/data/preview-skips.ts` | Why a listed component has no preview (the only place reasons live) |
-| `scripts/` | Maintainer commands behind `pnpm status`, `about`, `coverage`, `check:*`, `facts`, `new` |
+| `scripts/` | Maintainer commands behind `pnpm status`, `about`, `coverage`, `check:*`, `facts`, `new`; `watchlist.js` lists what we are waiting for |
 | `previews/` | Standalone Vite app that renders previews in isolation at `/preview/` |
 | `src/routes/` | Site pages (SveltePress: `.md` or `.svelte`) |
 | `docs/` | Architecture, previews guide, [decisions](docs/decisions.md), [backlog](docs/backlog.md) of open work, playbooks |
