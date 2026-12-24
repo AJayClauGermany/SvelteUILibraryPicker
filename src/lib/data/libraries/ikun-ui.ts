@@ -101,6 +101,7 @@ export default defineLibrary({
 		{ id: 'popover', name: 'KPopover', docs: c('kpopover') },
 		{ id: 'timeline', name: 'KTimeline', docs: c('ktimeline') },
 		{ id: 'tooltip', name: 'KTooltip', docs: c('ktooltip') },
+		{ id: 'deferred-render', name: 'KClientOnly', docs: c('kclientonly'), notes: 'Renders its children in the browser only.' },
 		{ id: 'virtual-list', name: 'KVirtualList', docs: c('kvirtuallist'), notes: 'For load-more on scroll there is also KInfinite.' },
 		{ id: 'breadcrumb', name: 'KBreadcrumb', docs: c('kbreadcrumb') },
 		{ id: 'dropdown-menu', name: 'KDropdown', docs: c('kdropdown') },
@@ -114,6 +115,7 @@ export default defineLibrary({
 		{ id: 'toast', name: 'KMessage', docs: c('kmessage'), notes: 'Called as a function. KNotification is a similar function-call notice with a title.' },
 		{ id: 'alert-dialog', name: 'KMessageBox', docs: c('kmessagebox'), notes: 'Function-call alert, confirm and prompt boxes. KPopconfirm is an anchored confirm popover.' },
 		{ id: 'dialog', name: 'KModal', docs: c('kmodal') },
+		{ id: 'overlay', name: 'KMask', docs: c('kmask') },
 		{ id: 'skeleton', name: 'KSkeleton', docs: c('kskeleton') },
 		{ id: 'spinner', name: 'KSpin', docs: c('kspin'), notes: 'Has a full-screen mode and a function that mounts it on any element.' },
 	],
@@ -140,6 +142,6 @@ export default defineLibrary({
 		'Each component is also published as its own package (e.g. @ikun-ui/button). Those packages list svelte ^4.2.12 as a regular dependency, not a peer.',
 		'Most components take cls and attrs props for extra classes and attributes, and also spread $$restProps.',
 		'There is no table, date picker, time picker or tree component.',
-		'Documented components with no canonical id here: KLayout, KAffix, KBacktop, KPageHeader, KDescriptions, KEllipsis, KStatistics, KTag, KInfinite, KNotification, KPopconfirm, KEyeDropper, KMask, KWatermark and KClientOnly.',
+		'Documented components with no canonical id here: KLayout, KAffix, KBacktop, KPageHeader, KDescriptions, KEllipsis, KStatistics, KTag, KInfinite, KNotification, KPopconfirm, KEyeDropper, and KWatermark.',
 	],
 })

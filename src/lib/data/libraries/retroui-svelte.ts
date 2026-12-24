@@ -453,16 +453,17 @@ export default defineLibrary({
 	maintenance: {
 		lastRelease: { version: '0.9.3', date: '2026-11-17' },
 		lastCommit: '2026-11-17',
-		checked: '2026-11-24',
+		checked: '2026-12-24',
 		sources: ['https://github.com/Mhamad6000/retroui-svelte'],
 	},
-	lastVerified: '2026-11-22',
+	lastVerified: '2026-12-24',
 	notes: [
 		'Installed from a shadcn-svelte registry: run `shadcn-svelte add` with the registry item URL (e.g. https://retroui-svelte.netlify.app/r/button.json). The project needs shadcn-svelte set up first.',
-		'There is no npm package for the components; `version` is the latest git tag (v0.9.3), while the repo package.json still says 0.8.0.',
+		'There is no npm package for the components; `version` is the latest git tag (v0.9.3).',
+		'The tag is used over the repo package.json (0.8.0) because the docs link to the GitHub releases for version history.',
 		'Most interactive components wrap Bits UI, so their props follow Bits UI.',
 		'The registry init item also adds the @lucide/svelte icon set, which several components import. The calendar and date components add @internationalized/date, and Sonner adds svelte-sonner and mode-watcher.',
-		'The registry also holds Chart, Data Table, Scroll Area and Sidebar sources that have no docs page yet, so they are not listed here.',
+		'The registry also holds Chart, Data Table, Scroll Area and Sidebar sources but the docs site has no pages for them, so they are not listed here.',
 		'Ships 16 color themes and two radius presets as separate registry items.',
 	],
 })

@@ -19,7 +19,7 @@ export default defineTool({
 		peerRange: '^5.25.0',
 		runes: true,
 	},
-	version: '2.0.3',
+	version: '2.1.0',
 	components: ['node-editor'],
 	usedBy: [],
 	ai: {
@@ -34,12 +34,12 @@ export default defineTool({
 		llmsTxt: 'https://svelteflow.dev/llms.txt',
 	},
 	maintenance: {
-		lastRelease: { version: '2.0.3', date: '2026-11-23' },
-		lastCommit: '2026-11-23',
-		checked: '2026-11-24',
+		lastRelease: { version: '2.1.0', date: '2026-12-10' },
+		lastCommit: '2026-12-21',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/@xyflow/svelte', 'https://github.com/xyflow/xyflow'],
 	},
-	lastVerified: '2026-11-24',
+	lastVerified: '2026-12-24',
 	notes: [
 		'Needs a stylesheet import: style.css for the default look, base.css for the minimum, or xy-theme.css for the xyflow theme.',
 		'The library stays MIT; a paid Pro subscription adds Pro examples and support, not extra package features.',

@@ -5,8 +5,8 @@ import { defineLibrary } from '../schema'
 // Svelte-flavoured page is `/components/svelte/<slug>`. Utilities have no framework segment.
 const c = 'https://zagjs.com/components/svelte'
 const u = 'https://zagjs.com/utilities'
-// Source at the @zag-js/svelte@1.47.0 release commit (machine packages share the version).
-const src = 'https://github.com/chakra-ui/zag/blob/7a415c9d670fd1e3beb653bab242cda7ff9c7304'
+// Source at the @zag-js/svelte@1.49.5 release commit (machine packages share the version).
+const src = 'https://github.com/chakra-ui/zag/blob/ebbeb0e2c65312549c2e0d439ca73f1c361a73f4'
 const m = `${src}/packages/machines`
 const snip = `${src}/website/data/snippets/svelte`
 const placements = ['top', 'top-start', 'top-end', 'right', 'right-start', 'right-end', 'bottom', 'bottom-start', 'bottom-end', 'left', 'left-start', 'left-end']
@@ -29,7 +29,7 @@ export default defineLibrary({
 		peerRange: '>=5.29.0',
 		runes: true,
 	},
-	version: '1.47.0',
+	version: '1.49.5',
 	styling: ['headless'],
 	dependencies: [
 		{
@@ -633,17 +633,17 @@ export default defineLibrary({
 		},
 	},
 	maintenance: {
-		lastRelease: { version: '1.49.0', date: '2026-11-22' },
-		lastCommit: '2026-11-22',
-		checked: '2026-11-24',
+		lastRelease: { version: '1.49.5', date: '2026-12-18' },
+		lastCommit: '2026-12-23',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/@zag-js/svelte', 'https://github.com/chakra-ui/zag'],
 	},
-	lastVerified: '2026-11-22',
+	lastVerified: '2026-12-24',
 	notes: [
 		'Each component is its own npm package (@zag-js/accordion, @zag-js/dialog, ...) installed next to @zag-js/svelte; the adapter exports useMachine, normalizeProps, mergeProps and a portal helper.',
 		'Headless: a machine returns state and prop getters, you render the elements and write every style (parts expose data-part attributes for CSS hooks).',
 		'Ark UI (also listed here) wraps these same machines as ready-made Svelte components, so the component sets overlap closely.',
 		'Component pages are shared across frameworks; the /components/svelte/<slug> form pins the Svelte code examples. Utility pages (/utilities/<slug>) are framework-neutral.',
-		'Not mapped to a canonical id: Cascade Select (beta), Circular Progress, Nested Menu, Range Slider and Segmented Control (noted on related entries), Presence, and the Async List utility.',
+		'Documented components with no canonical id here: Circular Progress, Segmented Control, Presence and the Async List utility. Cascade Select (beta), Nested Menu and Range Slider are noted on related entries.',
 	],
 })

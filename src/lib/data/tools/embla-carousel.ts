@@ -21,6 +21,11 @@ export default defineTool({
 	components: ['carousel'],
 	usedBy: [
 		{
+			library: 'cossui-svelte',
+			how: 'The Carousel component is built on embla-carousel-svelte.',
+			source: 'https://github.com/cossui-svelte/cossui-svelte/blob/v1.8.0/static/r/carousel.json',
+		},
+		{
 			library: 'shadcn-svelte',
 			how: 'The Carousel component is built on embla-carousel-svelte.',
 			source: 'https://github.com/huntabyte/shadcn-svelte/blob/main/docs/static/registry/carousel.json',

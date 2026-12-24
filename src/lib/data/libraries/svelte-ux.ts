@@ -244,6 +244,7 @@ export default defineLibrary({
 		} },
 		{ id: 'tags-input', name: 'MultiSelectField', docs: c('MultiSelectField'), notes: 'Also MultiSelect and MultiSelectMenu.' },
 		{ id: 'form', name: 'Form', docs: c('Form'), notes: 'Field wraps inputs with label, error and icon slots.' },
+		{ id: 'overlay', name: 'Overlay', docs: c('Overlay') },
 		{ id: 'dialog', name: 'Dialog', docs: c('Dialog'), api: {
 			style: 'props',
 			parts: ['Dialog'],
@@ -429,7 +430,7 @@ export default defineLibrary({
 		{ id: 'table', name: 'Table', docs: c('Table') },
 		{ id: 'list', name: 'ListItem', docs: c('ListItem') },
 		{ id: 'tree-view', name: 'TreeList', docs: c('TreeList') },
-		{ id: 'virtual-list', name: 'InfiniteScroll', docs: c('InfiniteScroll'), notes: 'Renders more items as you scroll but does not virtualise; Lazy defers rendering off-screen children.' },
+		{ id: 'virtual-list', name: 'InfiniteScroll', docs: c('InfiniteScroll'), notes: 'Renders more items as you scroll but does not virtualise.' },
 		{ id: 'icon', name: 'Icon', docs: c('Icon'), notes: 'Accepts SVG path data, an SVG string or URL, or a slotted SVG element.' },
 		{ id: 'timeline', name: 'Timeline', docs: c('Timeline'), notes: 'Vertical or horizontal list of TimelineEvent items.' },
 		{ id: 'chart', name: 'BarStack', docs: c('BarStack'), notes: 'Only a simple stacked bar; full charting lives in the companion LayerChart library.' },
@@ -457,6 +458,8 @@ export default defineLibrary({
 		{ id: 'animated-value', name: 'ScrollingValue', docs: c('ScrollingValue'), notes: 'Rolls the old value out and the new one in along the x or y axis. SpringValue and TweenedValue animate a number with a spring or a tween instead.' },
 		{ id: 'theme-switcher', name: 'ThemeSwitch', docs: c('ThemeSwitch'), notes: 'ThemeSelect picks from multiple themes.' },
 		{ id: 'clipboard', name: 'CopyButton', docs: c('CopyButton') },
+		{ id: 'effects', name: 'Shine', docs: c('Shine'), notes: `Lighting that follows the pointer. Tilt (${c('Tilt')}) and Gooey (${c('Gooey')}) are separate effects.` },
+		{ id: 'deferred-render', name: 'Lazy', docs: c('Lazy'), notes: 'Defers rendering off-screen children.' },
 		{ id: 'locale-provider', name: 'Settings', docs: c('Settings'), notes: 'Scopes locale, formatting, theme and component defaults to a subtree.' },
 	],
 	ai: {

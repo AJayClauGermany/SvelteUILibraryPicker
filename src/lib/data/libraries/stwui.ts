@@ -59,7 +59,8 @@ export default defineLibrary({
 		{ id: 'alert', name: 'Alert', docs: c('alert') },
 		{ id: 'combobox', name: 'Autocomplete', docs: c('autocomplete') },
 		{ id: 'avatar', name: 'Avatar', docs: c('avatar'), notes: `Stacked avatars are the separate AvatarGroup component: ${c('avatar-group')}` },
-		{ id: 'badge', name: 'Badge', docs: c('badge'), notes: `Chip is a separate, closable label with an optional avatar: ${c('chip')}` },
+		{ id: 'chip', name: 'Chip', docs: c('chip'), notes: 'A closable label with an optional avatar.' },
+		{ id: 'badge', name: 'Badge', docs: c('badge') },
 		{ id: 'breadcrumb', name: 'Breadcrumbs', docs: c('breadcrumbs') },
 		{ id: 'button', name: 'Button', docs: c('button'), notes: 'Has a loading state and a fab size.' },
 		{ id: 'button-group', name: 'ButtonGroup', docs: c('button-group') },
@@ -121,6 +122,6 @@ export default defineLibrary({
 		'Styling comes from stwui/plugin, a Tailwind plugin that adds base styles, component classes and theme colors (tokens such as primary, danger, info, success, warn, error, surface and border). Light and dark themes are selected with a data-theme attribute, and custom themes are defined under the stwui key in tailwind.config.cjs.',
 		'The README calls the site a showcase and says fuller documentation was still to come; most pages show examples with props, slots and class tables.',
 		'Also documented: a clickOutside action and helpers such as formatDate, formatNumber, formatFileSize and encodeSearchParams. LightBox and Portal are exported without their own pages; Post can open its images in the lightbox.',
-		'Documented components with no canonical id here: AvatarGroup, Chip, Currency, Feed, FilePreview, Layout, Media, Post, Statistic and Swap.',
+		'Documented components with no canonical id here: AvatarGroup, Currency, Feed, FilePreview, Layout, Media, Post, Statistic and Swap.',
 	],
 })

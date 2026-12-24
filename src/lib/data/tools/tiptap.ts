@@ -14,7 +14,7 @@ export default defineTool({
 		url: 'https://github.com/ueberdosis/tiptap/blob/main/LICENSE.md',
 		notes: 'Covers the open-source packages in the repo. Tiptap Pro extensions come from a private npm registry, need a Tiptap account and in some cases a paid subscription.',
 	},
-	version: '3.35.0',
+	version: '3.35.3',
 	components: ['rich-text-editor'],
 	usedBy: [
 		{
@@ -41,19 +41,19 @@ export default defineTool({
 			'https://github.com/ueberdosis/tiptap/blob/main/AGENTS.md',
 			'https://github.com/ueberdosis/tiptap/blob/main/CONTRIBUTING.md',
 			'https://github.com/ueberdosis/tiptap/tree/main/.agents/skills',
-			'https://github.com/ueberdosis/tiptap-docs/blob/main/src/app/llms.txt/route.ts',
+			'https://github.com/ueberdosis/tiptap-docs/blob/main/src/app/docs/llms.txt/route.ts',
 		],
 		upstreamContributing:
-			'Disclose any AI-tool use in the pull request description, and tick the PR template box confirming you reviewed and take responsibility for the changes. PRs must link to an issue assigned to you.',
+			'Disclose AI use in a separate closing paragraph of the pull request description; the human author checks the evidence and owns the merge decision. PRs must link to an issue assigned to you (trivial fixes excepted).',
 		llmsTxt: 'https://tiptap.dev/docs/llms.txt',
 	},
 	maintenance: {
-		lastRelease: { version: '3.35.0', date: '2026-11-20' },
-		lastCommit: '2026-11-22',
-		checked: '2026-11-24',
+		lastRelease: { version: '3.35.3', date: '2026-12-18' },
+		lastCommit: '2026-12-23',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/@tiptap/core', 'https://github.com/ueberdosis/tiptap'],
 	},
-	lastVerified: '2026-11-22',
+	lastVerified: '2026-12-24',
 	notes: [
 		'Framework-agnostic: @tiptap/core has no Svelte peer dependency, so no Svelte support data is recorded. Tiptap ships React and Vue bindings but no official Svelte package; its Svelte install guide creates the Editor in onMount and binds it to an element with runes state.',
 		'Headless: it renders an editable area only, so toolbars, menus and content styles are yours to build.',

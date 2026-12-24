@@ -36,8 +36,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: node_modules/.cache/svp-code
-          key: svp-code-${{ hashFiles('pnpm-lock.yaml', 'patches/**') }}-${{ hashFiles('previews/src/**') }}
-          restore-keys: svp-code-${{ hashFiles('pnpm-lock.yaml', 'patches/**') }}-
+          key: svp-code-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('previews/src/**') }}
+          restore-keys: svp-code-${{ hashFiles('pnpm-lock.yaml') }}-
       - name: Validate data
         run: pnpm validate
       - name: Build

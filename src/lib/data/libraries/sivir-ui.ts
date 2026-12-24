@@ -33,13 +33,6 @@ export default defineLibrary({
 			source: 'https://sivir.dev/docs/installation',
 		},
 		{
-			package: '@tailwindcss/vite',
-			kind: 'build-plugin',
-			required: false,
-			notes: 'The Tailwind v4 Vite plugin. The docs set Tailwind up with sv add tailwindcss, and the packed-consumer check in the repo registers this plugin.',
-			source: 'https://github.com/aidan-neel/sivir-ui/blob/main/packages/sivir/scripts/verify-packed-consumer.ts',
-		},
-		{
 			package: '@sveltejs/kit',
 			kind: 'framework',
 			range: '^2.0.0',
@@ -572,6 +565,7 @@ export default defineLibrary({
 			},
 		},
 		{ id: 'typography', name: 'Typography', docs: `${d}/typography`, notes: 'Headings, text variants, inline code and metadata. Rendered Markdown is mapped separately.' },
+		{ id: 'chat', name: 'Conversation', docs: `${d}/conversation`, notes: 'A transcript that follows new replies. Used with the Message (`/message`), Composer (`/composer`) and Response Stream (`/response-stream`) components; the Thread block assembles them.' },
 		{ id: 'markdown', name: 'Markdown', docs: `${d}/markdown`, notes: 'Renders GitHub-flavoured Markdown safely, aimed at agent output; code fences use the Code Block component.' },
 	],
 	ai: {
@@ -599,15 +593,16 @@ export default defineLibrary({
 	},
 	maintenance: {
 		lastRelease: { version: '0.4.5', date: '2026-10-07' },
-		lastCommit: '2026-11-20',
-		checked: '2026-11-24',
+		lastCommit: '2026-12-16',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/@sivir-ui/svelte', 'https://github.com/aidan-neel/sivir-ui'],
 	},
-	lastVerified: '2026-11-22',
+	lastVerified: '2026-12-24',
 	notes: [
 		'Pre-1.0 (0.4.x): minor releases carry breaking renames, which the changelog documents (0.4.5 renamed Reasoning and Tool props, for example).',
 		'Two install modes: import from @sivir-ui/svelte, or run the bundled sivir CLI (npx @sivir-ui/svelte init, then add <component>) to copy component source into your project. The unrelated npm package named "sivir" is not this CLI.',
-		'Eleven of the 59 documented components are AI-interface primitives with no canonical id here: Composer, Conversation, Message, Response Stream, Reasoning, Tool, Source, Question, File Diff, Show More and Fullscreen Nav (the Markdown renderer is mapped). Two composed blocks (Thread, Agent) are documented under /docs/blocks.',
+		'Documented components with no canonical id here: Reasoning, Tool, Source, Question, File Diff, Show More and Fullscreen Nav. Composer, Message and Response Stream are covered by the Chat entry. Two composed blocks (Thread, Agent) are documented under /docs/blocks.',
+		'The docs site also documents a Chart component from the repo (0.4.7) that is newer than the latest npm release (0.4.5), so it is not listed yet.',
 		'Separator, Toolbar, Panel, Marquee and Approval Request were removed; the components index points to replacements.',
 		'Depends on @lucide/svelte for icons, Inter and JetBrains Mono via Fontsource, highlight.js and marked. In CLI mode these land in your own package.json: init installs the shared ones (cnfast, @floating-ui/dom and the two Fontsource fonts) and add offers to install whatever each copied component needs.',
 	],

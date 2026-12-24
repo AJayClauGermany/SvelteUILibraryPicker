@@ -58,6 +58,7 @@ export default defineLibrary({
 		{ id: 'radio-group', name: 'VtmnRadioButton', docs: c('selection-controls', 'radiobutton'), notes: 'A single radio; you group several with a shared name and bind:group.' },
 		{ id: 'switch', name: 'VtmnToggle', docs: c('selection-controls', 'toggle') },
 		{ id: 'number-input', name: 'VtmnQuantity', docs: c('selection-controls', 'quantity'), notes: 'Minus and plus buttons around a number field, with min, max and step.' },
+		{ id: 'chip', name: 'VtmnChip', docs: c('selection-controls', 'chip'), notes: 'Single-choice, input, filter and action chips.' },
 		{ id: 'search', name: 'VtmnSearch', docs: c('navigation', 'search'), notes: 'Default, persistent and on-content variants.' },
 		{ id: 'breadcrumb', name: 'VtmnBreadcrumb', docs: c('navigation', 'breadcrumb'), notes: 'Items are VtmnBreadcrumbItem.' },
 		{ id: 'navigation-menu', name: 'VtmnNavbar', docs: c('navigation', 'navbar'), notes: `A top bar with slots for left navigation, logo, a middle area and right navigation. VtmnNavbarLink (${c('navigation', 'navbarlink')}) is an icon link for it, with an optional badge.` },
@@ -102,6 +103,6 @@ export default defineLibrary({
 		'Fonts are not bundled: the README has you load Roboto and Roboto Condensed yourself, through Fontsource packages, a Google Fonts link or a CSS import.',
 		'Written in JavaScript with JSDoc comments; the package ships no .d.ts type definitions.',
 		'The same monorepo publishes React (@vtmn/react), Vue (@vtmn/vue) and plain CSS (@vtmn/css) versions of the components.',
-		'Documented components with no canonical id here: VtmnChip (single-choice, input, filter and action chips), VtmnPrice (a styled price label) and VtmnTag; the last is linked from the badge entry.',
+		'Documented components with no canonical id here: VtmnPrice (a styled price label) and VtmnTag; the last is linked from the badge entry.',
 	],
 })

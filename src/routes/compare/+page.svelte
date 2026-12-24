@@ -14,7 +14,7 @@
 	import MaintenanceBadge from '#lib/components/MaintenanceBadge.svelte'
 	import PreviewFrame from '#lib/components/PreviewFrame.svelte'
 	import ToolingChips from '#lib/components/ToolingChips.svelte'
-	import { categories, componentsByCategory, components, coveredComponentIds, featureInfo, findComponent, libraries, usedFeatureTags } from '#lib/data/index.ts'
+	import { categories, componentsByCategory, components, coveredComponentIds, featureInfo, findComponent, libraries, licenseLabel, usedFeatureTags } from '#lib/data/index.ts'
 
 	let selected = $state<string[]>(libraries.slice(0, 3).map(l => l.id))
 	let category = $state('')
@@ -141,7 +141,7 @@
 				</tr>
 				<tr>
 					<th scope="row">License</th>
-					{#each chosen as lib (lib.id)}<td><a href={lib.license.url} target="_blank" rel="noopener noreferrer">{lib.license.spdx}</a></td>{/each}
+					{#each chosen as lib (lib.id)}<td><a href={lib.license.url} target="_blank" rel="noopener noreferrer">{licenseLabel(lib.license)}</a></td>{/each}
 				</tr>
 				{#if featureRows.length}
 					<tr class="group"><th colspan={chosen.length + 1}>Features <a href={url('/guide/features/')}>(definitions)</a></th></tr>

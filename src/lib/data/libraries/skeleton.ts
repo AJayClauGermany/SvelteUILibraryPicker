@@ -4,7 +4,7 @@ const fc = 'https://www.skeleton.dev/docs/svelte/framework-components'
 const tw = 'https://www.skeleton.dev/docs/svelte/tailwind-components'
 const design = 'https://www.skeleton.dev/docs/svelte/design'
 // Source at the @skeletonlabs/skeleton-svelte@5.0.1 release commit.
-const src = 'https://github.com/skeletonlabs/skeleton/blob/f80a3a1f59d4e3bff4291042523b3a38ac773333'
+const src = 'https://github.com/skeletonlabs/skeleton/blob/d1739ef283f6c37182f340f3ffa86b898c1e3f58'
 const svelte = `${src}/packages/skeleton-svelte/src/components`
 const site = `${src}/sites/skeleton.dev/src`
 const sizes = ['xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl', '6xl', '7xl', '8xl', '9xl']
@@ -27,7 +27,7 @@ export default defineLibrary({
 		peerRange: '^5.40.0',
 		runes: true,
 	},
-	version: '5.0.1',
+	version: '5.0.7',
 	styling: ['tailwind'],
 	dependencies: [
 		{
@@ -427,7 +427,7 @@ export default defineLibrary({
 			id: 'badge',
 			name: 'Badges',
 			docs: `${tw}/badges`,
-			notes: 'CSS classes only. Interactive "Chips" are documented separately.',
+			notes: 'CSS classes only. Interactive chips have their own entry.',
 			api: {
 				style: 'css',
 				parts: ['<span class="badge">', '<span class="badge-icon">', '<span class="badge-dot">'],
@@ -444,6 +444,12 @@ export default defineLibrary({
 					href: null,
 				},
 			},
+		},
+		{
+			id: 'chip',
+			name: 'Chips',
+			docs: `${tw}/chips`,
+			notes: 'CSS classes only (chip, chip-icon) for buttons or other elements; selection and removal logic is your own.',
 		},
 		{
 			id: 'button',
@@ -696,16 +702,16 @@ export default defineLibrary({
 		},
 	},
 	maintenance: {
-		lastRelease: { version: '5.0.6', date: '2026-11-19' },
-		lastCommit: '2026-11-23',
-		checked: '2026-11-24',
+		lastRelease: { version: '5.0.7', date: '2026-12-01' },
+		lastCommit: '2026-12-21',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/@skeletonlabs/skeleton-svelte', 'https://github.com/skeletonlabs/skeleton'],
 	},
-	lastVerified: '2026-11-22',
+	lastVerified: '2026-12-24',
 	notes: [
 		'Install both @skeletonlabs/skeleton (Tailwind theme and utilities) and @skeletonlabs/skeleton-svelte (components); the same docs also cover a React package.',
 		'Entries marked "CSS classes only" come from the Tailwind components section and are styles for native HTML elements rather than Svelte components.',
-		'Locale Provider, Marquee and QR Code are beta. Segmented Control, Chips and Progress - Circular have no separate canonical entry here (see the Toggle Group, Badges and Progress notes).',
+		'Locale Provider, Marquee and QR Code are beta. Segmented Control and Progress - Circular have no separate canonical entry here (see the Toggle Group and Progress notes).',
 		'Code Block (an integration guide for Shiki), Iconography (icon sizing utilities; the docs recommend Lucide) and the Layouts guide describe patterns rather than shipped components, so they are not listed.',
 		'The docs cookbook has recipes (e.g. breadcrumbs, alerts, light switch, clipboard) that are copyable patterns, not package components, so they are not listed.',
 	],

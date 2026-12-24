@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { url } from '#lib/url.ts'
 	import type { Tool } from '#lib/data/schema.ts'
-	import { components, getLibrary, toolKindInfo } from '#lib/data/index.ts'
+	import { components, getLibrary, licenseLabel, toolKindInfo } from '#lib/data/index.ts'
 	import AiPolicyBadge from './AiPolicyBadge.svelte'
 	import DocsLink from './DocsLink.svelte'
 	import MaintenanceBadge from './MaintenanceBadge.svelte'
@@ -12,7 +12,7 @@
 <article class="card">
 	<header>
 		<h3><a href={url(`/tools/${tool.id}/`)}>{tool.name}</a></h3>
-		<span class="ulp-chip" title="License">{tool.license.spdx}</span>
+		<span class="ulp-chip" title="License">{licenseLabel(tool.license)}</span>
 	</header>
 	<p class="desc">{tool.description}</p>
 	<div class="tags">

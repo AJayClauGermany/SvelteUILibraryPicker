@@ -18,7 +18,7 @@ export default defineTool({
 		peerRange: '^5.0.0',
 		runes: true,
 	},
-	version: '4.11.5',
+	version: '4.11.6',
 	components: ['rich-text-editor'],
 	usedBy: [],
 	ai: {
@@ -31,12 +31,12 @@ export default defineTool({
 		],
 	},
 	maintenance: {
-		lastRelease: { version: '4.11.5', date: '2026-10-07' },
-		lastCommit: '2026-10-07',
-		checked: '2026-11-24',
+		lastRelease: { version: '4.11.6', date: '2026-12-11' },
+		lastCommit: '2026-12-11',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/carta-md', 'https://github.com/BearToCode/carta'],
 	},
-	lastVerified: '2026-11-22',
+	lastVerified: '2026-12-24',
 	notes: [
 		'Edits Markdown source rather than WYSIWYG content; the rendered preview sits beside the text area or in a separate tab.',
 		'Carta does not sanitize the rendered HTML by default; the docs strongly recommend adding one that works on server and client (for example isomorphic-dompurify).',

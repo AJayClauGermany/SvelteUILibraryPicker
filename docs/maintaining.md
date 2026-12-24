@@ -28,8 +28,8 @@ agents and scripts); `status`, `changes`, `check:updates` and `check:links` also
 
 Use the [review playbook](playbooks/review-change.md). Each PR's CI job summary has the
 `pnpm changes` report (entries, fields before and after, previews), and a warning annotation when
-it touches more than one entry. Ask for a split rather than reviewing a large PR as one piece;
-sweeping updates are maintainer work from the `data-health` issue.
+it touches more than one entry. Ask for a split rather than reviewing a large PR as one piece.
+That includes your own: work through the `data-health` issue one entry per PR.
 
 ## Weekly issue triage
 
@@ -55,10 +55,13 @@ The [Contributions workflow](../.github/workflows/contributions.yml) (logic in
 so contributors don't have to wait for a maintainer:
 
 - **Claims.** `/take` on an open, unassigned `pr-allowed` issue assigns the commenter; `/release`
-  unassigns them. First-time contributors (anyone whose `author_association` isn't `CONTRIBUTOR`,
+  unassigns them. First-time contributors (anyone else whose `author_association` isn't `CONTRIBUTOR`,
   i.e. without a commit in the repo) can hold one claim, returning contributors two. A daily run
   releases `/take` claims older than 7 days with no open PR from the claimer that links the issue.
-  Assignments you make by hand are never released, and maintainers have no limits.
+  Assignments you make by hand are never released.
+- **Maintainers have no limits**, for issues (backlog items included), PRs or claims. A maintainer
+  is anyone with the triage role or higher on the repository. The script asks GitHub for the role,
+  because `author_association` hides private organization membership.
 - **Limits.** A new PR or issue that gives an outside author more than their limit (PRs: 1 for
   first-timers, 2 after; issues: 3) is closed with a comment. Bots and "Maintainer request" issues
   are exempt. It only runs on *opened*, so reopening a closed item lets it through.
@@ -96,6 +99,7 @@ How to act on each kind of finding:
 | Finding | What to do |
 | --- | --- |
 | **Update** (`check:updates`): a newer release than the data records | Re-check the entry against the new version with the [library playbook](playbooks/add-library.md): `version`, `svelte.peerRange`, new or removed components, then `lastVerified`. If the entry has previews, bump its devDependency to the same exact version and run `pnpm check:previews <id>`. A patch release rarely changes anything we record, so those are listed as `info`. |
+| **Waiting** (`check:updates`, kind `waiting`): a library on [`scripts/watchlist.js`](../scripts/watchlist.js) published something new | See whether the reason it waits still holds. If so, update `seen` and `checked` there. If not, open an issue to add it, and remove it from the watchlist in that PR. |
 | **Peer range changed** in the newer release | Svelte support may have changed: update `svelte.supported` too. |
 | **Data error** (`check:updates`): our `peerRange` differs from npm's for the recorded version, or npm doesn't have the recorded version | A real mistake in the data. Fix it from `npm view <pkg>@<version> peerDependencies`. |
 | **Deprecated on npm** | Read the message and the README, then record `maintenance.deprecated` in your own words (see the playbook). |
@@ -162,6 +166,7 @@ and check commands you need next. Add `--dry-run` to see the file first.
 | What fields an entry has, and their rules | `src/lib/data/schema.ts` (types) and `src/lib/data/validate.test.ts` (rules) |
 | A live preview | `previews/src/<id>/<component>.svelte` ([preview playbook](playbooks/add-preview.md)) |
 | Why a preview is missing | `src/lib/data/preview-skips.ts` |
+| Libraries we are waiting for | `scripts/watchlist.js` |
 | Light/dark switches for previews | `previews/theme.svelte.ts` |
 | Site pages and layout | `src/routes/`, `src/lib/components/` ([architecture](architecture.md)) |
 | The maintainer commands | `scripts/` (shared helpers in `scripts/lib/`) |
@@ -170,8 +175,8 @@ and check commands you need next. Add `--dry-run` to see the file first.
 
 - `check:links` can't see a wrong `#fragment`, and docs sites that render client-side answer 200 for
   any path; [backlog.md](backlog.md) lists the entries where that applies.
-- `check:updates` only looks at each entry's first package. Copy-paste registries (shadcn-style)
-  are skipped because their version is the registry's own; use `pnpm facts <id>`, which reads repo
-  tags.
+- `check:updates` only looks at each entry's first package. For copy-paste registries (shadcn-style)
+  it compares the newest version tag in the repository instead; registries without tags are skipped,
+  so check those with `pnpm facts <id>`.
 - None of the commands decide anything for you. They point at what to re-check; the facts still
   come from the official docs, npm and the repository.

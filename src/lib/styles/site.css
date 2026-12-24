@@ -31,6 +31,14 @@
 	}
 }
 
+/*
+ * The theme gives its dark mode button both a fixed 28px height and 100%, and which one wins
+ * varies between builds; at 28px the icon sits at the top of the navbar. Keep it full height.
+ */
+button.toggle[aria-label='Toggle dark mode'] {
+	height: 100%;
+}
+
 html.dark,
 html[data-theme='dark'] {
 	--ulp-muted: #a1a1aa;

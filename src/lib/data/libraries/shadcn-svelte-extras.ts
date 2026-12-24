@@ -19,7 +19,7 @@ export default defineLibrary({
 		supported: [5],
 		runes: true,
 	},
-	version: '7.4.0',
+	version: '7.4.1',
 	styling: ['copy-paste', 'tailwind'],
 	dependencies: [
 		{ package: 'tailwindcss', kind: 'tailwind', range: '^4.2.2', required: true, notes: 'Setup assumes a project already initialized with the shadcn-svelte CLI, which uses Tailwind v4; the range is what the registry itself is built with.', source: `${gh}/content/installation.md` },
@@ -46,6 +46,7 @@ export default defineLibrary({
 				fullWidth: null,
 			},
 		} },
+		{ id: 'chat', name: 'Chat', docs: `${d}/chat`, notes: 'A message list and chat bubbles with avatars.' },
 		{ id: 'split-button', name: 'Split Button', docs: `${d}/split-button` },
 		{ id: 'clipboard', name: 'Copy Button', docs: `${d}/copy-button`, notes: 'A UseClipboard hook is also available.' },
 		{ id: 'code-block', name: 'Code', docs: `${d}/code`, notes: 'Related display components: Snippet, PM Command (package manager commands) and Terminal.' },
@@ -115,7 +116,7 @@ export default defineLibrary({
 	ai: {
 		status: 'welcomes',
 		summary:
-			'The docs have an Agents page: every docs page has a Markdown version for agents, and it points to the jsrepo MCP server for searching the registry. The site serves an llms.txt and the repo ships a Cursor rules file.',
+			'The docs have an Agents page: every docs page has a Markdown version at its URL plus `.md`, and it points to the jsrepo MCP server for searching the registry. The site serves an llms.txt whose component links returned 404 when checked (2026-12-24), so use the `.md` pages. The repo ships a Cursor rules file.',
 		sources: [
 			'https://www.shadcn-svelte-extras.com/docs/agents',
 			`${gh}/content/agents.md`,
@@ -134,19 +135,19 @@ export default defineLibrary({
 		'composition': { value: 'compound parts (`Modal.Root`, `Modal.Content`...) plus single components', source: `${gh}/content/components/modal.md` },
 	},
 	maintenance: {
-		lastRelease: { version: '7.4.0', date: '2026-11-04' },
-		lastCommit: '2026-11-04',
-		checked: '2026-11-24',
+		lastRelease: { version: '7.4.1', date: '2026-11-25' },
+		lastCommit: '2026-11-25',
+		checked: '2026-12-24',
 		sources: ['https://github.com/ieedan/shadcn-svelte-extras'],
 	},
-	lastVerified: '2026-11-22',
+	lastVerified: '2026-12-24',
 	notes: [
 		'Installed from a jsrepo registry (`@ieedan/shadcn-svelte-extras`, the docs recommend this) or as shadcn-svelte registry items by URL; there is no npm package. Both routes assume a project already set up with shadcn-svelte.',
-		'`version` is the registry release (repo tag v7.4.0); `packages` lists the two CLIs that can install it.',
+		'`version` is the registry release (repo tag v7.4.1); `packages` lists the two CLIs that can install it.',
 		'Builds on shadcn-svelte: it pulls in shadcn-svelte components (button, dialog, drawer, tabs, tooltip...) as needed, but it has no Input, Checkbox, Switch, Select or Tooltip of its own.',
-		'Components without a canonical id yet: Chat, Field Set, GitHub Button, IPv4 Address Input, Language Switcher, NLP Date Input and Window.',
+		'Components without a canonical id yet: Field Set, GitHub Button, IPv4 Address Input, Language Switcher, NLP Date Input and Window.',
 		'Modal uses vaul-svelte for its drawer view, and Light Switch and Theme Selector need mode-watcher (its ModeWatcher in your root layout).',
 		'Also ships hooks (UseClipboard, UseMedia, UsePromise, UseFrecency...) and Svelte actions (Active, Shortcut, Typewriter); Shortcut is mapped to Hotkeys.',
-		'The llms.txt on the site appears out of date: it links to an older URL layout. Each docs page also has a Markdown version at its URL plus `.md`.',
+		'The llms.txt on the site is out of date: its component links (/components/<name>/llms.txt) do not resolve. Use the Markdown version of each docs page (its URL plus `.md`).',
 	],
 })

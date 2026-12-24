@@ -2,17 +2,11 @@
   Carbon ships its own CSS; all.css bundles its themes and the `theme` attribute on <html>
   picks one: "white" (its default) or "g100" in dark mode (set by previews/theme.svelte.ts).
   No styles of ours.
-  Docs: https://svelte.carbondesignsystem.com/components/MultiSelect
+  Docs: https://svelte.carbondesignsystem.com/components/TagInput
 -->
 <script lang="ts">
 	import 'carbon-components-svelte/css/all.css'
-	import { MultiSelect } from 'carbon-components-svelte'
-
-	const items = [
-		{ id: 'svelte', text: 'Svelte' },
-		{ id: 'react', text: 'React' },
-		{ id: 'vue', text: 'Vue' },
-	]
+	import { TagInput } from 'carbon-components-svelte'
 </script>
 
-<MultiSelect labelText="Frameworks" label="Choose frameworks" {items} selectedIds={['svelte']} />
+<TagInput labelText="Frameworks" placeholder="Add a framework" value={['Svelte', 'Vue']} />

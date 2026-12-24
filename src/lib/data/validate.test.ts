@@ -97,6 +97,7 @@ describe('libraries', () => {
 				expect(isHttpsUrl(lib.repository), `repository: ${lib.repository}`).toBe(true)
 				expect(isHttpsUrl(lib.license.url), `license.url: ${lib.license.url}`).toBe(true)
 				expect(lib.license.spdx.trim()).not.toBe('')
+				if (lib.license.spdx.startsWith('LicenseRef-')) expect(lib.license.notes, 'explain a license without an SPDX id in license.notes').toBeTruthy()
 			})
 
 			it('declares Svelte support', () => {
@@ -217,6 +218,7 @@ describe('tools', () => {
 				expect(isHttpsUrl(tool.repository), `repository: ${tool.repository}`).toBe(true)
 				expect(isHttpsUrl(tool.license.url), `license.url: ${tool.license.url}`).toBe(true)
 				expect(tool.license.spdx.trim()).not.toBe('')
+				if (tool.license.spdx.startsWith('LicenseRef-')) expect(tool.license.notes, 'explain a license without an SPDX id in license.notes').toBeTruthy()
 			})
 
 			it('records maintenance facts', () => checkMaintenance(tool))

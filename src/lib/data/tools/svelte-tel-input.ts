@@ -19,7 +19,7 @@ export default defineTool({
 		peerRange: '^5.0.0',
 		runes: true,
 	},
-	version: '4.3.4',
+	version: '4.3.5',
 	components: ['phone-input'],
 	usedBy: [
 		{
@@ -45,12 +45,12 @@ export default defineTool({
 		llmsTxt: 'https://svelte-tel-input.vercel.app/llms.txt',
 	},
 	maintenance: {
-		lastRelease: { version: '4.3.4', date: '2026-10-16' },
-		lastCommit: '2026-10-16',
-		checked: '2026-11-24',
+		lastRelease: { version: '4.3.5', date: '2026-12-03' },
+		lastCommit: '2026-12-06',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/svelte-tel-input', 'https://github.com/gyurielf/svelte-tel-input'],
 	},
-	lastVerified: '2026-11-24',
+	lastVerified: '2026-12-24',
 	notes: [
 		'Ships no visual styles; an optional flags.css sprite sheet is included for building a country selector.',
 		'Phone number parsing and validation come from libphonenumber-js, a regular dependency.',

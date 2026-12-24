@@ -40,7 +40,8 @@ export default defineLibrary({
 		{ id: 'button', name: 'Button', docs: c('button'), notes: 'Primary, secondary, ghost, outline, danger and link variants, plus a full-width block option.' },
 		{ id: 'card', name: 'Card', docs: c('card'), notes: `Title, description and optional image, and can be closable. FillCard (${c('card', 'fillcard')}) is a variant with a solid colored background.` },
 		{ id: 'checkbox', name: 'Checkbox', docs: c('checkbox') },
-		{ id: 'dialog', name: 'Dialog', docs: c('dialog'), notes: `Has built-in cancel and OK actions that can be hidden. A separate Backdrop (${c('backdrop')}) is the dimmed overlay layer.` },
+		{ id: 'dialog', name: 'Dialog', docs: c('dialog'), notes: `Has built-in cancel and OK actions that can be hidden.` },
+		{ id: 'overlay', name: 'Backdrop', docs: c('backdrop'), notes: 'The dimmed layer on its own.' },
 		{ id: 'separator', name: 'Divider', docs: c('divider') },
 		{ id: 'badge', name: 'Badge', docs: s('src-lib-tags-badge-stories-badge-story-svelte'), notes: `A small colored label. Pill (${s('src-lib-tags-pill-stories-pill-story-svelte')}) is the rounded form of the same tag, and Dot (${c('dot')}) is a colored dot with a label.` },
 		{ id: 'select', name: 'Dropdown', docs: c('dropdown'), notes: 'Picks one value from an options list, with placeholder, error and disabled states. Not an action menu.' },
@@ -84,6 +85,6 @@ export default defineLibrary({
 		'Styling is plain scoped CSS that reads --pi-* custom properties, with built-in fallback values matching the light look. The optional Theme component sets a data-theme attribute on the root element and defines light and dark token sets; a variables.css file with the base palette is also exported. No CSS framework or build plugin is needed.',
 		'Colors use named palette variants (pine, flame, mikado, tufts, vivid, bright, neutral) rather than role names on most components; Button and Alert use role-like variants (primary, danger, success, error...).',
 		'The docs are Histoire stories: each page has live variants plus a props, events and slots table. A Figma design file is linked from the README.',
-		'Documented components with no canonical id of their own here: Backdrop, Notification, Pill and Dot. Each is linked from the closest entry above.',
+		'Documented components with no canonical id of their own here: Notification, Pill and Dot. Each is linked from the closest entry above.',
 	],
 })

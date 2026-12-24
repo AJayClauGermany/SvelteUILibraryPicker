@@ -1,7 +1,7 @@
 import { defineLibrary } from '../schema'
 
 const d = 'https://cossui-svelte.com/docs/components'
-const gh = 'https://github.com/cossui-svelte/cossui-svelte/blob/v1.2.0'
+const gh = 'https://github.com/cossui-svelte/cossui-svelte/blob/v1.8.0'
 const content = `${gh}/src/lib/components/app/content/components`
 const ui = `${gh}/src/lib/components/ui`
 
@@ -20,23 +20,25 @@ export default defineLibrary({
 	},
 	svelte: {
 		supported: [5],
-		peerRange: '^5.57.3',
+		peerRange: '^5.59.2',
 		runes: true,
 	},
-	version: '1.2.0',
+	version: '1.8.0',
 	styling: ['copy-paste', 'tailwind'],
 	dependencies: [
 		{ package: 'tailwindcss', kind: 'tailwind', range: '^4', required: true, notes: 'The Get Started guide requires Tailwind CSS v4 (and a shadcn-svelte setup).', source: 'https://cossui-svelte.com/docs/get-started' },
 		{ package: '@shardsui/svelte', kind: 'peer', range: '0.1.0-beta.2', required: true, notes: 'Headless primitives (a Svelte port of Base UI) behind most components; the registry adds it with each component that uses it.', source: `${gh}/static/r/button.json` },
-		{ package: 'tailwind-variants', kind: 'peer', range: '^3.3.1', required: false, notes: 'Added by the registry for components with variants, such as Button and Select.', source: `${gh}/static/r/button.json` },
+		{ package: 'tailwind-variants', kind: 'peer', range: '^4.1.0', required: false, notes: 'Added by the registry for components with variants, such as Button and Select.', source: `${gh}/static/r/button.json` },
 		{ package: 'clsx', kind: 'peer', range: '^2.1.1', required: true, notes: 'Added with the shared `utils` registry item for the `cn()` class helper.', source: `${gh}/static/r/utils.json` },
-		{ package: 'tailwind-merge', kind: 'peer', range: '^3.7.0', required: true, notes: 'Added with the shared `utils` registry item for the `cn()` class helper.', source: `${gh}/static/r/utils.json` },
+		{ package: 'tailwind-merge', kind: 'peer', range: '^3.7.3', required: true, notes: 'Added with the shared `utils` registry item for the `cn()` class helper.', source: `${gh}/static/r/utils.json` },
 		{ package: '@lucide/svelte', kind: 'peer', required: true, notes: 'Icon set imported by many components (e.g. the dialog close button).', source: `${ui}/dialog/dialog-content.svelte` },
 		{ package: '@internationalized/date', kind: 'peer', range: '^3.12.4', required: false, notes: 'Only for the Calendar and date picker components.', source: `${gh}/static/r/calendar.json` },
-		{ package: 'layerchart', kind: 'peer', range: '^2.8.1', required: false, notes: 'Only for the Chart component.', source: `${gh}/static/r/chart.json` },
-		{ package: 'maplibre-gl', kind: 'peer', range: '^6.15.0', required: false, notes: 'Only for the Map component.', source: `${gh}/static/r/map.json` },
-		{ package: '@tiptap/core', kind: 'peer', range: '^3.32.0', required: false, notes: 'Only for the Rich Editor, which also pulls in many other Tiptap packages.', source: `${gh}/static/r/rich-editor.json` },
+		{ package: 'layerchart', kind: 'peer', range: '^2.17.1', required: false, notes: 'Only for the Chart component.', source: `${gh}/static/r/chart.json` },
+		{ package: 'maplibre-gl', kind: 'peer', range: '^6.23.1', required: false, notes: 'Only for the Map component.', source: `${gh}/static/r/map.json` },
+		{ package: '@tiptap/core', kind: 'peer', range: '^3.35.3', required: false, notes: 'Only for the Rich Editor, which also pulls in many other Tiptap packages.', source: `${gh}/static/r/rich-editor.json` },
 		{ package: '@aejkatappaja/phantom-ui', kind: 'peer', range: '^1.6.1', required: false, notes: 'Only for the Skeleton component.', source: `${gh}/static/r/skeleton.json` },
+		{ package: 'embla-carousel-svelte', kind: 'peer', range: '^8.6.0', required: false, notes: 'Only for the Carousel component.', source: `${gh}/static/r/carousel.json` },
+		{ package: 'places-autocomplete-svelte', kind: 'peer', range: '^2.2.26', required: false, notes: 'Only for the Places Autocomplete component, which also needs a Google Maps API key.', source: `${gh}/static/r/places-autocomplete.json` },
 	],
 	features: ['typescript', 'semantic-colors', 'theming', 'dark-mode', 'forms', 'charts', 'runes'],
 	components: [
@@ -141,7 +143,9 @@ export default defineLibrary({
 		{ id: 'calendar', name: 'Calendar', docs: `${d}/calendar` },
 		{ id: 'range-calendar', name: 'Calendar (range selection)', docs: `${d}/calendar`, notes: 'A range mode of the Calendar component, not a separate component.' },
 		{ id: 'card', name: 'Card', docs: `${d}/card`, notes: 'A related Frame component groups content in framed panels.' },
+		{ id: 'carousel', name: 'Carousel', docs: `${d}/carousel`, notes: 'Built on Embla Carousel.' },
 		{ id: 'chart', name: 'Chart', docs: `${d}/chart`, notes: 'Built on LayerChart.' },
+		{ id: 'chat', name: 'Chat UI', docs: 'https://cossui-svelte.com/docs/chat', notes: 'A family for conversations; the message input is the separate Composer component (/docs/components/composer).' },
 		{
 			id: 'checkbox',
 			name: 'Checkbox',
@@ -346,6 +350,7 @@ export default defineLibrary({
 				},
 			},
 		},
+		{ id: 'places-autocomplete', name: 'Places Autocomplete', docs: `${d}/places-autocomplete`, notes: 'Wraps places-autocomplete-svelte and needs a Google Maps API key.' },
 		{ id: 'pin-input', name: 'OTP Field', docs: `${d}/otp-field` },
 		{
 			id: 'pagination',
@@ -678,16 +683,17 @@ export default defineLibrary({
 		},
 	},
 	maintenance: {
-		lastRelease: { version: '1.2.0', date: '2026-11-11' },
-		lastCommit: '2026-11-20',
-		checked: '2026-11-24',
+		lastRelease: { version: '1.8.0', date: '2026-12-24' },
+		lastCommit: '2026-12-24',
+		checked: '2026-12-24',
 		sources: ['https://github.com/cossui-svelte/cossui-svelte'],
 	},
-	lastVerified: '2026-11-22',
+	lastVerified: '2026-12-24',
 	notes: [
 		'Installed from a shadcn-svelte registry: `shadcn-svelte add https://cossui-svelte.com/r/<name>.json` copies the source into your project (jsrepo can also read the registry). There is no importable npm package; `cossui-svelte` on npm is a placeholder.',
-		'`version` is the registry repo release (v1.2.0), not an npm version; the Svelte peer range comes from the repo package.json.',
+		'`version` is the registry repo release (v1.8.0), not an npm version; the Svelte peer range comes from the repo package.json.',
 		'Components import each other through a `#lib/*` subpath import that you add to your package.json.',
-		'Components without a canonical id here: Autocomplete, Checkbox Group, Composer (chat input), Field, Fieldset, Frame, Input Group, Link Preview, Places Autocomplete (Google Places), Segmented Control and Sheet. The site also documents a Chat UI family, hooks, and a large catalog of example "particles" and "blocs".',
+		'Documented components with no canonical id here: Checkbox Group, Field, Fieldset, Frame, Input Group, Link Preview, Questionnaire, Segmented Control and Sheet. Autocomplete is a second match for Combobox and Composer is named under Chat.',
+		'The registry lists a Split Pane item marked to-do, with an empty source file and no docs page, so Resizable is not mapped. The site also documents hooks and a large catalog of example "particles" and "blocs".',
 	],
 })

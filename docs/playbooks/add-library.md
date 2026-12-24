@@ -13,6 +13,10 @@ Works for any agent or human. Output: one file, `src/lib/data/libraries/<id>.ts`
 - It isn't already listed (`pnpm about <name>` finds ids, names and package names).
 - Old, idle, Svelte 3/4-only or archived libraries are welcome: the maintenance badge tells readers
   where they stand. A missing LICENSE file or missing public docs still rules a library out.
+- Its install command points at something published. If the docs say `npx <name>` or
+  `npm install <name>` and `npm view <name>` finds nothing, don't list it.
+- If it only has to wait (prerelease, docs still being built), add it to `scripts/watchlist.js`
+  instead, so `pnpm check:updates` reports when that changes.
 
 ## 2. Gather facts from primary sources
 
@@ -25,7 +29,7 @@ Works for any agent or human. Output: one file, `src/lib/data/libraries/<id>.ts`
 | `docs`, `repository` | Package `homepage`/`repository` fields and the README |
 | `components[].docs` | The docs site, or the docs source routing in the repo (e.g. `docs/content/components/x.md` gives `/docs/components/x`) |
 | `dependencies` | `npm view <pkg>@<version> peerDependencies peerDependenciesMeta --json`, plus the install / getting-started and theming docs (Tailwind, UnoCSS, Sass, PostCSS, CSS framework, Vite plugins) |
-| `features` | The docs and source, against the definitions in `featureInfo` in `schema.ts` (e.g. `semantic-colors` needs role-based color props the theme maps; `accessibility` needs per-component keyboard/ARIA docs) |
+| `features` | The docs and source, against the definitions in `featureInfo` in `schema.ts` (e.g. `semantic-colors` needs role-based color props the theme maps; `accessibility` needs keyboard/ARIA docs on most interactive components' pages) |
 | `ai` | Look for `llms.txt`, MCP servers, `AGENTS.md`/`CLAUDE.md`, CONTRIBUTING sections on AI, and LICENSE terms |
 | `maintenance` | `pnpm facts <id>` (npm release dates and `deprecated`, last commit, archived flag), plus the README and docs for an explicit deprecation notice |
 
@@ -46,7 +50,8 @@ else. `pnpm validate` fails until no `TODO` is left. Then follow `src/lib/data/s
 - `dependencies`: packages the user adds to *their* project besides `svelte` and `packages`. Don't
   list the library's regular `dependencies` (npm installs those). Each item needs `kind`, `required`
   (does a basic install need it?) and a `source` URL. Use `[]` when nothing else is needed. If
-  `styling` includes `tailwind`, list `tailwindcss` as required with its major in `range`.
+  `styling` includes `tailwind`, list `tailwindcss` as required with its major in `range`. List
+  `@tailwindcss/vite` only when the library's own setup docs tell you to install it.
 - `ai.status`:
   - `welcomes`: an explicit pro-AI signal (llms.txt, MCP, agent skills, AI docs).
   - `no-statement`: you checked and found nothing.

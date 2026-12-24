@@ -11,7 +11,7 @@
  * Needs GITHUB_TOKEN and GITHUB_REPOSITORY; the event commands also read GITHUB_EVENT_PATH.
  * DRY_RUN=1 logs every write instead of sending it (reads still hit the API).
  *
- * API use is kept small: an event costs 2 to 4 requests, the daily stale run 2 plus one per
+ * API use is kept small: an event costs 2 to 5 requests, the daily stale run 2 plus one per
  * claimed issue without a linked PR, and the weekly contributors run reads only what changed
  * since the last run.
  */
@@ -32,13 +32,16 @@ const READY_LABEL = 'pr-allowed'
 const EXEMPT_ISSUE_LABEL = 'maintainer-request'
 const BOT = 'github-actions[bot]'
 const MAINTAINERS = new Set(['OWNER', 'MEMBER', 'COLLABORATOR'])
+const MAINTAINER_ROLES = new Set(['admin', 'maintain', 'write', 'triage'])
 
 /**
  * 'maintainer' (no limits), 'returning' (has a commit in this repo, i.e. a merged PR) or 'first'.
- * Uses the author_association GitHub sends with every event, so it costs no request.
+ * `association` is the author_association GitHub sends with every event. It hides private
+ * organization membership (a maintainer then reads as CONTRIBUTOR or NONE), so `role`, the
+ * person's actual role in the repository, decides when the association doesn't say maintainer.
  */
-export function tier(association) {
-	if (MAINTAINERS.has(association)) return 'maintainer'
+export function tier(association, role) {
+	if (MAINTAINERS.has(association) || MAINTAINER_ROLES.has(role)) return 'maintainer'
 	return association === 'CONTRIBUTOR' ? 'returning' : 'first'
 }
 
@@ -125,7 +128,7 @@ async function api(method, path, body) {
 		},
 		body: body ? JSON.stringify(body) : undefined,
 	})
-	if (!res.ok) throw new Error(`${method} ${path}: ${res.status} ${await res.text()}`)
+	if (!res.ok) throw Object.assign(new Error(`${method} ${path}: ${res.status} ${await res.text()}`), { status: res.status })
 	return res.status === 204 ? {} : res.json()
 }
 
@@ -143,6 +146,21 @@ const isIssue = item => !item.pull_request
 const comment = (n, body) => api('POST', `repos/${REPO}/issues/${n}/comments`, { body })
 const openAssigned = async login => (await list(`repos/${REPO}/issues?state=open&assignee=${encodeURIComponent(login)}`)).filter(isIssue)
 const openCreated = async login => list(`repos/${REPO}/issues?state=open&creator=${encodeURIComponent(login)}`)
+
+/**
+ * tier() for a person, looking up their repository role only when the association isn't enough.
+ * Any failure other than "not a collaborator" throws, so a failed lookup never closes anything.
+ */
+export async function tierOf(login, association, get = path => api('GET', path)) {
+	if (tier(association) === 'maintainer') return 'maintainer'
+	const role = await get(`repos/${REPO}/collaborators/${encodeURIComponent(login)}/permission`)
+		.then(p => p.role_name ?? p.permission, (e) => {
+			if (e.status === 404) return undefined
+			throw e
+		})
+	return tier(association, role)
+}
+
 const contributing = `https://github.com/${REPO}/blob/main/CONTRIBUTING.md`
 const days = ms => ms / 86_400_000
 
@@ -176,7 +194,7 @@ async function onComment() {
 	if (assignees.length) {
 		return comment(n, `@${login} this issue is already claimed by ${assignees.map(a => '@' + a).join(', ')}. Claims are released after ${CLAIM_DAYS} days without a pull request. [Unclaimed issues](https://github.com/${REPO}/issues?q=is%3Aissue+is%3Aopen+label%3A${READY_LABEL}+no%3Aassignee).`)
 	}
-	const t = tier(c.author_association)
+	const t = await tierOf(login, c.author_association)
 	if (t !== 'maintainer') {
 		const held = await openAssigned(login)
 		const max = LIMITS.claims[t]
@@ -200,8 +218,9 @@ Your pull request is linked to this issue automatically. See [CONTRIBUTING.md]($
 async function onPullRequestOpened() {
 	const { pull_request: pr } = readEvent()
 	const login = pr.user.login
-	const t = tier(pr.author_association)
-	if (t === 'maintainer' || pr.user.type === 'Bot') return
+	if (pr.user.type === 'Bot') return
+	const t = await tierOf(login, pr.author_association)
+	if (t === 'maintainer') return
 
 	const open = (await openCreated(login)).filter(i => i.pull_request)
 	const max = LIMITS.prs[t]
@@ -222,9 +241,9 @@ async function onPullRequestOpened() {
 async function onIssueOpened() {
 	const { issue } = readEvent()
 	const login = issue.user.login
-	const t = tier(issue.author_association)
-	if (t === 'maintainer' || issue.user.type === 'Bot') return
-	if (issue.labels.some(l => l.name === EXEMPT_ISSUE_LABEL)) return
+	if (issue.user.type === 'Bot' || issue.labels.some(l => l.name === EXEMPT_ISSUE_LABEL)) return
+	const t = await tierOf(login, issue.author_association)
+	if (t === 'maintainer') return
 	const open = (await openCreated(login)).filter(isIssue)
 	const max = LIMITS.issues[t]
 	if (open.length <= max) return

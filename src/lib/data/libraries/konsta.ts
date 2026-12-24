@@ -3,8 +3,8 @@ import { defineLibrary } from '../schema'
 // Docs site source lives in a separate repo (konstaui/konstaui.com, Next.js static export):
 // `src/pages/svelte/<name>.mdx` becomes https://konstaui.com/svelte/<name>.
 const d = 'https://konstaui.com/svelte'
-// Props were read from the Svelte component source at the v5.5.0 tag.
-const src = (name: string) => `https://github.com/konstaui/konsta/blob/v5.5.0/src/svelte/components/${name}.svelte`
+// Props were read from the Svelte component source at the v5.6.0 tag.
+const src = (name: string) => `https://github.com/konstaui/konsta/blob/v5.6.0/src/svelte/components/${name}.svelte`
 
 export default defineLibrary({
 	id: 'konsta',
@@ -23,7 +23,7 @@ export default defineLibrary({
 		supported: [5],
 		runes: true,
 	},
-	version: '5.5.0',
+	version: '5.6.0',
 	styling: ['tailwind'],
 	dependencies: [
 		{
@@ -31,8 +31,8 @@ export default defineLibrary({
 			kind: 'tailwind',
 			range: '4',
 			required: true,
-			notes: 'The install docs assume a project already set up with Tailwind and import konsta/svelte/theme.css after it; the 5.0.0 changelog moved Konsta to the Tailwind v4 API. Add Tailwind the way its own guide describes for your setup.',
-			source: 'https://konstaui.com/svelte/installation',
+			notes: 'The release notes say Konsta moved to the Tailwind v4 API (5.0.0). The install page assumes a project already set up with Tailwind, names no version, and imports konsta/svelte/theme.css after tailwindcss.',
+			source: 'https://konstaui.com/release-notes',
 		},
 	],
 	features: ['typescript', 'theming', 'dark-mode', 'runes'],
@@ -266,6 +266,8 @@ export default defineLibrary({
 			},
 		},
 		{ id: 'search', name: 'Searchbar', docs: `${d}/searchbar` },
+		{ id: 'chip', name: 'Chip', docs: `${d}/chip`, notes: 'Small block for a tag or contact, with optional media and a delete button.' },
+		{ id: 'chat', name: 'Messages', docs: `${d}/messages`, notes: `Messages, Message and MessagesTitle show a conversation; Messagebar, the composer, has its own page: ${d}/messagebar` },
 		{
 			id: 'dialog',
 			name: 'Popup',
@@ -392,7 +394,6 @@ export default defineLibrary({
 			id: 'badge',
 			name: 'Badge',
 			docs: `${d}/badge`,
-			notes: 'Chip is a separate component for larger tag-like labels.',
 			api: {
 				style: 'props',
 				parts: ['Badge'],
@@ -450,7 +451,7 @@ export default defineLibrary({
 		'class': {
 			value: 'merged with tailwind-merge',
 			notes: 'A colors prop takes per-state Tailwind classes; ios and material force one theme.',
-			source: 'https://github.com/konstaui/konsta/blob/v5.5.0/src/shared/cls.js',
+			source: 'https://github.com/konstaui/konsta/blob/v5.6.0/src/shared/cls.js',
 		},
 		'rest-props': {
 			value: 'forwarded to the root element',
@@ -467,17 +468,17 @@ export default defineLibrary({
 		},
 	},
 	maintenance: {
-		lastRelease: { version: '5.5.0', date: '2026-09-28' },
-		lastCommit: '2026-10-15',
-		checked: '2026-11-24',
+		lastRelease: { version: '5.6.0', date: '2026-11-27' },
+		lastCommit: '2026-12-02',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/konsta', 'https://github.com/konstaui/konsta'],
 	},
-	lastVerified: '2026-11-22',
+	lastVerified: '2026-12-24',
 	notes: [
 		'The npm package declares no svelte peer dependency. Svelte 5 support comes from the repo: devDependency svelte ^5.37.1 in package.json and the 5.0.0 CHANGELOG entry saying all Svelte components moved to the runes API (snippets instead of slots).',
 		'One package for three frameworks; Svelte components are imported from konsta/svelte and the theme CSS from konsta/svelte/theme.css.',
 		'Theme colors are set in a Tailwind @theme declaration with --color-brand- variables; extra brand colors are applied with a k-color-brand-<name> class rather than a color prop.',
 		'Each component renders in an iOS or a Material look depending on the theme set on App / KonstaProvider.',
-		'Layout and app-shell components (App, Page, Block, Messages, Messagebar, Glass) have no canonical id here.',
+		'Layout and app-shell components (App, Page, Block, Glass) have no canonical id here.',
 	],
 })

@@ -5,7 +5,8 @@ title: Licenses & AI policy
 ## Licenses
 
 Every library entry records its license as an [SPDX identifier](https://spdx.org/licenses/) with a
-link to the LICENSE file in its repository. How we use library material:
+link to the LICENSE file in its repository. A LICENSE whose text matches no SPDX license is shown as
+"Custom license", with a note on what it says; read the file before you rely on it. How we use library material:
 
 | What | Allowed here? |
 | --- | --- |

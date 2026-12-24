@@ -1,11 +1,39 @@
 import { describe, expect, it } from 'vitest'
-import { addContributions, linkedIssues, parseCommand, renderContributors, tier, withClosingLine } from './contributions.js'
+import { addContributions, linkedIssues, parseCommand, renderContributors, tier, tierOf, withClosingLine } from './contributions.js'
 
 describe('tier', () => {
 	it('exempts maintainers and tells first-time from returning contributors', () => {
 		for (const a of ['OWNER', 'MEMBER', 'COLLABORATOR']) expect(tier(a)).toBe('maintainer')
 		expect(tier('CONTRIBUTOR')).toBe('returning')
 		for (const a of ['FIRST_TIME_CONTRIBUTOR', 'FIRST_TIMER', 'NONE', undefined]) expect(tier(a)).toBe('first')
+	})
+})
+
+describe('tierOf', () => {
+	const role = role_name => async () => ({ role_name })
+	const failing = status => async () => {
+		throw Object.assign(new Error('request failed'), { status })
+	}
+
+	it('recognises maintainers whose organization membership is private', async () => {
+		for (const r of ['admin', 'maintain', 'write', 'triage']) {
+			expect(await tierOf('mo', 'CONTRIBUTOR', role(r))).toBe('maintainer')
+			expect(await tierOf('mo', 'NONE', role(r))).toBe('maintainer')
+		}
+	})
+
+	it('keeps the limits for everyone else', async () => {
+		expect(await tierOf('bea', 'CONTRIBUTOR', role('read'))).toBe('returning')
+		expect(await tierOf('cy', 'NONE', role('read'))).toBe('first')
+		expect(await tierOf('cy', 'NONE', failing(404))).toBe('first')
+	})
+
+	it('skips the lookup when the event already says maintainer', async () => {
+		expect(await tierOf('mo', 'MEMBER', failing(500))).toBe('maintainer')
+	})
+
+	it('fails instead of applying a limit when the lookup fails', async () => {
+		await expect(tierOf('mo', 'NONE', failing(403))).rejects.toThrow()
 	})
 })
 

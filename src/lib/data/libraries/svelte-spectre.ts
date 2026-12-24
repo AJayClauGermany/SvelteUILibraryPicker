@@ -37,7 +37,8 @@ export default defineLibrary({
 		{ id: 'combobox', name: 'Autocomplete', docs: c('autocomplete'), notes: 'Filters a predefined list as you type, with optional grouping; picked values show as removable chips.' },
 		{ id: 'tags-input', name: 'Autocomplete', docs: c('autocomplete'), notes: 'A creatable option lets you add values that are not in the list, each shown as a chip.' },
 		{ id: 'avatar', name: 'Avatar', docs: c('avatar'), notes: 'Image or initials, with sizes, a presence status and an optional badge.' },
-		{ id: 'badge', name: 'Badge', docs: c('badge'), notes: `A number or dot attached to another element, available as a component or a badge action. For a standalone tag-like label see Chip: ${c('chip')}` },
+		{ id: 'chip', name: 'Chip', docs: c('chip'), notes: 'Small block with an optional avatar, an active state and a close button.' },
+		{ id: 'badge', name: 'Badge', docs: c('badge'), notes: `A number or dot attached to another element, available as a component or a badge action.` },
 		{ id: 'breadcrumb', name: 'Breadcrumbs', docs: c('breadcrumbs') },
 		{ id: 'button', name: 'Button', docs: c('button'), notes: 'Variants, sizes, loading and active states, built-in tooltip props, and an href that renders a link. IconButton is shown on the same page.' },
 		{ id: 'button-group', name: 'ButtonGroup', docs: c('button'), notes: 'Shown in the Button groups section of the Button page.' },
@@ -93,6 +94,6 @@ export default defineLibrary({
 		'The docs site doubles as a component explorer with knobs and API tables per page. Its installation and customize pages describe working in the library repo (install, dev server, package build) rather than adding the package to your own app, and the customize page is marked as under construction.',
 		'Theming means editing the Sass variables in the repo and building your own package; there is no runtime theme layer. A dark palette applies automatically with prefers-color-scheme, or can be forced with a color-scheme="dark" or "light" attribute on an ancestor element.',
 		'Types ship as generated .d.ts files next to each component.',
-		'Chip, Bars and Menu have their own docs pages and are linked from the Badge, Progress and Dropdown entries. Documented components with no canonical id here: Container, Hero, Tile, PeriodicTable (a chemical element picker) and CIFPlayer (a viewer for crystal structure files). The Transition page is a placeholder marked under construction.',
+		'Bars and Menu have their own docs pages and are linked from the Progress and Dropdown entries. Documented components with no canonical id here: Container, Hero, Tile, PeriodicTable (a chemical element picker) and CIFPlayer (a viewer for crystal structure files). The Transition page is a placeholder marked under construction.',
 	],
 })

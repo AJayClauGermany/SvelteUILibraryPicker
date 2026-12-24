@@ -20,11 +20,10 @@ export default defineLibrary({
 		peerRange: '^5.0.0',
 		runes: true,
 	},
-	version: '1.8.0',
+	version: '1.8.2',
 	styling: ['copy-paste', 'tailwind'],
 	dependencies: [
 		{ package: 'tailwindcss', kind: 'tailwind', range: '^4.0.0', required: true, notes: 'The init command refuses to run without Tailwind CSS v4.', source: 'https://github.com/huntabyte/shadcn-svelte/blob/main/packages/cli/src/commands/init/preflight.ts' },
-		{ package: '@tailwindcss/vite', kind: 'build-plugin', required: false, notes: 'Tailwind v4 Vite plugin; the install guides add it through `sv add tailwindcss` (or `astro add tailwind`).', source: 'https://shadcn-svelte.com/docs/migration/tailwind-v4' },
 		{ package: 'tailwind-variants', kind: 'peer', required: true, notes: 'Added by the CLI on init; used for component variants.', source: 'https://shadcn-svelte.com/docs/installation/manual' },
 		{ package: 'cn', kind: 'peer', required: true, notes: 'Added by the CLI on init; provides the class-merging helper in lib/utils.', source: 'https://shadcn-svelte.com/docs/installation/manual' },
 		{ package: 'tw-animate-css', kind: 'peer', required: true, notes: 'Added by the CLI on init; imported in the global CSS for animations.', source: 'https://shadcn-svelte.com/docs/installation/manual' },
@@ -38,7 +37,7 @@ export default defineLibrary({
 		{ id: 'accordion', name: 'Accordion', docs: `${d}/accordion`, api: {
 			style: 'compound',
 			parts: ['Accordion.Root', 'Accordion.Item', 'Accordion.Trigger', 'Accordion.Content'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/accordion/accordion.svelte',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/accordion/accordion.svelte',
 			props: {
 				value: { name: 'value', on: 'Accordion.Root', bindable: true, notes: 'A string in single mode, an array in multiple mode.' },
 				onValueChange: { name: 'onValueChange', on: 'Accordion.Root', notes: 'Passed through to the Bits UI part it wraps.' },
@@ -52,7 +51,7 @@ export default defineLibrary({
 		{ id: 'alert', name: 'Alert', docs: `${d}/alert`, api: {
 			style: 'compound',
 			parts: ['Alert.Root', 'Alert.Title', 'Alert.Description', 'Alert.Action'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/alert/alert.svelte',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/alert/alert.svelte',
 			props: {
 				variant: { name: 'variant', on: 'Alert.Root', values: ['default', 'destructive'], default: 'default' },
 				color: null,
@@ -68,7 +67,7 @@ export default defineLibrary({
 		{ id: 'avatar', name: 'Avatar', docs: `${d}/avatar`, api: {
 			style: 'compound',
 			parts: ['Avatar.Root', 'Avatar.Image', 'Avatar.Fallback'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/avatar/avatar.svelte',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/avatar/avatar.svelte',
 			props: {
 				src: { name: 'src', on: 'Avatar.Image', notes: 'Passed through to the native <img>.' },
 				alt: { name: 'alt', on: 'Avatar.Image', notes: 'Passed through to the native <img>.' },
@@ -80,7 +79,7 @@ export default defineLibrary({
 		{ id: 'badge', name: 'Badge', docs: `${d}/badge`, api: {
 			style: 'props',
 			parts: ['Badge'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/badge/badge.svelte',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/badge/badge.svelte',
 			props: {
 				variant: { name: 'variant', values: ['default', 'secondary', 'destructive', 'outline', 'ghost', 'link'], default: 'default' },
 				color: null,
@@ -93,7 +92,7 @@ export default defineLibrary({
 		{ id: 'button', name: 'Button', docs: `${d}/button`, api: {
 			style: 'props',
 			parts: ['Button'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/button/button.svelte',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/button/button.svelte',
 			props: {
 				onclick: { name: 'onclick', notes: 'Passed through to the native <button> or <a>.' },
 				disabled: { name: 'disabled', notes: 'On a link it sets aria-disabled and drops the href.' },
@@ -113,10 +112,12 @@ export default defineLibrary({
 		{ id: 'card', name: 'Card', docs: `${d}/card` },
 		{ id: 'carousel', name: 'Carousel', docs: `${d}/carousel`, notes: 'Built on Embla Carousel.' },
 		{ id: 'chart', name: 'Chart', docs: `${d}/chart`, notes: 'Built on LayerChart.' },
+		{ id: 'effects', name: 'shimmer', docs: 'https://shadcn-svelte.com/docs/utils/shimmer', notes: 'A CSS utility for a shimmering text effect; scroll-fade (/docs/utils/scroll-fade) is a second one that fades scrollable edges.' },
+		{ id: 'chat', name: 'Message', docs: `${d}/message`, notes: 'One message with avatar, header and footer; Message Scroller, Bubble, Attachment, Marker, Trace and Questionnaire are companion components with their own pages (message-scroller, bubble, attachment, marker, trace, questionnaire).' },
 		{ id: 'checkbox', name: 'Checkbox', docs: `${d}/checkbox`, api: {
 			style: 'props',
 			parts: ['Checkbox'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/checkbox/checkbox.svelte',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/checkbox/checkbox.svelte',
 			props: {
 				checked: { name: 'checked', bindable: true, default: 'false' },
 				onCheckedChange: { name: 'onCheckedChange', notes: 'Passed through to the Bits UI part it wraps.' },
@@ -133,7 +134,7 @@ export default defineLibrary({
 		{ id: 'collapsible', name: 'Collapsible', docs: `${d}/collapsible`, api: {
 			style: 'compound',
 			parts: ['Collapsible.Root', 'Collapsible.Trigger', 'Collapsible.Content'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/collapsible/collapsible.svelte',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/collapsible/collapsible.svelte',
 			props: {
 				open: { name: 'open', on: 'Collapsible.Root', bindable: true, default: 'false' },
 				onOpenChange: { name: 'onOpenChange', on: 'Collapsible.Root', notes: 'Passed through to the Bits UI part it wraps.' },
@@ -143,7 +144,7 @@ export default defineLibrary({
 		{ id: 'combobox', name: 'Combobox', docs: `${d}/combobox`, api: {
 			style: 'compound',
 			parts: ['Popover.Root', 'Popover.Trigger', 'Popover.Content', 'Command.Root', 'Command.Input', 'Command.Item'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/content/components/combobox.md',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/content/components/combobox.md',
 			props: {
 				value: null,
 				onValueChange: { name: 'onSelect', on: 'Command.Item', notes: 'A recipe, not a component: each item runs it and the example keeps the choice in its own state.' },
@@ -162,7 +163,7 @@ export default defineLibrary({
 		{ id: 'date-picker', name: 'Date Picker', docs: `${d}/date-picker`, api: {
 			style: 'compound',
 			parts: ['Popover.Root', 'Popover.Trigger', 'Popover.Content', 'Calendar'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/content/components/date-picker.md',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/content/components/date-picker.md',
 			props: {
 				value: { name: 'value', on: 'Calendar', bindable: true, notes: 'A DateValue from @internationalized/date.' },
 				onValueChange: { name: 'onValueChange', on: 'Calendar', notes: 'Passed through to the Bits UI part it wraps.' },
@@ -180,7 +181,7 @@ export default defineLibrary({
 		{ id: 'dialog', name: 'Dialog', docs: `${d}/dialog`, api: {
 			style: 'compound',
 			parts: ['Dialog.Root', 'Dialog.Trigger', 'Dialog.Content', 'Dialog.Header', 'Dialog.Title', 'Dialog.Description', 'Dialog.Footer'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/dialog/dialog-content.svelte',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/dialog/dialog-content.svelte',
 			props: {
 				open: { name: 'open', on: 'Dialog.Root', bindable: true, default: 'false' },
 				onOpenChange: { name: 'onOpenChange', on: 'Dialog.Root', notes: 'Passed through to the Bits UI part it wraps.' },
@@ -211,7 +212,7 @@ export default defineLibrary({
 		{ id: 'dropdown-menu', name: 'Dropdown Menu', docs: `${d}/dropdown-menu`, api: {
 			style: 'compound',
 			parts: ['DropdownMenu.Root', 'DropdownMenu.Trigger', 'DropdownMenu.Content', 'DropdownMenu.Item'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-content.svelte',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/dropdown-menu/dropdown-menu-content.svelte',
 			props: {
 				open: { name: 'open', on: 'DropdownMenu.Root', bindable: true, default: 'false' },
 				onOpenChange: { name: 'onOpenChange', on: 'DropdownMenu.Root', notes: 'Passed through to the Bits UI part it wraps.' },
@@ -228,7 +229,7 @@ export default defineLibrary({
 		{ id: 'input', name: 'Input', docs: `${d}/input`, notes: 'An Input Group component for addons is also available.', api: {
 			style: 'props',
 			parts: ['Input'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/input/input.svelte',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/input/input.svelte',
 			props: {
 				value: { name: 'value', bindable: true },
 				oninput: { name: 'oninput', notes: 'Passed through to the native <input>.' },
@@ -256,7 +257,7 @@ export default defineLibrary({
 		{ id: 'pagination', name: 'Pagination', docs: `${d}/pagination`, api: {
 			style: 'compound',
 			parts: ['Pagination.Root', 'Pagination.Content', 'Pagination.Item', 'Pagination.Previous', 'Pagination.Link', 'Pagination.Ellipsis', 'Pagination.Next'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/pagination/pagination.svelte',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/pagination/pagination.svelte',
 			props: {
 				page: { name: 'page', on: 'Pagination.Root', bindable: true, default: '1' },
 				onPageChange: { name: 'onPageChange', on: 'Pagination.Root', notes: 'Passed through to the Bits UI part it wraps.' },
@@ -270,7 +271,7 @@ export default defineLibrary({
 		{ id: 'popover', name: 'Popover', docs: `${d}/popover`, api: {
 			style: 'compound',
 			parts: ['Popover.Root', 'Popover.Trigger', 'Popover.Content'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/popover/popover-content.svelte',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/popover/popover-content.svelte',
 			props: {
 				open: { name: 'open', on: 'Popover.Root', bindable: true, default: 'false' },
 				onOpenChange: { name: 'onOpenChange', on: 'Popover.Root', notes: 'Passed through to the Bits UI part it wraps.' },
@@ -285,7 +286,7 @@ export default defineLibrary({
 		{ id: 'progress', name: 'Progress', docs: `${d}/progress`, api: {
 			style: 'props',
 			parts: ['Progress'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/progress/progress.svelte',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/progress/progress.svelte',
 			props: {
 				value: { name: 'value', notes: 'Passed through to the Bits UI part it wraps.' },
 				max: { name: 'max', default: '100' },
@@ -298,7 +299,7 @@ export default defineLibrary({
 		{ id: 'radio-group', name: 'Radio Group', docs: `${d}/radio-group`, api: {
 			style: 'compound',
 			parts: ['RadioGroup.Root', 'RadioGroup.Item'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/radio-group/radio-group.svelte',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/radio-group/radio-group.svelte',
 			props: {
 				value: { name: 'value', on: 'RadioGroup.Root', bindable: true, default: '""' },
 				onValueChange: { name: 'onValueChange', on: 'RadioGroup.Root', notes: 'Passed through to the Bits UI part it wraps.' },
@@ -315,7 +316,7 @@ export default defineLibrary({
 		{ id: 'select', name: 'Select', docs: `${d}/select`, notes: 'A styled Native Select is also available.', api: {
 			style: 'compound',
 			parts: ['Select.Root', 'Select.Trigger', 'Select.Value', 'Select.Content', 'Select.Item'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/select/select.svelte',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/select/select.svelte',
 			props: {
 				value: { name: 'value', on: 'Select.Root', bindable: true },
 				onValueChange: { name: 'onValueChange', on: 'Select.Root', notes: 'Passed through to the Bits UI part it wraps.' },
@@ -335,7 +336,7 @@ export default defineLibrary({
 		{ id: 'separator', name: 'Separator', docs: `${d}/separator`, api: {
 			style: 'props',
 			parts: ['Separator'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/separator/separator.svelte',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/separator/separator.svelte',
 			props: {
 				orientation: { name: 'orientation', values: ['horizontal', 'vertical'], default: 'horizontal', notes: 'Passed through to the Bits UI part it wraps.' },
 				decorative: { name: 'decorative', default: 'false', notes: 'Passed through to the Bits UI part it wraps.' },
@@ -347,7 +348,7 @@ export default defineLibrary({
 		{ id: 'slider', name: 'Slider', docs: `${d}/slider`, api: {
 			style: 'props',
 			parts: ['Slider'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/slider/slider.svelte',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/slider/slider.svelte',
 			props: {
 				value: { name: 'value', bindable: true, notes: 'A number with type="single", an array with type="multiple".' },
 				onValueChange: { name: 'onValueChange', notes: 'Passed through to the Bits UI part it wraps.' },
@@ -364,7 +365,7 @@ export default defineLibrary({
 		{ id: 'spinner', name: 'Spinner', docs: `${d}/spinner`, api: {
 			style: 'props',
 			parts: ['Spinner'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/spinner/spinner.svelte',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/spinner/spinner.svelte',
 			props: {
 				size: null,
 				color: { name: 'color', notes: 'Forwarded to the icon as a plain color value, not a theme role.' },
@@ -374,7 +375,7 @@ export default defineLibrary({
 		{ id: 'switch', name: 'Switch', docs: `${d}/switch`, api: {
 			style: 'props',
 			parts: ['Switch'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/switch/switch.svelte',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/switch/switch.svelte',
 			props: {
 				checked: { name: 'checked', bindable: true, default: 'false' },
 				onCheckedChange: { name: 'onCheckedChange', notes: 'Passed through to the Bits UI part it wraps.' },
@@ -390,7 +391,7 @@ export default defineLibrary({
 		{ id: 'tabs', name: 'Tabs', docs: `${d}/tabs`, api: {
 			style: 'compound',
 			parts: ['Tabs.Root', 'Tabs.List', 'Tabs.Trigger', 'Tabs.Content'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/tabs/tabs.svelte',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/tabs/tabs.svelte',
 			props: {
 				value: { name: 'value', on: 'Tabs.Root', bindable: true, default: '""' },
 				onValueChange: { name: 'onValueChange', on: 'Tabs.Root', notes: 'Passed through to the Bits UI part it wraps.' },
@@ -404,7 +405,7 @@ export default defineLibrary({
 		{ id: 'textarea', name: 'Textarea', docs: `${d}/textarea`, api: {
 			style: 'props',
 			parts: ['Textarea'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/textarea/textarea.svelte',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/textarea/textarea.svelte',
 			props: {
 				value: { name: 'value', bindable: true },
 				oninput: { name: 'oninput', notes: 'Passed through to the native <textarea>.' },
@@ -435,7 +436,7 @@ export default defineLibrary({
 		{ id: 'toggle', name: 'Toggle', docs: `${d}/toggle`, api: {
 			style: 'props',
 			parts: ['Toggle'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/toggle/toggle.svelte',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/toggle/toggle.svelte',
 			props: {
 				pressed: { name: 'pressed', bindable: true, default: 'false' },
 				onPressedChange: { name: 'onPressedChange', notes: 'Passed through to the Bits UI part it wraps.' },
@@ -448,7 +449,7 @@ export default defineLibrary({
 		{ id: 'tooltip', name: 'Tooltip', docs: `${d}/tooltip`, api: {
 			style: 'compound',
 			parts: ['Tooltip.Provider', 'Tooltip.Root', 'Tooltip.Trigger', 'Tooltip.Content'],
-			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/tooltip/tooltip-content.svelte',
+			source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/tooltip/tooltip-content.svelte',
 			props: {
 				content: { name: 'Tooltip.Content', notes: 'A part, not a prop.' },
 				placement: { name: 'side', on: 'Tooltip.Content', values: ['top', 'bottom', 'left', 'right'], default: 'top' },
@@ -478,25 +479,24 @@ export default defineLibrary({
 		llmsTxt: 'https://shadcn-svelte.com/llms.txt',
 	},
 	conventions: {
-		'events': { value: 'callback props: `onclick`, `onOpenChange`, `onValueChange`', notes: 'Mostly forwarded to the Bits UI part or native element underneath.', source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/dialog/dialog.svelte' },
-		'binding': { value: '`bind:open` / `bind:value` / `bind:checked`', source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/content/components/checkbox.md' },
-		'ref': { value: '`bind:ref`', source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/button/button.svelte' },
-		'class': { value: 'merged with the component classes through `cn()` from lib/utils', source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/utils.ts' },
-		'rest-props': { value: 'forwarded to the wrapped Bits UI part or native element', source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/ui/input/input.svelte' },
-		'render-delegation': { value: '`child` snippet on parts that keep it from Bits UI (e.g. triggers)', notes: 'Some wrappers, such as Checkbox and Switch, drop it.', source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/src/lib/registry/examples/collapsible-settings.svelte' },
-		'composition': { value: 'copied source; simple controls are one component (`Button`), the rest compound parts (`Dialog.Root`, `Dialog.Content`...)', source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.0/docs/content/components/dialog.md' },
+		'events': { value: 'callback props: `onclick`, `onOpenChange`, `onValueChange`', notes: 'Mostly forwarded to the Bits UI part or native element underneath.', source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/dialog/dialog.svelte' },
+		'binding': { value: '`bind:open` / `bind:value` / `bind:checked`', source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/content/components/checkbox.md' },
+		'ref': { value: '`bind:ref`', source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/button/button.svelte' },
+		'class': { value: 'merged with the component classes through `cn()` from lib/utils', source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/utils.ts' },
+		'rest-props': { value: 'forwarded to the wrapped Bits UI part or native element', source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/ui/input/input.svelte' },
+		'render-delegation': { value: '`child` snippet on parts that keep it from Bits UI (e.g. triggers)', notes: 'Some wrappers, such as Checkbox and Switch, drop it.', source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/src/lib/registry/examples/collapsible-settings.svelte' },
+		'composition': { value: 'copied source; simple controls are one component (`Button`), the rest compound parts (`Dialog.Root`, `Dialog.Content`...)', source: 'https://github.com/huntabyte/shadcn-svelte/blob/shadcn-svelte@1.8.2/docs/content/components/dialog.md' },
 	},
 	maintenance: {
-		lastRelease: { version: '1.8.1', date: '2026-11-11' },
-		lastCommit: '2026-11-16',
-		checked: '2026-11-24',
+		lastRelease: { version: '1.8.2', date: '2026-11-25' },
+		lastCommit: '2026-12-16',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/shadcn-svelte', 'https://github.com/huntabyte/shadcn-svelte'],
 	},
-	lastVerified: '2026-11-22',
+	lastVerified: '2026-12-24',
 	notes: [
 		'The npm package is the CLI; components are added to your project as source files you own.',
 		'Docs for older setups live separately: Svelte 5 + Tailwind v3 (tw3.shadcn-svelte.com) and Svelte 4 + Tailwind v3 (svelte-4.shadcn-svelte.com).',
-		'The main component list also includes chat-oriented components (Message Scroller, Message, Bubble, Attachment, Marker, Trace, Questionnaire) that have no canonical id yet.',
 		'A separate "AI Elements" docs section (/docs/ai-elements) documents agent-interface patterns such as Chat, Prompt Input, Reasoning, Tool and Plan, composed from the components above.',
 	],
 })

@@ -49,8 +49,7 @@ If you're not sure which, start a discussion.
 
 Why so small? This is meant to be a collaborative project. Small issues and PRs let more people
 take part, including people who use AI tools, and keep every change easy to understand and
-review. Maintainers may still make larger, sweeping changes where a project-wide update needs
-them.
+review. The same size applies to maintainers.
 
 A maintainer reviews against the [review checklist](docs/playbooks/review-change.md). You can run
 the same checklist on your own PR before you open it.
@@ -82,7 +81,8 @@ To keep the queue something a few volunteers can actually review:
 | Open issues | 3 | 3 |
 
 A new PR or issue over the limit is closed automatically with a note; open it again once an
-earlier one is merged or closed. Maintainers and the "Maintainer request" template aren't limited.
+earlier one is merged or closed. Maintainers (triage access or higher) and the
+"Maintainer request" template aren't limited.
 Size is limited by the one-concern rule above: CI shows what a PR changes in the data and warns
 when it touches more than one entry.
 
@@ -95,7 +95,7 @@ does an issue you opened that was closed as completed. There's nothing to sign u
 
 - PRs for issues that don't have `pr-allowed` yet (open the issue first and wait for triage).
 - Bulk PRs that touch many entries at once (mass "updates", re-formatting, regenerated data).
-  Maintainers run sweeping updates themselves from the weekly `data-health` issue.
+  Findings in the weekly `data-health` issue are fixed one entry per PR, by maintainers too.
 - Facts without a primary source, guessed URLs, or text copied from a library's docs.
 - Rankings, "best" claims or marketing language.
 - Previews that restyle a library, or any generated content for a library whose `ai.status` is

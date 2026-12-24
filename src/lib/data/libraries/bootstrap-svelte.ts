@@ -6,8 +6,8 @@ import { defineLibrary } from '../schema'
 const site = 'https://bootstrap-svelte.vercel.app'
 const c = (slug: string) => `${site}/components/${slug}`
 const controls = (anchor?: string) => `${site}/form/form-controls${anchor ? `#${anchor}` : ''}`
-// Props were read from the component source at the v2.2.1 tag.
-const src = (path: string) => `https://github.com/WinkIntel/bootstrap-svelte/blob/v2.2.1/src/lib/${path}`
+// Props were read from the component source at the v2.6.0 tag.
+const src = (path: string) => `https://github.com/WinkIntel/bootstrap-svelte/blob/v2.6.0/src/lib/${path}`
 const native = 'Passed through to the native element via rest props.'
 
 export default defineLibrary({
@@ -28,7 +28,7 @@ export default defineLibrary({
 		peerRange: '^5.55.7',
 		runes: true,
 	},
-	version: '2.2.1',
+	version: '2.6.0',
 	styling: ['css'],
 	dependencies: [
 		{
@@ -366,7 +366,7 @@ export default defineLibrary({
 					closeOnOutsideClick: { name: 'useBackdrop', on: 'Modal.Root', values: ['true', 'false', 'static'], default: 'true', notes: 'Only "static" stops outside clicks from closing it; false removes the backdrop, but a click outside the dialog still closes it.' },
 					showCloseButton: { name: 'isDismissible', on: 'Modal.Header', default: 'true' },
 					preventScroll: null,
-					size: { name: 'size', on: 'Modal.Dialog', values: ['sm', 'lg', 'xl'], notes: 'fullscreenOnBreakpoint makes it full screen.' },
+					size: { name: 'size', on: 'Modal.Dialog', values: ['sm', 'lg', 'xl', 'xxl'], notes: 'xxl needs Bootstrap 5.3.9 or later; fullscreenOnBreakpoint makes it full screen.' },
 				},
 			},
 		},
@@ -568,7 +568,7 @@ export default defineLibrary({
 				props: {
 					value: { name: 'valueNow', default: '0' },
 					max: { name: 'valueMax', default: '100', notes: 'valueMin (default 0) sets the low end.' },
-					indeterminate: null,
+					indeterminate: { name: 'isIndeterminate', default: 'false' },
 					label: { name: 'children', notes: 'Rendered inside the bar; ariaLabel sets the accessible name.' },
 					color: { name: 'backgroundColorVariant', values: ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark'] },
 					size: null,
@@ -662,16 +662,17 @@ export default defineLibrary({
 		},
 	},
 	maintenance: {
-		lastRelease: { version: '2.2.3', date: '2026-11-23' },
-		lastCommit: '2026-11-23',
-		checked: '2026-11-24',
+		lastRelease: { version: '2.6.0', date: '2026-12-18' },
+		lastCommit: '2026-12-18',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/@winkintel/bootstrap-svelte', 'https://github.com/WinkIntel/bootstrap-svelte'],
 	},
-	lastVerified: '2026-11-22',
+	lastVerified: '2026-12-24',
 	notes: [
 		'Sveltestrap (also listed here) is the other Bootstrap 5 option; the docs include a comparison guide. The short version: this library is Svelte 5-only with runes and TypeScript, Sveltestrap also supports Svelte 4 with a classic flat API.',
 		"Form controls are thin, typed wrappers around native inputs (one component per input type), so date, time and color pickers are the browser's own.",
 		'A young library: 2.0.0 shipped on 2026-09-18 and releases are frequent. 2.2.0 (2026-10-29) raised the Svelte floor to 5.55.7 for the Svelte security advisories.',
+		'Since 2.5.0 a custom Bootstrap Sass build can declare its own theme colors, breakpoints, spacers and column count to the types through the TypeOverrides interface, so the color and breakpoint values listed here are the stock ones.',
 		"Close Button and Breakpoint (BreakpointListener) are documented but have no match in this site's taxonomy; Portal is exported but has no docs page.",
 	],
 })

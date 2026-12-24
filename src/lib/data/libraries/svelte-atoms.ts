@@ -49,7 +49,7 @@ export default defineLibrary({
 		{ id: 'toast', name: 'Notifications', docs: c('Notifications'), notes: 'Place the Notifications component once, then call the exported sendNotification function.' },
 		{ id: 'progress', name: 'Progress', docs: c('Progress') },
 		{ id: 'spinner', name: 'Loader', docs: c('Loader'), notes: `A loader that covers a container while it loads is a separate component: ${c('ContainerLoader')}` },
-		{ id: 'badge', name: 'Chip', docs: c('Chip'), notes: 'Chips can be selectable, closable and editable in place.' },
+		{ id: 'chip', name: 'Chip', docs: c('Chip'), notes: 'Chips can be selectable, closable and editable in place.' },
 		{ id: 'table', name: 'Table', docs: c('Table'), notes: 'Table, Thead and Tbody wrappers for styling; no sorting or filtering.' },
 		{ id: 'typography', name: 'Typography', docs: c('Typography') },
 		{ id: 'icon', name: 'Icon', docs: c('Icon'), notes: `Ships its own icon set as JS modules. Icons inside a colored circle are a separate component: ${c('IconStatus')}` },

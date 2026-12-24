@@ -19,7 +19,7 @@ export default defineTool({
 		peerRange: '>=5.0.0',
 		runes: true,
 	},
-	version: '2.2.1',
+	version: '2.4.1',
 	components: ['map'],
 	usedBy: [
 		{
@@ -38,12 +38,12 @@ export default defineTool({
 		],
 	},
 	maintenance: {
-		lastRelease: { version: '2.2.1', date: '2026-08-15' },
-		lastCommit: '2026-09-10',
-		checked: '2026-11-24',
+		lastRelease: { version: '2.4.1', date: '2026-12-15' },
+		lastCommit: '2026-12-15',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/svelte-maplibre-gl', 'https://github.com/MIERUNE/svelte-maplibre-gl'],
 	},
-	lastVerified: '2026-11-22',
+	lastVerified: '2026-12-24',
 	notes: [
 		'You install maplibre-gl yourself (peer range ^5.19.0 || ^6.0.0) and provide a map style, from your own tile server or a hosted provider.',
 		'Optional extension packages under @svelte-maplibre-gl/ add deck.gl overlays, PMTiles, contour lines and Terra Draw drawing tools.',

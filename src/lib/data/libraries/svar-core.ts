@@ -2,12 +2,12 @@ import { defineLibrary } from '../schema'
 
 // The docs site (docs.svar.dev) is not in the repo, so API page URLs can't be verified.
 // Component links go to the official live samples, whose hash routes are defined in
-// svelte/demos/routes.js (`/<route>/:skin`) and whose URL shape matches the README's demo link.
+// apps/demos/src/routes.js (`/<route>/:skin`) and whose URL shape matches the README's demo link.
 const c = (route: string) => `https://docs.svar.dev/svelte/core/samples/#/${route}/willow`
-// The default branch has since been restructured (2.6.2), so repo links point at the v2.6.1 tag.
-const gh = 'https://github.com/svar-widgets/core/blob/v2.6.1'
-const comp = (name: string) => `${gh}/svelte/src/components/${name}.svelte`
-const types = `${gh}/svelte/types/index.d.ts`
+// 2.6.2 restructured the repo; component sources now live under apps/widget.
+const gh = 'https://github.com/svar-widgets/core/blob/v2.6.3'
+const comp = (name: string) => `${gh}/apps/widget/src/components/${name}.svelte`
+const entry = `${gh}/apps/widget/src/index.ts`
 
 export default defineLibrary({
 	id: 'svar-core',
@@ -22,15 +22,13 @@ export default defineLibrary({
 		url: 'https://github.com/svar-widgets/core/blob/main/license.txt',
 	},
 	svelte: {
-		// No `svelte` peerDependency is declared (nor by its @svar-ui/lib-* dependencies).
-		// Svelte 5 support was added in 2.0.1 (whatsnew.md); every component uses $props()
-		// and the monorepo builds against svelte 5.56.x.
 		supported: [5],
+		peerRange: '^5.0.0',
 		runes: true,
 	},
-	version: '2.6.1',
+	version: '2.6.3',
 	styling: ['css'],
-	// No peerDependencies (npm view @svar-ui/svelte-core@2.6.1); the README install steps only import the package.
+	// The only peer is svelte; the README install steps only import the package.
 	dependencies: [],
 	features: ['typescript', 'semantic-colors', 'theming', 'dark-mode', 'i18n'],
 	components: [
@@ -373,30 +371,31 @@ export default defineLibrary({
 	ai: {
 		status: 'welcomes',
 		summary:
-			'The repository ships an agent skill (docs/.skill/SKILL.md plus one Markdown reference per widget) written for AI coding assistants. No restrictions on AI use were found; the LICENSE is plain MIT.',
+			'SVAR publishes an installable agent skill (svar-svelte, with a reference file for this package) and an MCP server for AI coding assistants. No restrictions on AI use were found; the LICENSE is plain MIT.',
 		sources: [
-			`${gh}/docs/.skill/SKILL.md`,
-			'https://github.com/svar-widgets/core/tree/v2.6.1/docs/.skill',
+			'https://github.com/svar-widgets/skills/blob/main/svar-svelte/SKILL.md',
+			'https://github.com/svar-widgets/skills/blob/main/svar-svelte/core/index.md',
+			'https://docs.svar.dev/mcp-server/',
 		],
 	},
 	conventions: {
-		events: { value: 'callback props: `onchange={({ value }) => ...}`', notes: 'Change callbacks get an object, not a DOM event; Button onclick gets the MouseEvent.', source: types },
-		binding: { value: '`bind:value` (also for Checkbox and Switch)', source: types },
+		events: { value: 'callback props: `onchange={({ value }) => ...}`', notes: 'Change callbacks get an object, not a DOM event; Button onclick gets the MouseEvent.', source: comp('Text') },
+		binding: { value: '`bind:value` (also for Checkbox and Switch)', source: comp('Checkbox') },
 		ref: { value: 'none; components do not expose their DOM element', notes: 'No ref prop or bindable element; Text keeps its input in a private variable.', source: comp('Text') },
-		class: { value: '`css` prop appended to the root element\'s classes', notes: 'There is no class prop.', source: types },
+		class: { value: '`css` prop appended to the root element\'s classes', notes: 'There is no class prop.', source: comp('Button') },
 		'rest-props': { value: 'not forwarded; only declared props are accepted', source: comp('Button') },
-		composition: { value: 'single components with props; options passed as data', source: types },
+		composition: { value: 'single components with props; options passed as data', source: entry },
 	},
 	maintenance: {
-		lastRelease: { version: '2.6.2', date: '2026-11-05' },
-		lastCommit: '2026-11-05',
-		checked: '2026-11-24',
+		lastRelease: { version: '2.6.3', date: '2026-11-30' },
+		lastCommit: '2026-11-30',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/@svar-ui/svelte-core', 'https://github.com/svar-widgets/core'],
 	},
-	lastVerified: '2026-11-22',
+	lastVerified: '2026-12-24',
 	notes: [
 		'Component links go to the official live samples because the API docs site is not in the repository and could not be verified per component.',
-		'The package declares no svelte peerDependency; Svelte 5 support comes from the changelog (2.0.1) and the runes-based source.',
+		'Since 2.6.2 the package ships a compiled dist with TypeScript types generated from the component sources; 2.6.3 declares the svelte ^5.0.0 peer.',
 		'Themes: Willow, WillowDark and Material wrapper components.',
 		'By default the theme components load their web font and the wxi icon stylesheet from cdn.svar.dev; pass fonts={false} to skip that and load them yourself.',
 		'Button and TwoState take a role-based type (primary, secondary, danger), and notices accept info, success, warning or danger; the theme maps these through CSS variables.',

@@ -599,6 +599,7 @@ export default defineLibrary({
 				},
 			},
 		},
+		{ id: 'rich-text-editor', name: 'WYSIWYG', docs: `${base}/plugins/wysiwyg`, notes: 'Built on Tiptap; ships in the separate @flowbite-svelte-plugins/texteditor package.' },
 		{
 			id: 'textarea',
 			name: 'Textarea',
@@ -742,6 +743,6 @@ export default defineLibrary({
 		'Role colors are limited to primary and secondary (set through Tailwind theme variables); status colors are picked by Tailwind palette name, e.g. red or green.',
 		'A 2.0 pre-release is published under the npm "next" tag; facts here describe the 1.x "latest" release.',
 		'Charts, DataTables and WYSIWYG are documented as plugins but ship in separate @flowbite-svelte-plugins packages; icons are also a separate package.',
-		'Not mapped to a canonical id: Banner, Device Mockups, Gallery, Indicator, Mega Menu, Video, Floating Label, Clipboard Manager, Kanban Board, Virtual Masonry, Close Button, Progressradial, StepIndicator, DataTables, WYSIWYG.',
+		'Not mapped to a canonical id: Banner, Device Mockups, Gallery, Indicator, Mega Menu, Video, Floating Label, Clipboard Manager, Kanban Board, Virtual Masonry, Close Button, Progressradial, StepIndicator, DataTables.',
 	],
 })

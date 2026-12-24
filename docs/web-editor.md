@@ -32,7 +32,7 @@ review. The claim, limit and auto-link automation this relies on already exists
 Sveltia reads and writes Markdown front matter, YAML, JSON and TOML, not TypeScript.
 [Formats](https://sveltiacms.app/docs/collections/entries/formats)
 
-Our entries are `src/lib/data/libraries/<id>.ts` (55) and `src/lib/data/tools/<id>.ts` (52), each
+Our entries are `src/lib/data/libraries/<id>.ts` (61) and `src/lib/data/tools/<id>.ts` (65), each
 `export default defineLibrary({...})` / `defineTool({...})`. As of this note:
 
 - **Comments:** 73 of the 107 files have line comments (251 lines), mostly provenance ("every

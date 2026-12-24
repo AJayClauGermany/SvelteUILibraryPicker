@@ -1,10 +1,10 @@
 import { defineLibrary } from '../schema'
 
 const c = (name: string) => `https://svelte.carbondesignsystem.com/components/${name}`
-// Props were read from the v0.113.1 tag: component source plus the docs pages kept in the repo.
-const gh = 'https://github.com/carbon-design-system/carbon-components-svelte/blob/v0.113.1'
+// Props were read from the v0.114.15 tag: component source plus the docs pages kept in the repo.
+const gh = 'https://github.com/carbon-design-system/carbon-components-svelte/blob/v0.114.15'
 const srcFile = (path: string) => `${gh}/src/${path}.svelte`
-const docsPage = (name: string) => `${gh}/docs/src/pages/components/${name}.svx`
+const docsPage = (name: string) => `${gh}/docs/src/pages/components/${name}.md`
 
 export default defineLibrary({
 	id: 'carbon-components-svelte',
@@ -24,7 +24,7 @@ export default defineLibrary({
 		supported: [3, 4, 5],
 		runes: false,
 	},
-	version: '0.113.1',
+	version: '0.114.15',
 	styling: ['css'],
 	dependencies: [
 		{
@@ -32,14 +32,7 @@ export default defineLibrary({
 			kind: 'build-plugin',
 			required: false,
 			notes: 'Optional dev dependency: a preprocessor that speeds up builds by rewriting barrel imports, plus a plugin that strips unused Carbon CSS from production builds.',
-			source: 'https://github.com/carbon-design-system/carbon-components-svelte/blob/v0.113.1/README.md#preprocessors--plugins',
-		},
-		{
-			package: 'carbon-components',
-			kind: 'css-framework',
-			required: false,
-			notes: 'Only for the alternative of compiling Carbon v10 SCSS yourself (with your own Sass setup) instead of importing a prebuilt theme CSS file from the library.',
-			source: 'https://github.com/carbon-design-system/carbon-components-svelte/blob/v0.113.1/README.md#scss',
+			source: 'https://github.com/carbon-design-system/carbon-components-svelte/blob/v0.114.15/README.md#preprocessors--plugins',
 		},
 	],
 	features: [
@@ -65,7 +58,7 @@ export default defineLibrary({
 				href: { name: 'href', notes: 'Renders an <a> instead of a <button>.' },
 				type: { name: 'type', default: 'button' },
 				variant: { name: 'kind', values: ['primary', 'secondary', 'tertiary', 'ghost', 'danger', 'danger-tertiary', 'danger-ghost'], default: 'primary' },
-				size: { name: 'size', values: ['default', 'field', 'small', 'lg', 'xl'], default: 'default' },
+				size: { name: 'size', values: ['default', 'field', 'small', 'xs', 'lg', 'xl'], default: 'default', notes: 'sm, md and 2xl are accepted aliases; unset, it can follow a parent ActionSet or Form.' },
 				color: null,
 				loading: { name: 'loading', default: 'false', notes: 'Shows a spinner in place of the icon; the button stays focusable.' },
 				icon: { name: 'icon', notes: 'Takes an icon component; or use slot="icon".' },
@@ -73,6 +66,7 @@ export default defineLibrary({
 			},
 		} },
 		{ id: 'button-group', name: 'ButtonSet', docs: c('ButtonSet'), notes: 'ActionSet is a related footer action group.' },
+		{ id: 'chip', name: 'SelectableTag', docs: `${c('Tag')}#selectable`, notes: 'A tag that toggles selection; OperationalTag opens related content.' },
 		{ id: 'toggle-group', name: 'ToggleButtonGroup', docs: c('ToggleButtonGroup'), notes: 'ContentSwitcher is a segmented view switcher.' },
 		{ id: 'dropdown-menu', name: 'MenuButton', docs: c('MenuButton'), notes: 'Also OverflowMenu and the anchor-only Menu.', api: {
 			style: 'compound',
@@ -110,7 +104,7 @@ export default defineLibrary({
 				prefix: null,
 				suffix: null,
 				clearable: null,
-				size: { name: 'size', values: ['xs', 'sm', 'xl'] },
+				size: { name: 'size', values: ['xs', 'sm', 'xl'], notes: 'md (the default height) and lg (same as xl) are also accepted.' },
 			},
 		} },
 		{ id: 'textarea', name: 'TextArea', docs: c('TextArea'), api: {
@@ -192,7 +186,7 @@ export default defineLibrary({
 				name: { name: 'name' },
 				clearable: null,
 				label: { name: 'labelText', default: '""' },
-				size: { name: 'size', values: ['xs', 'sm', 'xl'] },
+				size: { name: 'size', values: ['xs', 'sm', 'xl'], notes: 'md (the default height) and lg (same as xl) are also accepted.' },
 			},
 		} },
 		{ id: 'combobox', name: 'ComboBox', docs: c('ComboBox'), api: {
@@ -245,12 +239,9 @@ export default defineLibrary({
 			},
 		} },
 		{ id: 'pin-input', name: 'PinCodeInput', docs: c('PinCodeInput') },
-		{
-			id: 'tags-input',
-			name: 'MultiSelect',
-			docs: c('MultiSelect'),
-			notes: 'Picks several values from a list and shows them as tags. A free-text TagInput is on master but not in 0.113.1.',
-		},
+		{ id: 'tags-input', name: 'TagInput', docs: c('TagInput'), notes: 'MultiSelect picks several values from a fixed list.' },
+		{ id: 'rating', name: 'StarRating', docs: c('StarRating') },
+		{ id: 'editable', name: 'InlineEdit', docs: c('InlineEdit') },
 		{ id: 'file-upload', name: 'FileUploader', docs: c('FileUploader') },
 		{ id: 'form', name: 'Form', docs: c('Form'), notes: 'FluidForm is the fluid-style variant.' },
 		{ id: 'search', name: 'Search', docs: c('Search'), notes: 'SearchMenu adds typeahead suggestions.' },
@@ -265,18 +256,14 @@ export default defineLibrary({
 				title: { name: 'modalHeading', notes: 'Or the heading slot.' },
 				description: { name: 'default slot', notes: 'The body; only alert mode links it with aria-describedby.' },
 				closeOnEscape: { name: 'on:close', notes: 'No flag; call e.preventDefault() when e.detail.trigger is "escape-key".' },
-				closeOnOutsideClick: { name: 'preventCloseOnClickOutside', default: 'false', notes: 'Inverted: true keeps it open.' },
+				closeOnOutsideClick: { name: 'preventCloseOnClickOutside', notes: 'Inverted: true keeps it open, false closes it. Unset, only a passiveModal closes on an outside click.' },
 				showCloseButton: { name: 'hideCloseButton', default: 'false', notes: 'Inverted: true removes the header close button.' },
 				preventScroll: { name: 'bx--body--with-modal-open', notes: 'No prop; this class is always put on <body> while a Modal is open, locking page scroll.' },
-				size: { name: 'size', values: ['xs', 'sm', 'lg'] },
+				size: { name: 'size', values: ['xs', 'sm', 'lg'], notes: 'md, the default width, is also accepted.' },
 			},
 		} },
-		{
-			id: 'alert-dialog',
-			name: 'Modal',
-			docs: `${c('Modal')}#alert-mode`,
-			notes: 'Alert mode and the danger variant of Modal. A dedicated ConfirmModal is on master but not in 0.113.1.',
-		},
+		{ id: 'alert-dialog', name: 'ConfirmModal', docs: c('ConfirmModal'), notes: 'Modal also has an alert mode and a danger variant.' },
+		{ id: 'drawer', name: 'SidePanel', docs: c('SidePanel') },
 		{ id: 'popover', name: 'Popover', docs: c('Popover'), notes: 'Toggletip is a click-toggled popover.', api: {
 			style: 'props',
 			parts: ['Popover'],
@@ -285,14 +272,14 @@ export default defineLibrary({
 				open: { name: 'open', bindable: true, default: 'false' },
 				onOpenChange: { name: 'on:close', notes: 'Svelte 4 event when it closes itself; e.detail.trigger is "outside-click" or "escape-key".' },
 				content: { name: 'default slot', notes: 'Place Popover inside a positioned container next to its trigger.' },
-				placement: { name: 'align', values: ['top', 'top-left', 'top-right', 'bottom', 'bottom-left', 'bottom-right', 'left', 'left-bottom', 'left-top', 'right', 'right-bottom', 'right-top'], default: 'top' },
+				placement: { name: 'align', values: ['top', 'top-start', 'top-end', 'bottom', 'bottom-start', 'bottom-end', 'left', 'left-start', 'left-end', 'right', 'right-start', 'right-end'], default: 'top', notes: 'Older names such as top-left and left-bottom still work and name physical sides in RTL.' },
 				offset: null,
 				arrow: { name: 'caret', default: 'false' },
 				closeOnEscape: { name: 'closeOnEscape', default: 'false' },
 				closeOnOutsideClick: { name: 'closeOnOutsideClick', default: 'false' },
 			},
 		} },
-		{ id: 'tooltip', name: 'Tooltip', docs: c('Tooltip'), notes: 'Also TooltipDefinition and TooltipIcon.', api: {
+		{ id: 'tooltip', name: 'Tooltip', docs: c('Tooltip'), notes: 'Also TooltipDefinition and TooltipIcon; TooltipGroup shares delays between nearby triggers.', api: {
 			style: 'props',
 			parts: ['Tooltip'],
 			source: srcFile('Tooltip/Tooltip'),
@@ -301,8 +288,8 @@ export default defineLibrary({
 				placement: { name: 'direction', values: ['top', 'right', 'bottom', 'left'], default: 'bottom', notes: 'align (start, center, end) sets the alignment.' },
 				open: { name: 'open', bindable: true, default: 'false' },
 				onOpenChange: { name: 'on:open', notes: 'Svelte 4 events: on:open and on:close.' },
-				openDelay: { name: 'enterDelayMs', default: '100' },
-				closeDelay: { name: 'leaveDelayMs', default: '300' },
+				openDelay: { name: 'enterDelayMs', default: '100', notes: 'An enclosing TooltipGroup can change the default.' },
+				closeDelay: { name: 'leaveDelayMs', default: '300', notes: 'An enclosing TooltipGroup can change the default.' },
 				offset: null,
 				arrow: null,
 				disabled: null,
@@ -338,12 +325,8 @@ export default defineLibrary({
 		} },
 		{ id: 'navigation-menu', name: 'UIShell', docs: c('UIShell'), notes: 'Header, header actions and nav menus are part of UIShell.' },
 		{ id: 'sidebar', name: 'UIShell', docs: c('UIShell'), notes: 'SideNav is part of UIShell.' },
-		{
-			id: 'stepper',
-			name: 'ProgressIndicator',
-			docs: c('ProgressIndicator'),
-			notes: 'Step list with states and optional step content. A full Stepper is on master but not in 0.113.1.',
-		},
+		{ id: 'stepper', name: 'Stepper', docs: c('Stepper'), notes: 'ProgressIndicator is the step list on its own.' },
+		{ id: 'table-of-contents', name: 'TableOfContents', docs: c('TableOfContents') },
 		{ id: 'link', name: 'Link', docs: c('Link') },
 		{ id: 'accordion', name: 'Accordion', docs: c('Accordion'), api: {
 			style: 'compound',
@@ -369,12 +352,7 @@ export default defineLibrary({
 				disabled: null,
 			},
 		} },
-		{
-			id: 'card',
-			name: 'Tile',
-			docs: c('Tile'),
-			notes: 'Also ClickableTile, ExpandableTile and SelectableTile. A Card component is on master but not in 0.113.1.',
-		},
+		{ id: 'card', name: 'Card', docs: c('Card'), notes: 'Tile, ClickableTile, ExpandableTile and SelectableTile are related containers.' },
 		{ id: 'separator', name: 'Divider', docs: c('Divider'), api: {
 			style: 'props',
 			parts: ['Divider'],
@@ -386,10 +364,11 @@ export default defineLibrary({
 			},
 		} },
 		{ id: 'aspect-ratio', name: 'AspectRatio', docs: c('AspectRatio') },
+		{ id: 'resizable', name: 'Splitter', docs: c('Splitter') },
 		{ id: 'toolbar', name: 'Toolbar', docs: c('Toolbar') },
-		{ id: 'grid', name: 'Grid', docs: c('Grid') },
+		{ id: 'grid', name: 'Grid', docs: c('Grid'), notes: 'CssGrid is the CSS Grid mode.' },
 		{ id: 'stack', name: 'Stack', docs: c('Stack'), notes: 'Box is the related padded container.' },
-		{ id: 'alert', name: 'InlineNotification', docs: c('InlineNotification'), api: {
+		{ id: 'alert', name: 'InlineNotification', docs: c('InlineNotification'), notes: 'Callout is for information that stays for as long as the page is open.', api: {
 			style: 'props',
 			parts: ['InlineNotification'],
 			source: srcFile('Notification/InlineNotification'),
@@ -414,7 +393,7 @@ export default defineLibrary({
 				duration: { name: 'timeout', default: '0', notes: '0 keeps it open.' },
 				position: { name: 'position', on: 'NotificationQueue', values: ['top-left', 'top-center', 'top-right', 'bottom-left', 'bottom-center', 'bottom-right'], default: 'top-right', notes: 'A toast is not positioned on its own; NotificationQueue places the toasts it shows.' },
 				dismissible: { name: 'hideCloseButton', default: 'false', notes: 'Inverted: the close button shows unless this is true.' },
-				action: null,
+				action: { name: 'slot="actions"', notes: 'Set actionable so focus can reach it; NotificationQueue items take an action object instead.' },
 			},
 		} },
 		{ id: 'progress', name: 'ProgressBar', docs: c('ProgressBar'), api: {
@@ -460,11 +439,13 @@ export default defineLibrary({
 			props: {
 				variant: { name: 'type', notes: 'The "outline" and "high-contrast" styles share the type prop with the colors.' },
 				color: { name: 'type', values: ['red', 'magenta', 'purple', 'blue', 'cyan', 'teal', 'green', 'gray', 'cool-gray', 'warm-gray', 'high-contrast', 'outline'] },
-				size: { name: 'size', values: ['sm', 'default', 'lg'], default: 'default' },
+				size: { name: 'size', values: ['xs', 'sm', 'default', 'lg'], default: 'default', notes: 'md is an alias of default.' },
 				dismissible: { name: 'filter', default: 'false', notes: 'Adds a close button; listen with on:close.' },
 				href: { name: 'href', notes: 'Renders an <a>; ignored when filter is set.' },
 			},
 		} },
+		{ id: 'kbd', name: 'Kbd', docs: c('Kbd') },
+		{ id: 'empty-state', name: 'EmptyState', docs: c('EmptyState') },
 		{ id: 'table', name: 'DataTable', docs: c('DataTable'), notes: 'StructuredList is a lighter tabular list.' },
 		{ id: 'list', name: 'ContainedList', docs: c('ContainedList'), notes: 'Also OrderedList, UnorderedList, RecursiveList and DescriptionList.' },
 		{ id: 'virtual-list', name: 'VirtualList', docs: c('VirtualList') },
@@ -472,8 +453,10 @@ export default defineLibrary({
 		{ id: 'tree-view', name: 'TreeView', docs: c('TreeView') },
 		{ id: 'image', name: 'ImageLoader', docs: c('ImageLoader') },
 		{ id: 'meter', name: 'Meter', docs: c('Meter'), notes: 'BigNumber shows a single prominent statistic.' },
-		{ id: 'typography', name: 'Text', docs: c('Text'), notes: 'Heading manages heading levels; Truncate clips overflowing text.' },
+		{ id: 'typography', name: 'Text', docs: c('Text'), notes: 'Prose styles plain HTML; Heading manages heading levels; Truncate clips overflowing text.' },
+		{ id: 'chat', name: 'ChatLog', docs: c('ChatLog'), notes: 'ChatButton is a related pill-shaped button for chat replies.' },
 		{ id: 'code-block', name: 'CodeSnippet', docs: c('CodeSnippet') },
+		{ id: 'calendar', name: 'DateCalendar', docs: `${c('DatePicker')}#standalone-calendar-experimental`, notes: 'Marked experimental in the docs.' },
 		{ id: 'date-picker', name: 'DatePicker', docs: c('DatePicker'), api: {
 			style: 'compound',
 			parts: ['DatePicker', 'DatePickerInput'],
@@ -485,18 +468,21 @@ export default defineLibrary({
 				minValue: { name: 'minDate', default: 'null' },
 				maxValue: { name: 'maxDate', default: 'null' },
 				isDateDisabled: { name: 'disabledDates', default: '[]', notes: 'An array of rules: dates, { from, to } ranges or predicate functions.' },
-				locale: { name: 'locale', default: 'en', notes: 'A flatpickr locale key or object.' },
+				locale: { name: 'locale', default: 'en', notes: 'A BCP 47 language tag or a partial locale object.' },
 				placeholder: { name: 'placeholder', on: 'DatePickerInput', default: '""' },
 				disabled: { name: 'disabled', on: 'DatePickerInput', default: 'false' },
-				format: { name: 'dateFormat', default: 'm/d/Y', notes: 'flatpickr format tokens; displayFormat can change only the shown text.' },
+				format: { name: 'dateFormat', default: 'm/d/Y', notes: 'Tokens such as m, d and Y; displayFormat can change only the shown text.' },
 			},
 		} },
 		{ id: 'date-range-picker', name: 'DatePicker', docs: c('DatePicker'), notes: 'Range mode via datePickerType="range".' },
 		{ id: 'time-picker', name: 'TimePicker', docs: c('TimePicker') },
-		{ id: 'timer', name: 'RelativeTime', docs: c('RelativeTime'), notes: 'Relative time only. A Countdown is on master but not in 0.113.1.' },
+		{ id: 'timer', name: 'Countdown', docs: c('Countdown'), notes: 'RelativeTime shows a relative time.' },
 		{ id: 'portal', name: 'Portal', docs: c('Portal'), notes: 'FloatingPortal positions floating content.' },
-		{ id: 'theme-switcher', name: 'Theme', docs: c('Theme') },
-		{ id: 'clipboard', name: 'CopyButton', docs: c('CopyButton') },
+		{ id: 'theme-switcher', name: 'Theme', docs: c('Theme'), notes: 'ThemeZone themes one part of a page.' },
+		{ id: 'locale-provider', name: 'LayoutDirection', docs: c('LayoutDirection'), notes: 'Sets text direction (LTR or RTL) for descendants; not a locale setting.' },
+		{ id: 'deferred-render', name: 'LazyMount', docs: c('LazyMount') },
+		{ id: 'storage', name: 'LocalStorage', docs: c('LocalStorage'), notes: 'SessionStorage is the session counterpart.' },
+		{ id: 'clipboard', name: 'CopyButton', docs: c('CopyButton'), notes: 'CopyText is inline text with a copy action.' },
 	],
 	ai: {
 		status: 'welcomes',
@@ -539,16 +525,18 @@ export default defineLibrary({
 		},
 	},
 	maintenance: {
-		lastRelease: { version: '0.114.6', date: '2026-11-23' },
-		lastCommit: '2026-11-23',
-		checked: '2026-11-24',
+		lastRelease: { version: '0.114.15', date: '2026-12-23' },
+		lastCommit: '2026-12-24',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/carbon-components-svelte', 'https://github.com/carbon-design-system/carbon-components-svelte'],
 	},
-	lastVerified: '2026-11-22',
+	lastVerified: '2026-12-24',
 	notes: [
 		'The package declares no svelte peerDependency; Svelte 3/4/5 support comes from its Svelte 5 test suite plus Svelte 3 and 4 compatibility suites.',
 		'Components are written in legacy (non-runes) syntax, and the contributing guide asks contributors not to add runes.',
-		'The docs site is deployed from the master branch, so it already documents components that are not in the 0.113.1 npm release (for example Card, SidePanel, Splitter, Stepper, StarRating, TagInput, Kbd, ConfirmModal, EmptyState, InlineEdit, TableOfContents, Countdown, LayoutDirection, Prose and the chat components). Only components shipped in 0.113.1 are listed here.',
+		'Documented components with no canonical id here: AILabel, Bleed, Breakpoint, FullPageError, InputGroup, InterstitialScreen, Layer, PageHeader, ScrollGradient.',
+		'The date picker calendar is built in; earlier releases used flatpickr.',
+		'The npm package ships prebuilt theme CSS, not its SCSS sources.',
 		'The package collects anonymized IBM Telemetry in CI environments; the README explains how to opt out.',
 		'Icons, pictograms and charts are separate companion packages.',
 	],

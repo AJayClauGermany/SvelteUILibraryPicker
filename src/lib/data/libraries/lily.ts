@@ -24,7 +24,7 @@ export default defineLibrary({
 		peerRange: '^5.0.0',
 		runes: true,
 	},
-	version: '0.8.2',
+	version: '0.8.3',
 	styling: ['tailwind', 'copy-paste'],
 	dependencies: [
 		{
@@ -78,7 +78,7 @@ export default defineLibrary({
 			source: 'https://github.com/levish0/lily-svelte/blob/main/docs/content/dark-mode.md',
 		},
 	],
-	features: ['typescript', 'runes', 'cli', 'accessibility', 'dark-mode', 'theming', 'forms', 'charts'],
+	features: ['typescript', 'runes', 'cli', 'dark-mode', 'theming', 'forms', 'charts'],
 	components: [
 		{ id: 'accordion', name: 'Accordion', docs: `${d}/accordion`, api: {
 			style: 'compound',
@@ -556,16 +556,16 @@ export default defineLibrary({
 	maintenance: {
 		lastRelease: { version: '0.8.3', date: '2026-11-15' },
 		lastCommit: '2026-11-18',
-		checked: '2026-11-24',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/lily-svelte', 'https://github.com/levish0/lily-svelte'],
 	},
-	lastVerified: '2026-11-22',
+	lastVerified: '2026-12-24',
 	notes: [
-		'The npm package is only the CLI: `init` writes design tokens and a `cn` helper, `add` copies component source from the registry hosted on the docs site into `$lib/components/ui`. Component changes ship with the site, so 0.8.2 is the CLI version, not a component version.',
+		'The npm package is only the CLI: `init` writes design tokens and a `cn` helper, `add` copies component source from the registry hosted on the docs site into `$lib/components/ui`. Component changes ship with the site, so 0.8.3 is the CLI version, not a component version.',
 		'Two design styles, Diamond (default) and Aquamarine, are chosen at `init` and stored in lily.json; dark mode is a `.dark` class on <html>.',
 		'Several components wrap further packages that the CLI installs alongside: vaul-svelte (Drawer), svelte-sonner (Sonner), Embla (Carousel), LayerChart (Chart), TanStack table-core (Data Table), Formsnap and Superforms (Form), shiki (Code Block).',
 		'Besides components, the docs site has Blocks (sidebar, login, signup, OTP, calendar, workshop layouts) and chart examples under /blocks and /charts; those are not mapped here.',
-		'Docs domain: the repo (CLI README, package homepage, site metadata) names lily-svelte.levish.workers.dev, and the CLI changelog for 0.2.2 says the site moved there from Cloudflare Pages at lily-svelte.pages.dev, which the Svelte blog (August 2026) still linked and which is described as going away. Neither host could be reached from the session that wrote this entry, so component links were derived from the docs source routing.',
-		'Pre-1.0 (0.x) release line; the repository was last updated in late October 2026.',
+		'Docs domain: the site is lily-svelte.levish.workers.dev. The CLI changelog for 0.2.2 says it moved there from lily-svelte.pages.dev, which the Svelte blog (August 2026) still linked.',
+		'Pre-1.0 (0.x) release line.',
 	],
 })

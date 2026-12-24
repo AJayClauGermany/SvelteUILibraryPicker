@@ -17,7 +17,7 @@ export default defineTool({
 		spdx: 'Apache-2.0',
 		url: 'https://github.com/nolanlawson/emoji-picker-element/blob/master/LICENSE',
 	},
-	version: '1.29.1',
+	version: '1.30.2',
 	components: ['emoji-picker'],
 	usedBy: [],
 	ai: {
@@ -31,12 +31,12 @@ export default defineTool({
 		],
 	},
 	maintenance: {
-		lastRelease: { version: '1.29.1', date: '2026-03-01' },
-		lastCommit: '2026-03-04',
-		checked: '2026-11-24',
+		lastRelease: { version: '1.30.2', date: '2026-12-13' },
+		lastCommit: '2026-12-13',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/emoji-picker-element', 'https://github.com/nolanlawson/emoji-picker-element'],
 	},
-	lastVerified: '2026-11-24',
+	lastVerified: '2026-12-24',
 	notes: [
 		'Framework-agnostic web component with no dependencies or peer dependencies, so no Svelte support data is recorded. It was built with Svelte 3/4 until v1.21.0 replaced Svelte with vanilla JS; the old emoji-picker-element/svelte import is deprecated.',
 		'Client-side only: in SvelteKit, import it in the browser (e.g. inside onMount or a dynamic import), not during SSR.',

@@ -21,7 +21,7 @@ export default defineLibrary({
 		peerRange: '^5.45.6',
 		runes: true,
 	},
-	version: '2.10.0',
+	version: '2.11.0',
 	styling: ['tailwind'],
 	dependencies: [
 		{
@@ -31,6 +31,14 @@ export default defineLibrary({
 			required: true,
 			notes: 'Tailwind v4 has to process your app CSS (the guide sets it up through sv create); kampsy-ui/theme.css relies on v4 @theme and @variant directives.',
 			source: 'https://github.com/kampsy/ui/blob/main/src/docs/data/installation.ts',
+		},
+		{
+			package: '@a2ui/web_core',
+			kind: 'peer',
+			range: '^0.17.0',
+			required: false,
+			notes: 'Only for the kampsy-ui/a2ui entry point.',
+			source: 'https://github.com/kampsy/ui/blob/v2.11.0/package.json',
 		},
 	],
 	features: ['typescript', 'accessibility', 'runes', 'dark-mode', 'icons'],
@@ -43,7 +51,7 @@ export default defineLibrary({
 			api: {
 				style: 'props',
 				parts: ['Avatar'],
-				source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/avatar/types.ts',
+				source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/avatar/types.ts',
 				props: {
 					src: { name: 'src', notes: 'Without it, a username loads a Vercel avatar URL.' },
 					alt: { name: 'title', notes: 'The img alt is built from title (or username) as "<title>\'s avatar".' },
@@ -61,7 +69,7 @@ export default defineLibrary({
 			api: {
 				style: 'props',
 				parts: ['Badge'],
-				source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/badge/types.ts',
+				source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/badge/types.ts',
 				props: {
 					variant: { name: 'contrast', values: ['high', 'low'], default: 'high', notes: 'low gives the subtle treatment.' },
 					color: { name: 'variant', values: ['gray', 'blue', 'purple', 'amber', 'red', 'pink', 'green', 'teal', 'inverted', 'trial', 'turbo', 'pill'], default: 'gray' },
@@ -78,7 +86,7 @@ export default defineLibrary({
 			api: {
 				style: 'props',
 				parts: ['Button'],
-				source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/button/types.ts',
+				source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/button/types.ts',
 				props: {
 					onclick: { name: 'onclick', notes: 'Not called while disabled or loading.' },
 					disabled: { name: 'disabled', default: 'false' },
@@ -102,7 +110,7 @@ export default defineLibrary({
 			api: {
 				style: 'props',
 				parts: ['Input'],
-				source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/input/input.svelte',
+				source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/input/input.svelte',
 				props: {
 					value: { name: 'value', bindable: true, default: "''" },
 					oninput: { name: 'oninput', notes: 'Passed through to the native <input>.' },
@@ -131,7 +139,7 @@ export default defineLibrary({
 			api: {
 				style: 'props',
 				parts: ['Textarea'],
-				source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/textarea/textarea.svelte',
+				source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/textarea/textarea.svelte',
 				props: {
 					value: { name: 'value', bindable: true, default: "''", notes: 'defaultValue sets a starting value.' },
 					oninput: null,
@@ -152,7 +160,7 @@ export default defineLibrary({
 			api: {
 				style: 'props',
 				parts: ['Checkbox'],
-				source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/checkbox/checkbox.svelte',
+				source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/checkbox/checkbox.svelte',
 				props: {
 					checked: { name: 'checked', bindable: true, default: 'false' },
 					onCheckedChange: { name: 'onchange', notes: 'No checked callback; the native change event is passed through to the <input>.' },
@@ -174,9 +182,9 @@ export default defineLibrary({
 			api: {
 				style: 'compound',
 				parts: ['Choicebox.Group', 'Choicebox.Item'],
-				source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/choicebox/group.svelte',
+				source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/choicebox/group.svelte',
 				props: {
-					value: { name: 'value', on: 'Choicebox.Group', bindable: true, default: "''", notes: 'Output only; preselect with defaultChecked on a Choicebox.Item.' },
+					value: { name: 'value', on: 'Choicebox.Group', bindable: true, default: "''", notes: 'Setting it selects the matching option (since 2.11.0).' },
 					onValueChange: { name: 'onchange', on: 'Choicebox.Group', notes: 'Called with the new value (a string, or an array with type="checkbox").' },
 					items: null,
 					name: null,
@@ -195,7 +203,7 @@ export default defineLibrary({
 			api: {
 				style: 'props',
 				parts: ['Toggle'],
-				source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/toggle/toggle.svelte',
+				source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/toggle/toggle.svelte',
 				props: {
 					checked: { name: 'checked', bindable: true, default: 'false' },
 					onCheckedChange: null,
@@ -216,7 +224,7 @@ export default defineLibrary({
 			api: {
 				style: 'compound',
 				parts: ['Select.Root', 'Select.Trigger', 'Select.Value', 'Select.Content', 'Select.Item'],
-				source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/select/root.svelte',
+				source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/select/root.svelte',
 				props: {
 					value: { name: 'value', on: 'Select.Root', bindable: true, default: "''", notes: 'Output only: the root copies the picked item into value but never reads it, so a value you pass in is not preselected.' },
 					onValueChange: null,
@@ -234,6 +242,7 @@ export default defineLibrary({
 				},
 			},
 		},
+		{ id: 'slider', name: 'Slider', docs: `${d}/slider`, notes: 'An array value: one entry for a single thumb, two or more for a range, with optional number inputs.' },
 		{ id: 'calendar', name: 'Calendar', docs: `${d}/calendar`, notes: 'Bindable value accepts a single date or a start/end range.' },
 		{
 			id: 'dialog',
@@ -242,7 +251,7 @@ export default defineLibrary({
 			api: {
 				style: 'compound',
 				parts: ['Modal.Root', 'Modal.Content', 'Modal.Body', 'Modal.Header', 'Modal.Title', 'Modal.Subtitle'],
-				source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/modal/types.ts',
+				source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/modal/types.ts',
 				props: {
 					open: { name: 'active', on: 'Modal.Root', bindable: true, default: 'false' },
 					onOpenChange: null,
@@ -263,7 +272,7 @@ export default defineLibrary({
 			api: {
 				style: 'props',
 				parts: ['Tooltip'],
-				source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/tooltip/tooltip.svelte',
+				source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/tooltip/tooltip.svelte',
 				props: {
 					content: { name: 'text', notes: 'A string; the trigger is the children snippet.' },
 					placement: { name: 'position', values: ['top', 'bottom', 'left', 'right'], default: 'top' },
@@ -285,7 +294,7 @@ export default defineLibrary({
 			api: {
 				style: 'compound',
 				parts: ['Menu.Root', 'Menu.Button', 'Menu.Content', 'Menu.Item'],
-				source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/menu/item.svelte',
+				source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/menu/item.svelte',
 				props: {
 					open: null,
 					onOpenChange: null,
@@ -304,10 +313,10 @@ export default defineLibrary({
 			api: {
 				style: 'props',
 				parts: ['Tabs'],
-				source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/tabs/tabs.svelte',
+				source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/tabs/tabs.svelte',
 				props: {
 					value: { name: 'selected', bindable: true, default: "''" },
-					onValueChange: null,
+					onValueChange: { name: 'onchange', notes: 'Called with the new value (added in 2.11.0).' },
 					items: { name: 'tabs', notes: 'Array of `{ title, value }` objects (optional icon, disabled, tooltip); renders only the tab bar, not panels.' },
 					orientation: null,
 					activationMode: null,
@@ -324,7 +333,7 @@ export default defineLibrary({
 			api: {
 				style: 'props',
 				parts: ['Pagination'],
-				source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/pagination/pagination.svelte',
+				source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/pagination/pagination.svelte',
 				props: {
 					page: null,
 					onPageChange: null,
@@ -343,7 +352,7 @@ export default defineLibrary({
 			api: {
 				style: 'compound',
 				parts: ['Collapse.Root', 'Collapse.Item', 'Collapse.Trigger', 'Collapse.Content'],
-				source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/collapse/trigger.svelte',
+				source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/collapse/trigger.svelte',
 				props: {
 					value: null,
 					onValueChange: null,
@@ -363,7 +372,7 @@ export default defineLibrary({
 			api: {
 				style: 'props',
 				parts: ['Note'],
-				source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/note/note.svelte',
+				source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/note/note.svelte',
 				props: {
 					variant: { name: 'type', values: ['success', 'error', 'warning', 'secondary', 'violet', 'cyan', 'default'], default: 'default', notes: 'fill switches from a bordered to a filled background.' },
 					color: null,
@@ -383,7 +392,7 @@ export default defineLibrary({
 			api: {
 				style: 'function',
 				parts: ['Toaster', 'toast'],
-				source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/toast/types.ts',
+				source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/toast/types.ts',
 				props: {
 					title: { name: 'text', on: 'toast()', notes: 'The first argument, a string.' },
 					description: null,
@@ -402,7 +411,7 @@ export default defineLibrary({
 			api: {
 				style: 'props',
 				parts: ['Progress'],
-				source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/progress/progress.svelte',
+				source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/progress/progress.svelte',
 				props: {
 					value: { name: 'value', default: '0', notes: 'A percentage; the bar is fixed at 0 to 100.' },
 					max: null,
@@ -420,7 +429,7 @@ export default defineLibrary({
 			api: {
 				style: 'props',
 				parts: ['Spinner'],
-				source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/spinner/spinner.svelte',
+				source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/spinner/spinner.svelte',
 				props: {
 					size: { name: 'size', default: '20', notes: 'A number in px, not a preset.' },
 					color: null,
@@ -452,23 +461,23 @@ export default defineLibrary({
 		llmsTxt: 'https://ui.kampsy.xyz/llms.txt',
 	},
 	conventions: {
-		'events': { value: 'callback props: `onclick={fn}`, passed through to the native element', notes: 'Select, Toggle, Tabs and Modal have no change callbacks; read the bound value.', source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/button/button.svelte' },
-		'binding': { value: '`bind:value` / `bind:checked`; Modal uses `bind:active`, Tabs `bind:selected`', source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/modal/types.ts' },
-		'ref': { value: '`bind:buttonElement` on Button, `bind:inputElement` on Input', source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/input/types.ts' },
-		'class': { value: 'appended after the library classes (no tailwind-merge)', source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/checkbox/checkbox.svelte' },
-		'rest-props': { value: 'forwarded to the native <button>/<input> on Button, Input and Checkbox', notes: 'Toggle, Tabs and Tooltip take no extra attributes.', source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/input/input.svelte' },
-		'composition': { value: 'single components with props for most controls; compound namespaces for Modal, Select, Menu, Collapse, Switch, Table, Choicebox, SplitButton, Kbd and EmptyState (`Modal.Root`, `Select.Trigger`...)', source: 'https://github.com/kampsy/ui/blob/v2.10.0/src/lib/index.ts' },
+		'events': { value: 'callback props: `onclick={fn}`, passed through to the native element', notes: 'Select, Toggle and Modal have no change callbacks; read the bound value. Tabs has onchange since 2.11.0, and Slider onValueChange / onValueCommitted.', source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/button/button.svelte' },
+		'binding': { value: '`bind:value` / `bind:checked`; Modal uses `bind:active`, Tabs `bind:selected`', source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/modal/types.ts' },
+		'ref': { value: '`bind:buttonElement` on Button, `bind:inputElement` on Input', source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/input/types.ts' },
+		'class': { value: 'appended after the library classes (no tailwind-merge)', source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/checkbox/checkbox.svelte' },
+		'rest-props': { value: 'forwarded to the native <button>/<input> on Button, Input and Checkbox', notes: 'Toggle, Tabs and Tooltip take no extra attributes.', source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/input/input.svelte' },
+		'composition': { value: 'single components with props for most controls; compound namespaces for Modal, Select, Menu, Collapse, Switch, Table, Choicebox, SplitButton, Kbd and EmptyState (`Modal.Root`, `Select.Trigger`...)', source: 'https://github.com/kampsy/ui/blob/v2.11.0/src/lib/index.ts' },
 	},
 	maintenance: {
-		lastRelease: { version: '2.10.0', date: '2026-09-28' },
-		lastCommit: '2026-09-28',
-		checked: '2026-11-24',
+		lastRelease: { version: '2.11.0', date: '2026-12-11' },
+		lastCommit: '2026-12-11',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/kampsy-ui', 'https://github.com/kampsy/ui'],
 	},
-	lastVerified: '2026-11-22',
+	lastVerified: '2026-12-24',
 	notes: [
 		'Setup: import kampsy-ui/theme.css after Tailwind in your CSS and add an @source entry for the package dist folder so its classes are generated.',
-		'The npm release 2.10.0 matches the v2.10.0 git tag; the version in the repo root package.json is a placeholder set by semantic-release at publish time.',
-		'Several documented components have no canonical id here: Banner, ProjectBanner, Description, Error, StatusDot and ShowMore. The /radio and /feedback routes exist but are not in the docs sidebar or the package exports.',
+		'The npm release 2.11.0 matches the v2.11.0 git tag; the version in the repo root package.json is a placeholder set by semantic-release at publish time.',
+		'Several documented components have no canonical id here: Banner, ProjectBanner, Description, Error, StatusDot, ShowMore and the A2UI renderer (/a2ui). Image and Layout are exported since 2.11.0 but have no docs page. The /radio and /feedback routes exist but are not in the docs sidebar or the package exports.',
 	],
 })

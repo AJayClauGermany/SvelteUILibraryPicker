@@ -71,7 +71,7 @@ so it has to be compiled rather than injected as HTML). `src/lib/previews.ts` gl
 
 Twoslash type-checks each preview (about half a second each), so `previewCode()` caches the
 highlighted HTML in `node_modules/.cache/svp-code/`. Entries are keyed by the preview's source,
-the lockfile, `patches/` and the highlighter options, so they can't go stale. During `vite build`
+the lockfile and the highlighter options, so they can't go stale. During `vite build`
 it highlights cache misses in worker threads (`scripts/preview-code-worker.js`). CI and the deploy
 workflow keep the cache between runs with `actions/cache`, so a build only re-highlights the
 previews that changed. Delete the folder to force a full re-highlight.
@@ -109,13 +109,9 @@ CSS and stop showing a library's real defaults. So previews are a tiny separate 
 - Route groups like `(group)` break the theme's home and sidebar detection (it reads
   `page.route.id`).
 - Desktop navbar links appear at widths of 1440px and up; below that they're in the menu.
-- `patches/@sveltepress__theme-default@8.11.0.patch` (registered in `pnpm-workspace.yaml`) fixes two
-  things in the theme's `ToggleDark.svelte`. Clicks did nothing under `prefers-reduced-motion:
-  reduce` because the non-animated branch compared the `darkMode` store object, not `$darkMode`.
-  And its `--at-apply` listed both `h-[28px]` and `h-100%`; which one UnoCSS emitted last differed
-  between machines, and a 28px toggle sits at the top of the navbar instead of centred (that is
-  what the GitHub Pages build produced). The patch keeps only `h-100%`. Drop the patch once a theme
-  release fixes both.
+- The theme's dark mode button sets both `h-[28px]` and `h-100%`; which one UnoCSS emits last differs
+  between machines, and a 28px button sits at the top of the navbar instead of centred. `site.css`
+  sets the height, so the order doesn't matter.
 
 ## Deployment
 

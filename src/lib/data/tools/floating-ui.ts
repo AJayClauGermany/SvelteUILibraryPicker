@@ -14,7 +14,7 @@ export default defineTool({
 		url: 'https://github.com/floating-ui/floating-ui/blob/master/LICENSE',
 		notes: 'One MIT LICENSE at the monorepo root covers @floating-ui/dom, @floating-ui/core and the other packages.',
 	},
-	version: '1.8.0',
+	version: '1.8.1',
 	components: ['popover', 'tooltip', 'dropdown-menu', 'hover-card', 'select', 'combobox', 'context-menu', 'menubar'],
 	usedBy: [
 		{
@@ -69,12 +69,12 @@ export default defineTool({
 		],
 	},
 	maintenance: {
-		lastRelease: { version: '1.8.0', date: '2026-07-11' },
-		lastCommit: '2026-11-12',
-		checked: '2026-11-24',
+		lastRelease: { version: '1.8.1', date: '2026-12-18' },
+		lastCommit: '2026-12-18',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/@floating-ui/dom', 'https://github.com/floating-ui/floating-ui'],
 	},
-	lastVerified: '2026-11-06',
+	lastVerified: '2026-12-24',
 	notes: [
 		'Framework-agnostic: @floating-ui/dom works with plain DOM elements, so it has no Svelte peer dependency and no Svelte support data is recorded. The project ships React and Vue bindings but no official Svelte package.',
 		'It only computes positions; focus handling, dismissal and ARIA wiring are left to you (or to the UI library built on it).',

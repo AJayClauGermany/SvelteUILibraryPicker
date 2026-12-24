@@ -2,7 +2,7 @@ import { defineLibrary } from '../schema'
 
 // Docs are a static site built from a separate repo (framework7io/framework7-website, Pug sources
 // under src/pug/svelte). Svelte pages are /svelte/<slug>.html, as linked from the docs sidebar.
-// Every page below was fetched live on 2026-11-24 (200), and a made-up slug returns 404. Several
+// Every page below was fetched live on 2026-12-24 (200), and a made-up slug returns 404. Several
 // pages document a core (non-Svelte) Framework7 component used from Svelte; notes say which.
 const site = 'https://framework7.io/svelte'
 const c = (slug: string, anchor?: string) => `${site}/${slug}.html${anchor ? `#${anchor}` : ''}`
@@ -26,7 +26,7 @@ export default defineLibrary({
 		supported: [5],
 		runes: true,
 	},
-	version: '9.3.0',
+	version: '9.4.0',
 	styling: ['css'],
 	dependencies: [
 		{
@@ -43,7 +43,8 @@ export default defineLibrary({
 		{ id: 'dropdown-menu', name: 'Actions', docs: c('action-sheet'), notes: 'Action Sheet: a pane of grouped action buttons that slides up from the bottom; it can also open as a popover on wide screens. Popover can also hold a menu list.' },
 		{ id: 'chart', name: 'AreaChart', docs: c('area-chart'), notes: `SVG area and line charts with tooltips and legend. PieChart is separate: ${c('pie-chart')}` },
 		{ id: 'combobox', name: 'Autocomplete', docs: c('autocomplete'), notes: `${core} Dropdown and standalone (page or popup) modes.` },
-		{ id: 'badge', name: 'Badge', docs: c('badge'), notes: `Chip (${c('chips')}) is a separate small label with optional media and a delete button.` },
+		{ id: 'badge', name: 'Badge', docs: c('badge') },
+		{ id: 'chip', name: 'Chip', docs: c('chips'), notes: 'Small label with optional media and a delete button.' },
 		{ id: 'breadcrumb', name: 'Breadcrumbs', docs: c('breadcrumbs') },
 		{ id: 'button', name: 'Button', docs: c('button'), notes: 'Fill, tonal, outline, round, raised and size props, most with iOS-only and Material-only variants; can show a preloader.' },
 		{ id: 'calendar', name: 'Calendar', docs: c('calendar'), notes: `${core} Inline or as an overlay.` },
@@ -51,6 +52,8 @@ export default defineLibrary({
 		{ id: 'date-range-picker', name: 'ListInput type="datepicker"', docs: c('calendar'), notes: 'The same input with the rangePicker calendar parameter.' },
 		{ id: 'card', name: 'Card', docs: c('cards'), notes: 'Has an expandable mode that grows the card to full screen.' },
 		{ id: 'checkbox', name: 'Checkbox', docs: c('checkbox'), notes: `Checkbox lists use ListItem checkbox: ${c('checkbox', 'checkboxes-list')}` },
+		{ id: 'chat', name: 'Messages', docs: c('messages'), notes: `Message list built from Messages and Message. Messagebar, the composer with attachments, has its own page: ${c('messagebar')}` },
+		{ id: 'wheel-picker', name: 'f7.picker', docs: c('picker'), notes: `${core} Spinning columns of values, inline or in an overlay.` },
 		{ id: 'color-picker', name: 'ColorPicker', docs: c('color-picker'), notes: `${core} Also available as ListInput type="colorpicker".` },
 		{ id: 'list', name: 'List / ListItem', docs: c('list-view'), notes: `Many patterns are List variants with their own pages: List Item (${c('list-item')}), List Button, List Index, Contacts List, Menu List, Swipeout and Sortable.` },
 		{ id: 'table', name: 'Data Table', docs: c('data-table'), notes: `${core} Markup with data-table classes, optionally inside a Card; sortable columns are a core feature.` },
@@ -74,7 +77,7 @@ export default defineLibrary({
 		{ id: 'radio-group', name: 'Radio', docs: c('radio'), notes: `Radio lists use ListItem radio: ${c('radio', 'radios-list')}` },
 		{ id: 'slider', name: 'Range', docs: c('range-slider'), notes: 'Dual-knob range, vertical, labels and scale options.' },
 		{ id: 'search', name: 'Searchbar', docs: c('searchbar'), notes: 'Can search a list in place, or open an expandable searchbar inside the navbar.' },
-		{ id: 'skeleton', name: 'Skeleton', docs: c('skeleton'), notes: 'Built on the Skeleton Elements library, which Framework7 bundles.' },
+		{ id: 'skeleton', name: 'Skeleton', docs: c('skeleton'), notes: 'Built on the Skeleton Elements library. framework7-svelte imports it without declaring it; it arrives as a dependency of framework7.' },
 		{ id: 'select', name: 'Smart Select', docs: c('smart-select'), notes: 'A ListItem with smartSelect that wraps a native select and opens the choices in a page, popup, sheet or popover; supports multiple and search.' },
 		{ id: 'drag-and-drop', name: 'Sortable list', docs: c('sortable'), notes: 'Reordering list items by drag handle, through List sortable props; not a separate component.' },
 		{ id: 'number-input', name: 'Stepper', docs: c('stepper'), notes: 'Plus/minus value control, with autorepeat and manual input options. Not a steps/wizard component.' },
@@ -102,12 +105,12 @@ export default defineLibrary({
 		],
 	},
 	maintenance: {
-		lastRelease: { version: '9.3.0', date: '2026-10-30' },
-		lastCommit: '2026-10-30',
-		checked: '2026-11-24',
+		lastRelease: { version: '9.4.0', date: '2026-11-27' },
+		lastCommit: '2026-12-02',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/framework7-svelte', repo],
 	},
-	lastVerified: '2026-11-24',
+	lastVerified: '2026-12-24',
 	notes: [
 		'Svelte 5 only for the current release. framework7-svelte declares no svelte peer or dependency; the v9 install page says Framework7 Svelte was updated to the Svelte 5 API with runes and asks for Svelte 5, and the 9.0.0 changelog says the same. The component source uses $props() and $state, with snippets instead of slots.',
 		'The earlier 8.x line used the pre-runes Svelte API (8.3.0 reworked its types for Svelte 4); its docs stay online at https://v8.framework7.io/svelte/',
@@ -116,6 +119,6 @@ export default defineLibrary({
 		'Styling comes from the Framework7 CSS bundle, with iOS and Material Design themes picked automatically per platform or forced in the app parameters. Colors are set with color props or color-theme classes, and the docs cover a dark mode class and an RTL stylesheet in the core docs: https://framework7.io/docs/rtl-layout.html',
 		'The Initialize App page still shows the Svelte 4 new App({ target }) call; the kitchen sink in the repo mounts with mount() from svelte.',
 		'Framework7 CLI can scaffold a Framework7-Svelte project; the install page recommends it over manual setup.',
-		'Documented components with no canonical id here: App, View, Page, Block, Login Screen, Messages, Messagebar, Picker, Pull To Refresh, Infinite Scroll, Swipeout, List Index, Subnavbar and Chip.',
+		'Documented components with no canonical id here: App, View, Page, Block, Login Screen, Pull To Refresh, Infinite Scroll, Swipeout, List Index and Subnavbar.',
 	],
 })

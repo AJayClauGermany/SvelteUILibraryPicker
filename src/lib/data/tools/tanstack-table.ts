@@ -1,8 +1,5 @@
 import { defineTool } from '../schema'
 
-// tanstack.com and shadcn-svelte.com were unreachable from the research environment. The docs
-// URL is the one shadcn-svelte's Data Table page links to, and it matches the route in the
-// TanStack repo's docs/config.json (framework/svelte/quick-start).
 export default defineTool({
 	id: 'tanstack-table',
 	name: 'TanStack Table',
@@ -21,9 +18,14 @@ export default defineTool({
 		peerRange: '^5.0.0',
 		runes: true,
 	},
-	version: '9.3.1',
+	version: '9.3.7',
 	components: ['table'],
 	usedBy: [
+		{
+			library: 'mielui',
+			how: 'Its data table block uses TanStack Table.',
+			source: 'https://github.com/mielsense/mielui/blob/v0.5.0/packages/mielui/src/blocks/data-table/features.ts',
+		},
 		{
 			library: 'shadcn-svelte',
 			how: 'The Data Table guide builds on its Table component and has you install @tanstack/svelte-table v9.',
@@ -44,12 +46,12 @@ export default defineTool({
 			'AGENTS.md says AI-assisted changes follow CONTRIBUTING.md like any other: keep each change to one topic, understand and verify generated code, and follow the PR template. CONTRIBUTING warns that mass or low-quality AI-generated PRs are treated as spam.',
 	},
 	maintenance: {
-		lastRelease: { version: '9.3.2', date: '2026-11-14' },
-		lastCommit: '2026-11-23',
-		checked: '2026-11-24',
+		lastRelease: { version: '9.3.7', date: '2026-12-22' },
+		lastCommit: '2026-12-24',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/@tanstack/svelte-table', 'https://github.com/TanStack/table'],
 	},
-	lastVerified: '2026-11-06',
+	lastVerified: '2026-12-24',
 	notes: [
 		'Install @tanstack/svelte-table; it brings @tanstack/table-core as a dependency.',
 		'Version 9 of the Svelte adapter requires Svelte 5 and uses runes. The quick-start page says Svelte 3 and 4 apps should stay on version 8 of @tanstack/svelte-table.',

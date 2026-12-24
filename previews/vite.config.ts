@@ -19,8 +19,8 @@ import { functionsMixins } from 'vite-plugin-functions-mixins'
  * `from '../..'` in Theme, Alert, Badge, Avatar, Toast, Banner, InputAddon and others). Vite's
  * dev server resolves that to dist/index.js, but the production bundler applies the package's
  * `main` ("dist/index.js") relative to dist/ and fails on dist/dist/index.js. Point those imports
- * at dist/index.js, which is what the directory import means. Drop this once upstream uses an
- * explicit path.
+ * at dist/index.js, which is what the directory import means. The package is deprecated and its
+ * repository archived at 0.12.6, so this stays for as long as we preview it.
  */
 function svelte5UiLibDirectoryImport(): Plugin {
 	return {

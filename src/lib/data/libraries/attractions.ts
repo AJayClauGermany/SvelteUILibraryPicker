@@ -57,6 +57,7 @@ export default defineLibrary({
 	components: [
 		{ id: 'accordion', name: 'Accordion', docs: c('accordion'), notes: `Sections are AccordionSection: ${c('accordion-section')}` },
 		{ id: 'combobox', name: 'Autocomplete', docs: c('autocomplete'), notes: `Async option loading; selected items show as removable chips, so it also works as a multi-select. Parts: AutocompleteField (${c('autocomplete-field')}) and AutocompleteOption (${c('autocomplete-option')}).` },
+		{ id: 'chip', name: 'RadioChip', docs: c('radio-chip'), notes: `Selectable chip for one choice; CheckboxChip (${c('checkbox-chip')}) allows several. Chip itself is a plain label (see Badge).` },
 		{ id: 'badge', name: 'Chip', docs: c('chip'), notes: `A small label, with an outline variant. Badge (${c('badge')}) is a different thing: a colored dot pinned to the element it wraps, with no count. Dot (${c('dot')}) is a standalone colored dot.` },
 		{ id: 'breadcrumb', name: 'Breadcrumbs', docs: c('breadcrumbs') },
 		{ id: 'button', name: 'Button', docs: c('button'), notes: 'Flat by default, with filled and outline styles and danger or neutral colors; an href turns it into a link.' },
