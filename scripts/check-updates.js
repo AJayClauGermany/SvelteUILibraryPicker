@@ -15,10 +15,18 @@
  *    error), and a peer range that changed in the newer release (Svelte support may differ);
  *  - a deprecation message on the newest release;
  *  - a recorded version that npm doesn't have at all.
- * Copy-paste registries are skipped (their version is the registry's, not the CLI's; use
- * `pnpm facts <id>`). Source: the npm registry (registry.npmjs.org), the primary source for both.
+ * Copy-paste registries record the registry's own version, so for those it compares the newest
+ * version tag in their repository instead (registries without tags are skipped).
+ *
+ * It also reports news about the libraries we are waiting for (`scripts/watchlist.js`).
+ * Sources: the npm registry (registry.npmjs.org) and `git ls-remote` on the entry's repository.
  */
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
 import { allEntries, c, isRegistryEntry, loadData, mapLimit, mdTable, parseArgs, table, exit } from './lib/shared.js'
+import { watchlist } from './watchlist.js'
+
+const run = promisify(execFile)
 
 const { flags, positional } = parseArgs()
 const data = await loadData()
@@ -88,10 +96,53 @@ async function packument(pkg) {
 	return cache.get(pkg)
 }
 
+/**
+ * Newest release tag of a repository (`v1.2.3`, `1.2.3` or `name@1.2.3`; prereleases are ignored
+ * unless the recorded version is one).
+ */
+async function newestTag(repository, recorded) {
+	const url = /^https:\/\/[^/]+\/[^/]+\/[^/#?]+/.exec(repository)?.[0]
+	if (!url) return { error: 'repository is not a git URL' }
+	try {
+		const { stdout } = await run('git', ['ls-remote', '--tags', '--refs', url], {
+			timeout: 30_000,
+			maxBuffer: 16 << 20,
+			env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
+		})
+		const versions = stdout.split('\n')
+			.map(line => /refs\/tags\/(?:.*@)?v?(\d+\.\d+\.\d+(?:-[\w.-]+)?)$/.exec(line)?.[1])
+			.filter(v => v && (!parse(v).pre || parse(recorded)?.pre))
+		return { version: versions.sort(compare).at(-1) }
+	}
+	catch (e) {
+		return { error: String(e.stderr || e.message).trim().split('\n')[0] }
+	}
+}
+
+async function checkRegistry(entry, base) {
+	const { version: newest, error } = await newestTag(entry.repository, entry.version)
+	if (error) return { ...base, findings: [{ level: 'error', text: `tag lookup failed (${error})` }] }
+	if (!newest) return { ...base, skipped: 'copy-paste registry without version tags: check its repo (pnpm facts)' }
+	if (compare(newest, entry.version) <= 0) return { ...base, newest }
+	const update = bump(entry.version, newest)
+	return { ...base, newest, update, findings: [{ level: update === 'patch' ? 'info' : 'update', text: `${update} update: ${entry.version} -> ${newest} (newest repo tag)` }] }
+}
+
+/** News about a library we are waiting for, or undefined. */
+async function checkWatched(item) {
+	const doc = await packument(item.package)
+	const base = { kind: 'waiting', id: item.name, package: item.package, recorded: item.seen ?? 'unpublished' }
+	if (doc.error) return doc.error === 'HTTP 404' && !item.seen ? undefined : { ...base, findings: [{ level: 'error', text: `npm lookup failed (${doc.error})` }] }
+	const newest = doc['dist-tags']?.latest
+	if (!newest || (item.stableOnly && parse(newest)?.pre)) return undefined
+	if (item.seen && compare(newest, item.seen) <= 0) return undefined
+	return { ...base, newest, findings: [{ level: 'update', text: `${newest} is out. Waiting because: ${item.reason}` }] }
+}
+
 const results = await mapLimit(entries, 8, async ({ kind, entry }) => {
 	const pkg = entry.packages[0]
 	const base = { kind, id: entry.id, package: pkg, recorded: entry.version, findings: [] }
-	if (isRegistryEntry(entry, data)) return { ...base, skipped: 'copy-paste registry: check its repo tags (pnpm facts)' }
+	if (isRegistryEntry(entry, data)) return checkRegistry(entry, base)
 	const doc = await packument(pkg)
 	if (doc.error) return { ...base, findings: [{ level: 'error', text: `npm lookup failed (${doc.error})` }] }
 
@@ -125,6 +176,9 @@ const results = await mapLimit(entries, 8, async ({ kind, entry }) => {
 	return out
 })
 
+// Waiting items have no id of their own, so they only show up in a full run.
+if (!only.size) results.push(...(await mapLimit(watchlist, 8, checkWatched)).filter(Boolean))
+
 const shown = flags.all ? results : results.filter(r => r.findings.length)
 
 if (flags.json) {
@@ -143,5 +197,5 @@ const rows = shown.flatMap(r => (r.findings.length ? r.findings : [{ level: 'ok'
 	.map((f, i) => [i ? '' : r.id, i ? '' : r.recorded, (color[f.level] ?? c.green)(f.level), f.text]))
 if (rows.length) console.log(table(rows, { header: ['id', 'recorded', 'level', 'finding'] }))
 const n = level => results.filter(r => r.findings.some(f => f.level === level)).length
-console.log(`\n${results.length} entries checked: ${c.red(`${n('error')} with data errors`)}, ${c.yellow(`${n('update')} with updates to review`)}, ${n('info')} with minor notes.`)
+console.log(`\n${entries.length} entries checked: ${c.red(`${n('error')} with data errors`)}, ${c.yellow(`${n('update')} with updates to review`)}, ${n('info')} with minor notes.`)
 console.log(c.dim('After re-checking an entry: update version, svelte.peerRange, lastVerified (and the devDependency if it has previews), then pnpm validate.'))
