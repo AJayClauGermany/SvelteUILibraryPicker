@@ -5,7 +5,8 @@ name: Contributions
 #
 # - /take and /release comments claim or release an issue labelled pr-allowed. First-time
 #   contributors can claim one issue at a time, returning contributors two, maintainers any.
-# - New PRs and issues over the per-person limit are closed with a comment. A new PR from someone
+# - New PRs and issues over the per-person limit are closed with a comment. People with triage
+#   access or higher have no limit. A new PR from someone
 #   with one claimed issue gets "Closes #<n>" added to its description.
 # - Daily: claims made with /take are released after 7 days without a pull request.
 # - Weekly: CONTRIBUTORS.md is updated from merged PRs and issues closed as completed, on the
@@ -41,8 +42,11 @@ jobs:
       issues: write
       pull-requests: write
     # One run at a time per person, so parallel /take comments can't get past the claim limit.
+    # queue: max keeps every waiting run; the default keeps only the newest and cancels the rest,
+    # which dropped events when one person opened many issues at once.
     concurrency:
       group: contributions-${{ github.event.comment.user.login || github.event.pull_request.user.login || github.event.issue.user.login }}
+      queue: max
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
