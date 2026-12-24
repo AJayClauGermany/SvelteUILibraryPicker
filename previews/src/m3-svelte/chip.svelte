@@ -1,6 +1,5 @@
 <!--
   M3 Svelte ships its own CSS; ./styles.css is the quick-start default theme. No styles of ours.
-  Material has no passive badge; its Chip is the closest (interactive) equivalent.
   Docs: https://kendell.dev/m3-svelte/#chip-demo
 -->
 <script lang="ts">

@@ -16,7 +16,7 @@
 import type { ComponentId } from './components'
 
 /** Components that render nothing visible on their own, so they never need a preview. */
-export const nonVisualComponents: ComponentId[] = ['portal', 'locale-provider', 'focus-trap']
+export const nonVisualComponents: ComponentId[] = ['portal', 'locale-provider', 'focus-trap', 'storage', 'deferred-render']
 
 const svelteInternal
 	= 'Imports `svelte/internal`, which Svelte 5 no longer exposes, so it cannot run in the Svelte 5 preview app (docs/legacy-libraries.md).'
@@ -58,6 +58,7 @@ export const previewSkips: Record<string, Partial<Record<ComponentId | '*', stri
 	'sivir-ui': { breadcrumb: 'Imports SvelteKit\'s `$app/state`, which the preview app does not have.' },
 	'cossui-svelte': {
 		'file-upload': 'The registry CLI generated an empty module.',
+		'places-autocomplete': 'Needs a Google Maps API key.',
 		'map': 'Needs about 30 extra packages (MapLibre and friends).',
 		'rich-text-editor': 'Needs about 30 extra packages (Tiptap, Mermaid).',
 	},
@@ -66,6 +67,7 @@ export const previewSkips: Record<string, Partial<Record<ComponentId | '*', stri
 	'flowbite-svelte': {
 		chart: 'Needs its separate chart package, which is not installed.',
 		icon: 'Needs the separate flowbite-svelte-icons package, which is not installed.',
+		'rich-text-editor': 'Needs its separate text editor package, which is not installed.',
 	},
 	'sveltestrap': { icon: 'Needs the bootstrap-icons font, which its docs load from a CDN.' },
 	'perfectthings-ui': { resizable: 'The Splitter is only a drag handle between elements the app lays out itself, so a preview would need layout styles of ours.' },
@@ -106,6 +108,7 @@ export const previewSkips: Record<string, Partial<Record<ComponentId | '*', stri
 	'formsnap': { form: 'Needs a SvelteKit form action, which the preview app does not have.' },
 	'sveltekit-superforms': { form: 'Needs a SvelteKit form action, which the preview app does not have.' },
 	'mode-watcher': { 'theme-switcher': 'Would fight the preview app\'s own light/dark switch.' },
+	'mdsvex': { markdown: 'A preprocessor for the app\'s own Markdown files, so there is no component or look to show.' },
 	'paraglide-js': { i18n: 'A compiler that needs a project-level code-generation step.' },
 	'vaul-svelte': { drawer: 'The installed Svelte 5 prerelease differs from the recorded version.' },
 }

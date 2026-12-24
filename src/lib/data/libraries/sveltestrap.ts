@@ -3,8 +3,8 @@ import { defineLibrary } from '../schema'
 // Docs are a Storybook build (sveltestrap.js.org). Page ids come from each MDX file's
 // <Meta title="..."> in the repo, sanitized the Storybook way (lowercase, "/" -> "-").
 const c = (storyId: string) => `https://sveltestrap.js.org/?path=/docs/${storyId}--docs`
-// Props were read from the component source at the v7.1.0 tag.
-const src = (path: string) => `https://github.com/sveltestrap/sveltestrap/blob/v7.1.0/src/${path}`
+// Props were read from the component source at the v7.2.0 tag.
+const src = (path: string) => `https://github.com/sveltestrap/sveltestrap/blob/v7.2.0/src/${path}`
 const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
 
 export default defineLibrary({
@@ -24,7 +24,7 @@ export default defineLibrary({
 		peerRange: '^4.0.0 || ^5.0.0 || ^5.0.0-next.0',
 		runes: false,
 	},
-	version: '7.1.0',
+	version: '7.2.0',
 	styling: ['css'],
 	dependencies: [
 		{
@@ -81,7 +81,7 @@ export default defineLibrary({
 					open: { name: 'isOpen', on: 'Dropdown', bindable: true, default: 'false' },
 					onOpenChange: { name: 'toggle', on: 'Dropdown', notes: 'Optional callback; when set it replaces the built-in open/close toggling.' },
 					items: null,
-					onSelect: { name: 'on:click', on: 'DropdownItem', notes: 'Svelte 4 event forwarded from the item <button>. At v7.1.0 an item with href does not forward it.' },
+					onSelect: { name: 'on:click', on: 'DropdownItem', notes: 'Svelte 4 event forwarded from the item <button>. At v7.2.0 an item with href does not forward it.' },
 					placement: { name: 'direction', on: 'Dropdown', values: ['up', 'down', 'left', 'right', 'start', 'end'], default: 'down' },
 					closeOnSelect: { name: 'autoClose', on: 'Dropdown', default: 'true', notes: 'The source also checks the strings "inside" and "outside"; DropdownItem toggle={false} keeps the menu open for one item.' },
 					disabled: { name: 'disabled', on: 'DropdownItem', default: 'false' },
@@ -161,7 +161,7 @@ export default defineLibrary({
 					value: { name: 'value', bindable: true },
 					required: { name: 'required', notes: 'Passed through to the native <input> via rest props (Input hands them to FormCheck).' },
 					invalid: { name: 'invalid', default: 'false', notes: 'Adds is-invalid to the native <input>.' },
-					label: { name: 'label', notes: 'A string prop. FormCheck also has slot="label", but it only renders when the label prop is non-empty.' },
+					label: { name: 'label', notes: 'A string or snippet prop. FormCheck also has slot="label", but it only renders when the label prop is non-empty.' },
 				},
 			},
 		},
@@ -202,7 +202,7 @@ export default defineLibrary({
 					name: { name: 'name' },
 					value: { name: 'value', bindable: true },
 					required: { name: 'required', notes: 'Passed through to the native <input> via rest props (Input hands them to FormCheck).' },
-					label: { name: 'label', notes: 'A string prop. FormCheck also has slot="label", but it only renders when the label prop is non-empty.' },
+					label: { name: 'label', notes: 'A string or snippet prop. FormCheck also has slot="label", but it only renders when the label prop is non-empty.' },
 					size: { name: 'bsSize', values: ['sm', 'lg'], notes: 'Passed to FormCheck, which puts form-control-sm/lg on the wrapper. Bootstrap has no switch sizes.' },
 				},
 			},
@@ -211,7 +211,7 @@ export default defineLibrary({
 			id: 'select',
 			name: 'Input',
 			docs: c('form-input'),
-			notes: 'type="select" (native select). At v7.1.0 it renders nothing when multiple is set.',
+			notes: 'type="select" (native select).',
 			api: {
 				style: 'props',
 				parts: ['Input'],
@@ -221,7 +221,7 @@ export default defineLibrary({
 					onValueChange: { name: 'on:change', notes: 'Svelte 4 event forwarded from the native <select>.' },
 					open: null,
 					items: null,
-					multiple: null,
+					multiple: { name: 'multiple', notes: 'Renders a native multiple select (added in 7.2.0).' },
 					placeholder: null,
 					disabled: { name: 'disabled' },
 					required: { name: 'required', notes: 'Passed through to the native <select> via rest props.' },
@@ -292,7 +292,7 @@ export default defineLibrary({
 					open: { name: 'isOpen', default: 'false', notes: 'Usually paired with a toggle callback that flips your own state.' },
 					onOpenChange: { name: 'toggle', notes: 'Called by the close button, Escape and backdrop clicks. on:open and on:close events fire after the transition.' },
 					side: { name: 'placement', values: ['start', 'end', 'top', 'bottom'], default: 'start' },
-					title: { name: 'header', notes: 'A string prop or slot="header".' },
+					title: { name: 'header', notes: 'A string prop, slot="header" or a snippet of that name.' },
 					closeOnEscape: { name: 'keyboard', default: 'true', notes: 'Only acts when toggle is set.' },
 					closeOnOutsideClick: { name: 'backdrop', default: 'true', notes: 'Also turns the backdrop off; clicks only close when toggle is set.' },
 					size: null,
@@ -310,7 +310,7 @@ export default defineLibrary({
 				props: {
 					open: { name: 'isOpen', bindable: true, default: 'false', notes: 'target names the id of the trigger element; trigger picks click, hover or focus.' },
 					onOpenChange: null,
-					content: { name: 'content', notes: 'A string; the default slot is used when it is empty. title or slot="title" fills the header.' },
+					content: { name: 'content', notes: 'A string; the default slot is used when it is empty. title (a string or snippet) or slot="title" fills the header.' },
 					placement: { name: 'placement', values: ['left', 'top', 'bottom', 'right', 'auto'], default: 'top' },
 					offset: null,
 					arrow: null,
@@ -350,7 +350,7 @@ export default defineLibrary({
 				parts: ['TabContent', 'TabPane'],
 				source: src('TabContent/TabContent.svelte'),
 				props: {
-					value: { name: 'active', on: 'TabPane', notes: 'Boolean on the pane to show first; each pane has a tabId and a tab label (prop or slot="tab").' },
+					value: { name: 'active', on: 'TabPane', notes: 'Boolean on the pane to show; since 7.2.0 later changes are followed too. Each pane has a tabId and a tab label (string or snippet prop, or slot="tab").' },
 					onValueChange: { name: 'on:tab', on: 'TabContent', notes: 'Svelte 4 event; detail is the tabId.' },
 					items: null,
 					orientation: { name: 'vertical', on: 'TabContent', notes: 'Boolean flag; pills switches to pill styling.' },
@@ -395,7 +395,7 @@ export default defineLibrary({
 					collapsible: null,
 					items: null,
 					disabled: null,
-					title: { name: 'header', on: 'AccordionItem', notes: 'A string prop or slot="header".' },
+					title: { name: 'header', on: 'AccordionItem', notes: 'A string prop, slot="header" or a snippet of that name.' },
 				},
 			},
 		},
@@ -429,7 +429,7 @@ export default defineLibrary({
 				props: {
 					variant: { name: 'color', values: colors, default: 'success', notes: 'One color prop sets the alert type; typed to also accept any string.' },
 					color: null,
-					title: { name: 'heading', notes: 'A string prop or slot="heading".' },
+					title: { name: 'heading', notes: 'A string prop, slot="heading" or a snippet of that name.' },
 					description: { name: 'content', notes: 'A string; the default slot is used when it is empty.' },
 					icon: null,
 					dismissible: { name: 'dismissible', default: 'false', notes: 'Passing toggle also shows the close button.' },
@@ -562,15 +562,16 @@ export default defineLibrary({
 		},
 	},
 	maintenance: {
-		lastRelease: { version: '7.1.0', date: '2025-02-04' },
-		lastCommit: '2026-01-28',
-		checked: '2026-11-24',
+		lastRelease: { version: '7.2.0', date: '2026-11-25' },
+		lastCommit: '2026-11-25',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/@sveltestrap/sveltestrap', 'https://github.com/sveltestrap/sveltestrap'],
 	},
-	lastVerified: '2026-11-22',
+	lastVerified: '2026-12-24',
 	notes: [
 		'Components use Svelte 4 syntax (export let, slots); Svelte 5 works through the peer range but the API is not rune-based.',
-		'Latest release 7.1.0 dates from February 2025. For Svelte 3, the original sveltestrap package is the one to use.',
+		'For Svelte 3, the original sveltestrap package is the one to use.',
+		'7.2.0 (November 2026) lets props that share a slot name (header, heading, label, title, tab) also take a Svelte 5 snippet, and adds multiple selects and a customValidity prop on Input.',
 		'Form controls are thin wrappers around native inputs, so there is no custom number stepper, date picker or color picker.',
 	],
 })

@@ -24,6 +24,11 @@ export default defineTool({
 	components: ['toast'],
 	usedBy: [
 		{
+			library: 'material-svelte',
+			how: 'Its Sonner component wraps svelte-sonner.',
+			source: 'https://github.com/olegpolin/material-svelte/blob/main/src/lib/registry/ui/sonner/sonner.svelte',
+		},
+		{
 			library: 'neobrutalism-svelte',
 			how: 'Its Sonner component wraps svelte-sonner.',
 			source: 'https://github.com/olegpolin/neobrutalism-svelte/blob/main/src/lib/registry/ui/sonner/sonner.svelte',

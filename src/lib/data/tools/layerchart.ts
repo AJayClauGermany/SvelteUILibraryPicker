@@ -18,9 +18,14 @@ export default defineTool({
 		peerRange: '^5.57.0',
 		runes: true,
 	},
-	version: '2.11.0',
+	version: '2.17.1',
 	components: ['chart'],
 	usedBy: [
+		{
+			library: 'mielui',
+			how: 'Its chart components draw with LayerChart.',
+			source: 'https://github.com/mielsense/mielui/blob/v0.5.0/packages/mielui/src/chart-components/chart/grid.svelte',
+		},
 		{
 			library: 'cossui-svelte',
 			how: 'Its Chart component is built on it.',
@@ -53,15 +58,16 @@ export default defineTool({
 		llmsTxt: 'https://layerchart.com/llms.txt',
 	},
 	maintenance: {
-		lastRelease: { version: '2.11.0', date: '2026-11-17' },
-		lastCommit: '2026-11-23',
-		checked: '2026-11-24',
+		lastRelease: { version: '2.17.1', date: '2026-12-22' },
+		lastCommit: '2026-12-24',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/layerchart', 'https://github.com/techniq/layerchart'],
 	},
-	lastVerified: '2026-11-23',
+	lastVerified: '2026-12-24',
 	notes: [
 		'Default colours come from CSS currentColor and a few CSS variables (e.g. --color-primary), so charts can be styled with plain CSS or utility classes.',
 		'The 2.x line is Svelte 5 only; the last 1.x release (1.0.13) declares a peer range of ^3.56.0 || ^4.0.0 || ^5.0.0.',
 		'Same author as Svelte UX, which links to it as a companion library.',
+		'The companion package @layerchart/webgl, released at the same version, draws charts with WebGL (flat, or in 3D) through three.js and Threlte; three (>=0.172.0) and @threlte/core (^8.6.0) are its peer dependencies. Guide: https://www.layerchart.com/docs/guides/webgl.',
 	],
 })

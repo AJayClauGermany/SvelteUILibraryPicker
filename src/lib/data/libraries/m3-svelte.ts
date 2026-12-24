@@ -3,18 +3,17 @@ import { defineLibrary } from '../schema'
 // The docs site has no per-component pages: every component is a demo card on the
 // home page (src/demos.md in the repo), with a heading anchor built as
 // `${title.toLowerCase().replaceAll(" ", "-")}-demo` (see src/routes/_card.svelte). Cards whose
-// demo has no interactive controls (Bottom sheet, Snackbar, Time picker, Layer) render a plain
+// demo has no interactive controls (Bottom sheet, Dialog, Snackbar, Time picker, Layer) render a plain
 // button with no id, so they have no anchor and link to the home page instead.
 const home = 'https://kendell.dev/m3-svelte/'
 const c = (anchor: string) => `${home}#${anchor}-demo`
-// The docs site was unreachable when checking dependencies, so sources point at the docs
-// source files in the repo instead.
+// Dependency sources point at the docs source files in the repo.
 const src = 'https://github.com/KTibow/m3-svelte/blob/main'
 const quickStart = `${src}/src/routes/docs/quick-start/+page.svelte`
-// The repo has no release tags; props were read at the "patch release" commit that set 7.2.1.
-const v721 = 'https://github.com/KTibow/m3-svelte/blob/0bcfefa36d61234e761886b48215355573bb050e'
-const lib = (path: string) => `${v721}/src/lib/${path}.svelte`
-const demos = `${v721}/src/demos.md`
+// The repo has no release tags; props were read at the commit that set 7.3.0.
+const v730 = 'https://github.com/KTibow/m3-svelte/blob/1f0255c0f0840694e81d7881b37db5ead8cde6fc'
+const lib = (path: string) => `${v730}/src/lib/${path}.svelte`
+const demos = `${v730}/src/demos.md`
 const nativeInput = 'Passed through to the native <input>.'
 
 export default defineLibrary({
@@ -35,15 +34,15 @@ export default defineLibrary({
 		peerRange: '^5.40.0',
 		runes: true,
 	},
-	version: '7.2.1',
+	version: '7.3.0',
 	styling: ['css'],
 	dependencies: [
 		{
 			package: 'vite-plugin-functions-mixins',
 			kind: 'build-plugin',
-			range: '^0.4.1',
+			range: '^0.5.0',
 			required: true,
-			notes: 'npm marks this peer optional, but the quick start always installs it and registers it in vite.config with m3-svelte as a dep, since the component styles use CSS custom functions and @apply mixins.',
+			notes: 'npm marks this peer optional, but the quick start and the getting-started guide in the package always install it and register it in vite.config with m3-svelte as a dep (plus build.cssTarget "esnext"), since the component styles use CSS custom functions and @apply mixins.',
 			source: quickStart,
 		},
 		{
@@ -241,7 +240,7 @@ export default defineLibrary({
 				name: { name: 'name', notes: 'Passed through to the native range <input>.' },
 			},
 		} },
-		{ id: 'dialog', name: 'Dialog', docs: c('dialog'), api: {
+		{ id: 'dialog', name: 'Dialog', docs: home, notes: 'Its demo card has no anchor, so the link goes to the docs home page.', api: {
 			style: 'props',
 			parts: ['Dialog'],
 			source: lib('containers/Dialog'),
@@ -335,18 +334,7 @@ export default defineLibrary({
 				label: { name: 'aria-label', notes: 'The types require exactly one of title, aria-label or aria-labelledby.' },
 			},
 		} },
-		{ id: 'badge', name: 'Chip', docs: c('chip'), notes: 'Material chips are interactive (assist, filter, input), not passive badges.', api: {
-			style: 'props',
-			parts: ['Chip'],
-			source: lib('forms/Chip'),
-			props: {
-				variant: { name: 'variant', values: ['input', 'assist', 'general'], notes: 'Required; general covers filter and suggestion chips.' },
-				color: null,
-				size: null,
-				dismissible: null,
-				href: { name: 'href', notes: 'Renders an <a> instead of a <button>.' },
-			},
-		} },
+		{ id: 'chip', name: 'Chip', docs: c('chip'), notes: 'Material chips are interactive (assist, filter, input). There is no passive badge component; the addBadge helper draws a badge onto an icon.' },
 		{ id: 'list', name: 'ListItem', docs: c('list'), notes: 'Docs flag it as not yet updated to M3 Expressive.' },
 		{ id: 'date-picker', name: 'DateField', docs: c('date-field'), notes: 'Text field with a docked calendar picker; DateFieldOutlined is the outlined variant.', api: {
 			style: 'props',
@@ -367,18 +355,18 @@ export default defineLibrary({
 		} },
 		{ id: 'time-picker', name: 'TimePickerDial', docs: home, notes: 'Dial-style picker opened in a dialog. Its demo card has no anchor, so the link goes to the docs home page.' },
 		{ id: 'animation', name: 'UI transitions', docs: c('ui-transitions'), notes: 'Svelte transition functions rather than a component: sharedAxisTransition (X, Y or Z axis) and containerTransform, a send/receive pair that morphs one element into another.' },
-		{ id: 'icon', name: 'Icon', docs: c('icons'), notes: 'Renders Iconify-format icon objects; @ktibow/iconset-material-symbols comes in as a regular dependency of 7.2.1.' },
+		{ id: 'icon', name: 'Icon', docs: c('icons'), notes: 'Renders Iconify-format icon objects; @ktibow/iconset-material-symbols comes in as a regular dependency.' },
 	],
 	ai: {
 		status: 'welcomes',
 		summary:
-			'The docs site builds and links an llms.txt aimed at AI coding tools, bundling the quick-start and walkthrough pages plus every component demo. No restrictions on AI use were found.',
+			'Since 7.3.0 the npm package ships a Markdown reference written for coding agents (llms/, with setup, theming and component pages generated from the demos), which replaced the llms.txt the docs site used to serve. No restrictions on AI use were found.',
 		sources: [
-			'https://github.com/KTibow/m3-svelte/blob/main/vite-plugin-llms-txt.ts',
-			'https://github.com/KTibow/m3-svelte/blob/main/scripts/llms-txt-template.md',
-			'https://kendell.dev/m3-svelte/llms.txt',
+			'https://github.com/KTibow/m3-svelte/blob/main/llms/README.md',
+			'https://github.com/KTibow/m3-svelte/blob/main/scripts/generate-llms.ts',
+			'https://github.com/KTibow/m3-svelte/blob/main/README.md',
 		],
-		llmsTxt: 'https://kendell.dev/m3-svelte/llms.txt',
+		llmsTxt: 'https://github.com/KTibow/m3-svelte/blob/main/llms/README.md',
 	},
 	conventions: {
 		events: { value: 'native event attributes (`onclick`, `onchange`) passed through to the element', source: lib('forms/Switch') },
@@ -404,12 +392,12 @@ export default defineLibrary({
 		},
 	},
 	maintenance: {
-		lastRelease: { version: '7.2.1', date: '2026-09-20' },
-		lastCommit: '2026-11-08',
-		checked: '2026-11-24',
+		lastRelease: { version: '7.3.0', date: '2026-12-01' },
+		lastCommit: '2026-12-18',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/m3-svelte', 'https://github.com/KTibow/m3-svelte'],
 	},
-	lastVerified: '2026-11-22',
+	lastVerified: '2026-12-24',
 	notes: [
 		'Docs have no per-component pages; component links point to the demo cards on the docs home page.',
 		'Also ships Material easing curves, a state-layer CSS class and shape paths, which have no comparison category; the UI transitions are mapped to Animation.',

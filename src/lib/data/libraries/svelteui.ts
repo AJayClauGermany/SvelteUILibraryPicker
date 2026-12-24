@@ -59,7 +59,7 @@ export default defineLibrary({
 	components: [
 		{ id: 'button', name: 'Button', docs: c('button'), notes: `Can render as a link. ActionIcon (${c('action-icon')}) is an icon-only button, and UnstyledButton (${c('unstyled-button')}) has no theme styles.` },
 		{ id: 'checkbox', name: 'Checkbox', docs: c('checkbox'), notes: 'CheckboxGroup is documented on the same page.' },
-		{ id: 'toggle-group', name: 'Chip', docs: c('chip'), notes: 'Selectable chips; ChipGroup on the same page handles single or multiple selection.' },
+		{ id: 'chip', name: 'Chip', docs: c('chip'), notes: 'Selectable chips; ChipGroup on the same page handles single or multiple selection.' },
 		{ id: 'input', name: 'TextInput', docs: c('text-input'), notes: `Input (${c('input')}) is the lower-level base for building custom inputs.` },
 		{ id: 'textarea', name: 'Textarea', docs: c('textarea'), notes: `JsonInput (${c('json-input')}) is a textarea variant for JSON.` },
 		{ id: 'password-input', name: 'PasswordInput', docs: c('password-input') },
@@ -90,12 +90,14 @@ export default defineLibrary({
 		{ id: 'skeleton', name: 'Skeleton', docs: c('skeleton') },
 		{ id: 'dropdown-menu', name: 'Menu', docs: c('menu'), notes: 'Compound parts Menu.Item and Menu.Label.' },
 		{ id: 'dialog', name: 'Modal', docs: c('modal') },
+		{ id: 'overlay', name: 'Overlay', docs: c('overlay') },
 		{ id: 'tooltip', name: 'Tooltip', docs: c('tooltip') },
 		{ id: 'popover', name: 'Popper', docs: c('popper'), notes: 'Low-level positioned dropdown (built on Floating UI) rather than a ready-made popover with trigger handling.' },
 		{ id: 'portal', name: 'Portal', docs: c('portal') },
 		{ id: 'clipboard', name: 'use-clipboard', docs: `${site}/composables/use-clipboard`, notes: 'The clipboard action from @svelteuidev/composables; copies text when the element is clicked.' },
 		{ id: 'focus-trap', name: 'use-focus-trap', docs: `${site}/composables/use-focus-trap`, notes: 'The focustrap action from @svelteuidev/composables.' },
 		{ id: 'hotkeys', name: 'use-hot-key', docs: `${site}/composables/use-hot-key`, notes: 'The hotkey action from @svelteuidev/composables; listens on the document, with getHotkeyHandler for a single element.' },
+		{ id: 'deferred-render', name: 'ObserverRender', docs: c('observer-render'), notes: 'Renders its content once it scrolls into view.' },
 		{ id: 'calendar', name: 'Month', docs: `${site}/dates/month`, notes: 'From the separate @svelteuidev/dates package. Shows one month with range, min/max and excluded-date options but no month navigation; the docs list Calendar and DatePicker as coming soon.' },
 	],
 	ai: {
@@ -121,6 +123,6 @@ export default defineLibrary({
 		'Styling is CSS-in-JS: @stitches/core is a regular dependency and generates class names at runtime from the theme. There is no Tailwind or stylesheet to import. Wrap the app in SvelteUIProvider for theming, global styles and dark mode; the SSR guide adds a SvelteKit server hook that injects the generated CSS.',
 		'@svelteuidev/core lists @svelteuidev/composables (a set of Svelte actions and utilities) as a peer pinned to the exact same version, and the install docs add both.',
 		'Theme colors are palette names (blue, red, teal...) plus a primary alias, so we do not tag semantic colors.',
-		'Documented components with no canonical id here: AppShell, Affix, Box, Burger, Center, Container, Space, MediaQuery, ObserverRender, Overlay, Seo, ThemeIcon, Mark, Blockquote, JsonInput and Notification.',
+		'Documented components with no canonical id here: AppShell, Affix, Box, Burger, Center, Container, Space, MediaQuery, Seo, ThemeIcon, Mark, Blockquote, JsonInput and Notification.',
 	],
 })

@@ -27,14 +27,6 @@ export default defineLibrary({
 	styling: ['css'],
 	dependencies: [
 		{
-			package: 'sass',
-			kind: 'sass',
-			range: '^1.105.1',
-			required: false,
-			notes: 'Comes in as a dependency of smui-theme, which uses it to compile your theme, so you do not install it yourself. Not used with the prebuilt CSS.',
-			source: 'https://github.com/hperrin/svelte-material-ui/blob/master/packages/smui-theme/package.json',
-		},
-		{
 			package: 'svelte-material-ui',
 			kind: 'peer',
 			required: false,
@@ -408,7 +400,8 @@ export default defineLibrary({
 				label: { name: 'aria-label', notes: 'No label prop; extra attributes land on the root role="progressbar" element.' },
 			},
 		} },
-		{ id: 'badge', name: 'Badge', docs: `${d}/badge`, notes: 'Package @smui-extra/badge. Chips (choice, filter, input) have their own page.', api: {
+		{ id: 'chip', name: 'Chips', docs: `${d}/chips`, notes: 'Choice, filter, input and action chips; package @smui/chips.' },
+		{ id: 'badge', name: 'Badge', docs: `${d}/badge`, notes: 'Package @smui-extra/badge.', api: {
 			style: 'props',
 			parts: ['Badge'],
 			source: src('badge/src/Badge.svelte'),

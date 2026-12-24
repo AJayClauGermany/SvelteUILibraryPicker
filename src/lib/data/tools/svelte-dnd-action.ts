@@ -18,7 +18,7 @@ export default defineTool({
 		peerRange: '>=3.23.0 || ^5.0.0-next.0',
 		runes: false,
 	},
-	version: '0.9.80',
+	version: '0.9.82',
 	components: ['drag-and-drop'],
 	usedBy: [],
 	ai: {
@@ -31,12 +31,12 @@ export default defineTool({
 		],
 	},
 	maintenance: {
-		lastRelease: { version: '0.9.81', date: '2026-11-22' },
-		lastCommit: '2026-11-23',
-		checked: '2026-11-24',
+		lastRelease: { version: '0.9.82', date: '2026-12-13' },
+		lastCommit: '2026-12-19',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/svelte-dnd-action', 'https://github.com/isaacHagoel/svelte-dnd-action'],
 	},
-	lastVerified: '2026-11-22',
+	lastVerified: '2026-12-24',
 	notes: [
 		'The documentation is the README on GitHub; there is no separate docs site.',
 		'Headless: you apply the action to your own markup and update your items array from its consider and finalize events, so styling is up to you.',

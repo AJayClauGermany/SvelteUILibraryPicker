@@ -42,6 +42,7 @@ export const components = {
 	menubar: { name: 'Menubar', category: 'actions', description: 'A horizontal bar of persistent menus.' },
 	'floating-action-button': { name: 'Floating Action Button', category: 'actions', description: 'A prominent floating primary action.', aliases: ['FAB', 'Speed Dial'] },
 	'split-button': { name: 'Split Button', category: 'actions', description: 'A primary action with an attached menu of alternatives.', aliases: ['Combo Button'] },
+	chip: { name: 'Chip', category: 'actions', description: 'Compact interactive element for a choice, a filter or a removable value.', aliases: ['Chips', 'Filter Chip', 'Selectable Tag'] },
 
 	// Forms & Inputs
 	input: { name: 'Text Input', category: 'forms', description: 'Single-line text field.', aliases: ['TextField', 'Input'] },
@@ -70,6 +71,8 @@ export const components = {
 	'code-editor': { name: 'Code Editor', category: 'forms', description: 'Editable source code with syntax highlighting and editor keybindings.', aliases: ['Code Input', 'Code Mirror'] },
 	'phone-input': { name: 'Phone Input', category: 'forms', description: 'Phone number field with a country picker and formatting.', aliases: ['Tel Input', 'Telephone Input'] },
 	'emoji-picker': { name: 'Emoji Picker', category: 'forms', description: 'Search and pick an emoji.' },
+	'wheel-picker': { name: 'Wheel Picker', category: 'forms', description: 'Pick a value by spinning one or more scrolling columns.', aliases: ['Picker', 'Drum Picker'] },
+	'places-autocomplete': { name: 'Places Autocomplete', category: 'forms', description: 'Address field that suggests real places as you type.', aliases: ['Address Autocomplete'] },
 
 	// Overlays
 	dialog: { name: 'Dialog', category: 'overlays', description: 'Modal window over the page.', aliases: ['Modal'] },
@@ -79,9 +82,10 @@ export const components = {
 	tooltip: { name: 'Tooltip', category: 'overlays', description: 'Short hint on hover/focus.' },
 	'hover-card': { name: 'Hover Card', category: 'overlays', description: 'Rich preview shown on hover.', aliases: ['Link Preview'] },
 	'command-palette': { name: 'Command Palette', category: 'overlays', description: 'Searchable list of commands.', aliases: ['Command'] },
-	'floating-panel': { name: 'Floating Panel', category: 'overlays', description: 'Draggable, resizable window-like panel.' },
+	'floating-panel': { name: 'Floating Panel', category: 'overlays', description: 'Draggable, resizable window-like panel.', aliases: ['Window', 'App Window'] },
 	tour: { name: 'Tour', category: 'overlays', description: 'Step-by-step walkthrough highlighting parts of the page.', aliases: ['Onboarding', 'Walkthrough'] },
 	lightbox: { name: 'Lightbox', category: 'overlays', description: 'Full-screen viewer for images or media, with zoom and swipe.', aliases: ['Image Viewer', 'Gallery Viewer'] },
+	overlay: { name: 'Overlay', category: 'overlays', description: 'Layer that covers the page or a region, for example to dim it or block input.', aliases: ['Backdrop', 'Scrim'] },
 
 	// Navigation
 	tabs: { name: 'Tabs', category: 'navigation', description: 'Switch between panels of content.' },
@@ -118,7 +122,7 @@ export const components = {
 
 	// Data display
 	avatar: { name: 'Avatar', category: 'data-display', description: 'Image or initials for a user.' },
-	badge: { name: 'Badge', category: 'data-display', description: 'Small status or count label.', aliases: ['Chip', 'Tag', 'Pill'] },
+	badge: { name: 'Badge', category: 'data-display', description: 'Small status or count label.', aliases: ['Tag', 'Pill'] },
 	table: { name: 'Table', category: 'data-display', description: 'Tabular data.', aliases: ['Data Table', 'DataGrid'] },
 	list: { name: 'List', category: 'data-display', description: 'Styled list of items.', aliases: ['List Group', 'Listbox'] },
 	carousel: { name: 'Carousel', category: 'data-display', description: 'Cycle through slides.', aliases: ['Gallery'] },
@@ -139,6 +143,7 @@ export const components = {
 	'scene-3d': { name: '3D Scene', category: 'data-display', description: 'Interactive 3D scene rendered with WebGL or WebGPU.', aliases: ['3D', 'WebGL', 'Three.js'] },
 	'animated-value': { name: 'Animated Value', category: 'data-display', description: 'Number or value that animates when it changes.', aliases: ['Number Flow', 'Counter', 'Ticker'] },
 	markdown: { name: 'Markdown', category: 'data-display', description: 'Renders Markdown text as HTML or components.', aliases: ['Markdown Renderer'] },
+	chat: { name: 'Chat', category: 'data-display', description: 'Building blocks for a conversation: messages, bubbles, attachments and a composer.', aliases: ['Message', 'Chat Bubble', 'Chat Log', 'AI Chat'] },
 
 	// Date & Time
 	calendar: { name: 'Calendar', category: 'date-time', description: 'Inline month view for picking dates.' },
@@ -165,6 +170,11 @@ export const components = {
 	hotkeys: { name: 'Hotkeys', category: 'utilities', description: 'Binds keyboard shortcuts to actions.', aliases: ['Keyboard Shortcuts', 'Shortcut'] },
 	gestures: { name: 'Gestures', category: 'utilities', description: 'Recognises swipe, pinch, pan or long-press gestures.', aliases: ['Swipe', 'Touch', 'Pinch'] },
 	animation: { name: 'Animation', category: 'utilities', description: 'Animates elements as they enter, leave or move.', aliases: ['Motion', 'Auto Animate'] },
+	effects: { name: 'Visual Effects', category: 'utilities', description: 'Decorative effects such as tilt, shine or shimmer.', aliases: ['Shine', 'Tilt', 'Shimmer'] },
+	'deferred-render': { name: 'Deferred Render', category: 'utilities', description: 'Renders its children later: only in the browser, or once they are needed or in view.', aliases: ['Client Only', 'Lazy', 'Lazy Mount'] },
+	format: { name: 'Format', category: 'utilities', description: 'Formats a number, size, date or time for the current locale.', aliases: ['Format Number', 'Format Byte', 'Format Time'] },
+	storage: { name: 'Storage', category: 'utilities', description: 'Keeps a value in sync with localStorage or sessionStorage.', aliases: ['Local Storage', 'Session Storage'] },
+	'cookie-consent': { name: 'Cookie Consent', category: 'utilities', description: 'Asks visitors for tracking consent and remembers the choice.', aliases: ['Cookie Banner', 'Consent Manager'] },
 } as const satisfies Record<string, ComponentDefinition>
 
 export type ComponentId = keyof typeof components

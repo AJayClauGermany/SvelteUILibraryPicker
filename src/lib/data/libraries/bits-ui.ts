@@ -21,7 +21,7 @@ export default defineLibrary({
 		peerRange: '^5.33.0',
 		runes: true,
 	},
-	version: '2.20.4',
+	version: '2.24.3',
 	styling: ['headless'],
 	dependencies: [
 		{
@@ -38,7 +38,7 @@ export default defineLibrary({
 		{ id: 'accordion', name: 'Accordion', docs: `${d}/accordion`, api: {
 			style: 'compound',
 			parts: ['Accordion.Root', 'Accordion.Item', 'Accordion.Header', 'Accordion.Trigger', 'Accordion.Content'],
-			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/src/lib/content/api-reference/accordion.api.ts',
+			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/src/lib/content/api-reference/accordion.api.ts',
 			props: {
 				value: { name: 'value', on: 'Accordion.Root', bindable: true, notes: 'A string, or a string array when type is multiple.' },
 				onValueChange: { name: 'onValueChange', on: 'Accordion.Root' },
@@ -54,7 +54,7 @@ export default defineLibrary({
 		{ id: 'avatar', name: 'Avatar', docs: `${d}/avatar`, api: {
 			style: 'compound',
 			parts: ['Avatar.Root', 'Avatar.Image', 'Avatar.Fallback'],
-			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/src/lib/content/api-reference/avatar.api.ts',
+			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/src/lib/content/api-reference/avatar.api.ts',
 			props: {
 				src: { name: 'src', on: 'Avatar.Image' },
 				alt: { name: 'alt', on: 'Avatar.Image', notes: 'Native attribute passed through to the <img>.' },
@@ -66,7 +66,7 @@ export default defineLibrary({
 		{ id: 'button', name: 'Button', docs: `${d}/button`, notes: 'Renders a button or an anchor depending on whether an href is given.', api: {
 			style: 'props',
 			parts: ['Button.Root'],
-			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/packages/bits-ui/src/lib/bits/button/components/button.svelte',
+			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/packages/bits-ui/src/lib/bits/button/components/button.svelte',
 			props: {
 				onclick: { name: 'onclick', notes: 'Not a declared prop; forwarded with the other rest props to the element.' },
 				disabled: { name: 'disabled', default: 'false' },
@@ -85,7 +85,7 @@ export default defineLibrary({
 		{ id: 'checkbox', name: 'Checkbox', docs: `${d}/checkbox`, api: {
 			style: 'props',
 			parts: ['Checkbox.Root'],
-			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/src/lib/content/api-reference/checkbox.api.ts',
+			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/src/lib/content/api-reference/checkbox.api.ts',
 			props: {
 				checked: { name: 'checked', bindable: true, default: 'false' },
 				onCheckedChange: { name: 'onCheckedChange' },
@@ -101,7 +101,7 @@ export default defineLibrary({
 		{ id: 'collapsible', name: 'Collapsible', docs: `${d}/collapsible`, api: {
 			style: 'compound',
 			parts: ['Collapsible.Root', 'Collapsible.Trigger', 'Collapsible.Content'],
-			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/src/lib/content/api-reference/collapsible.api.ts',
+			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/src/lib/content/api-reference/collapsible.api.ts',
 			props: {
 				open: { name: 'open', on: 'Collapsible.Root', bindable: true, default: 'false' },
 				onOpenChange: { name: 'onOpenChange', on: 'Collapsible.Root' },
@@ -111,7 +111,7 @@ export default defineLibrary({
 		{ id: 'combobox', name: 'Combobox', docs: `${d}/combobox`, api: {
 			style: 'compound',
 			parts: ['Combobox.Root', 'Combobox.Input', 'Combobox.Trigger', 'Combobox.Portal', 'Combobox.Content', 'Combobox.Item'],
-			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/src/lib/content/api-reference/combobox.api.ts',
+			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/src/lib/content/api-reference/combobox.api.ts',
 			props: {
 				value: { name: 'value', on: 'Combobox.Root', bindable: true, notes: 'A string, or a string array when type is multiple.' },
 				onValueChange: { name: 'onValueChange', on: 'Combobox.Root' },
@@ -132,7 +132,7 @@ export default defineLibrary({
 		{ id: 'date-picker', name: 'Date Picker', docs: `${d}/date-picker`, api: {
 			style: 'compound',
 			parts: ['DatePicker.Root', 'DatePicker.Input', 'DatePicker.Segment', 'DatePicker.Trigger', 'DatePicker.Content', 'DatePicker.Calendar'],
-			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/src/lib/content/api-reference/date-picker.api.ts',
+			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/src/lib/content/api-reference/date-picker.api.ts',
 			props: {
 				value: { name: 'value', on: 'DatePicker.Root', bindable: true, notes: 'A DateValue from @internationalized/date.' },
 				onValueChange: { name: 'onValueChange', on: 'DatePicker.Root' },
@@ -150,7 +150,7 @@ export default defineLibrary({
 		{ id: 'dialog', name: 'Dialog', docs: `${d}/dialog`, api: {
 			style: 'compound',
 			parts: ['Dialog.Root', 'Dialog.Trigger', 'Dialog.Portal', 'Dialog.Overlay', 'Dialog.Content', 'Dialog.Title', 'Dialog.Description', 'Dialog.Close'],
-			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/src/lib/content/api-reference/dialog.api.ts',
+			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/src/lib/content/api-reference/dialog.api.ts',
 			props: {
 				open: { name: 'open', on: 'Dialog.Root', bindable: true, default: 'false' },
 				onOpenChange: { name: 'onOpenChange', on: 'Dialog.Root' },
@@ -166,7 +166,7 @@ export default defineLibrary({
 		{ id: 'dropdown-menu', name: 'Dropdown Menu', docs: `${d}/dropdown-menu`, api: {
 			style: 'compound',
 			parts: ['DropdownMenu.Root', 'DropdownMenu.Trigger', 'DropdownMenu.Portal', 'DropdownMenu.Content', 'DropdownMenu.Item'],
-			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/src/lib/content/api-reference/menu.api.ts',
+			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/src/lib/content/api-reference/menu.api.ts',
 			props: {
 				open: { name: 'open', on: 'DropdownMenu.Root', bindable: true, default: 'false' },
 				onOpenChange: { name: 'onOpenChange', on: 'DropdownMenu.Root' },
@@ -177,6 +177,8 @@ export default defineLibrary({
 				disabled: { name: 'disabled', on: 'DropdownMenu.Item', default: 'false', notes: 'DropdownMenu.Trigger also takes disabled.' },
 			},
 		} },
+		{ id: 'input', name: 'Input', docs: `${d}/input`, notes: 'Added in 2.23.' },
+		{ id: 'textarea', name: 'Textarea', docs: `${d}/textarea`, notes: 'Added in 2.23.' },
 		{ id: 'label', name: 'Label', docs: `${d}/label` },
 		{ id: 'hover-card', name: 'Link Preview', docs: `${d}/link-preview` },
 		{ id: 'menubar', name: 'Menubar', docs: `${d}/menubar` },
@@ -185,7 +187,7 @@ export default defineLibrary({
 		{ id: 'pagination', name: 'Pagination', docs: `${d}/pagination`, api: {
 			style: 'compound',
 			parts: ['Pagination.Root', 'Pagination.PrevButton', 'Pagination.Page', 'Pagination.NextButton'],
-			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/src/lib/content/api-reference/pagination.api.ts',
+			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/src/lib/content/api-reference/pagination.api.ts',
 			props: {
 				page: { name: 'page', on: 'Pagination.Root', bindable: true, default: '1' },
 				onPageChange: { name: 'onPageChange', on: 'Pagination.Root' },
@@ -199,7 +201,7 @@ export default defineLibrary({
 		{ id: 'popover', name: 'Popover', docs: `${d}/popover`, api: {
 			style: 'compound',
 			parts: ['Popover.Root', 'Popover.Trigger', 'Popover.Portal', 'Popover.Content', 'Popover.Arrow', 'Popover.Close'],
-			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/src/lib/content/api-reference/popover.api.ts',
+			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/src/lib/content/api-reference/popover.api.ts',
 			props: {
 				open: { name: 'open', on: 'Popover.Root', bindable: true, default: 'false' },
 				onOpenChange: { name: 'onOpenChange', on: 'Popover.Root' },
@@ -214,7 +216,7 @@ export default defineLibrary({
 		{ id: 'progress', name: 'Progress', docs: `${d}/progress`, api: {
 			style: 'props',
 			parts: ['Progress.Root'],
-			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/src/lib/content/api-reference/progress.api.ts',
+			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/src/lib/content/api-reference/progress.api.ts',
 			props: {
 				value: { name: 'value', default: '0' },
 				max: { name: 'max', default: '100', notes: 'There is also min, default 0.' },
@@ -227,7 +229,7 @@ export default defineLibrary({
 		{ id: 'radio-group', name: 'Radio Group', docs: `${d}/radio-group`, api: {
 			style: 'compound',
 			parts: ['RadioGroup.Root', 'RadioGroup.Item'],
-			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/src/lib/content/api-reference/radio-group.api.ts',
+			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/src/lib/content/api-reference/radio-group.api.ts',
 			props: {
 				value: { name: 'value', on: 'RadioGroup.Root', bindable: true },
 				onValueChange: { name: 'onValueChange', on: 'RadioGroup.Root' },
@@ -244,7 +246,7 @@ export default defineLibrary({
 		{ id: 'select', name: 'Select', docs: `${d}/select`, api: {
 			style: 'compound',
 			parts: ['Select.Root', 'Select.Trigger', 'Select.Value', 'Select.Portal', 'Select.Content', 'Select.Viewport', 'Select.Item'],
-			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/src/lib/content/api-reference/select.api.ts',
+			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/src/lib/content/api-reference/select.api.ts',
 			props: {
 				value: { name: 'value', on: 'Select.Root', bindable: true, notes: 'A string, or a string array when type is multiple.' },
 				onValueChange: { name: 'onValueChange', on: 'Select.Root' },
@@ -264,7 +266,7 @@ export default defineLibrary({
 		{ id: 'separator', name: 'Separator', docs: `${d}/separator`, api: {
 			style: 'props',
 			parts: ['Separator.Root'],
-			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/src/lib/content/api-reference/separator.api.ts',
+			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/src/lib/content/api-reference/separator.api.ts',
 			props: {
 				orientation: { name: 'orientation', values: ['horizontal', 'vertical'], default: 'horizontal' },
 				decorative: { name: 'decorative', default: 'false' },
@@ -274,7 +276,7 @@ export default defineLibrary({
 		{ id: 'slider', name: 'Slider', docs: `${d}/slider`, api: {
 			style: 'compound',
 			parts: ['Slider.Root', 'Slider.Range', 'Slider.Thumb'],
-			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/src/lib/content/api-reference/slider.api.ts',
+			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/src/lib/content/api-reference/slider.api.ts',
 			props: {
 				value: { name: 'value', on: 'Slider.Root', bindable: true, default: '0', notes: 'A number array when type is multiple.' },
 				onValueChange: { name: 'onValueChange', on: 'Slider.Root' },
@@ -291,7 +293,7 @@ export default defineLibrary({
 		{ id: 'switch', name: 'Switch', docs: `${d}/switch`, api: {
 			style: 'compound',
 			parts: ['Switch.Root', 'Switch.Thumb'],
-			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/src/lib/content/api-reference/switch.api.ts',
+			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/src/lib/content/api-reference/switch.api.ts',
 			props: {
 				checked: { name: 'checked', on: 'Switch.Root', bindable: true, default: 'false' },
 				onCheckedChange: { name: 'onCheckedChange', on: 'Switch.Root' },
@@ -306,7 +308,7 @@ export default defineLibrary({
 		{ id: 'tabs', name: 'Tabs', docs: `${d}/tabs`, api: {
 			style: 'compound',
 			parts: ['Tabs.Root', 'Tabs.List', 'Tabs.Trigger', 'Tabs.Content'],
-			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/src/lib/content/api-reference/tabs.api.ts',
+			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/src/lib/content/api-reference/tabs.api.ts',
 			props: {
 				value: { name: 'value', on: 'Tabs.Root', bindable: true },
 				onValueChange: { name: 'onValueChange', on: 'Tabs.Root' },
@@ -322,7 +324,7 @@ export default defineLibrary({
 		{ id: 'toggle', name: 'Toggle', docs: `${d}/toggle`, api: {
 			style: 'props',
 			parts: ['Toggle.Root'],
-			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/src/lib/content/api-reference/toggle.api.ts',
+			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/src/lib/content/api-reference/toggle.api.ts',
 			props: {
 				pressed: { name: 'pressed', bindable: true, default: 'false' },
 				onPressedChange: { name: 'onPressedChange' },
@@ -336,7 +338,7 @@ export default defineLibrary({
 		{ id: 'tooltip', name: 'Tooltip', docs: `${d}/tooltip`, api: {
 			style: 'compound',
 			parts: ['Tooltip.Provider', 'Tooltip.Root', 'Tooltip.Trigger', 'Tooltip.Portal', 'Tooltip.Content', 'Tooltip.Arrow'],
-			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/src/lib/content/api-reference/tooltip.api.ts',
+			source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/src/lib/content/api-reference/tooltip.api.ts',
 			props: {
 				content: { name: 'Tooltip.Content', notes: 'A part, not a prop.' },
 				placement: { name: 'side', on: 'Tooltip.Content', values: ['top', 'bottom', 'left', 'right'], default: 'top', notes: 'Fine-tune with align.' },
@@ -355,28 +357,29 @@ export default defineLibrary({
 	ai: {
 		status: 'welcomes',
 		summary:
-			'The docs have a dedicated LLMs page: every docs page has an llms.txt variant, plus a root index and a full-docs llms.txt. No AGENTS.md, MCP server or AI clause in CONTRIBUTING was found.',
+			'The docs have a dedicated LLMs page: every docs page has an llms.txt variant, plus a root index and a full-docs llms.txt. Since 2.23 an experimental agent export lets AI agents and WebMCP browsers drive the components. No AGENTS.md, MCP server or AI clause in CONTRIBUTING was found.',
 		sources: [
 			'https://bits-ui.com/docs/llms',
 			'https://github.com/huntabyte/bits-ui/blob/main/docs/content/llms.md',
 			'https://github.com/huntabyte/bits-ui/blob/main/CONTRIBUTING.md',
+			'https://bits-ui.com/docs/agents/overview',
 		],
 		llmsTxt: 'https://bits-ui.com/llms.txt',
 	},
 	conventions: {
-		'events': { value: 'callback props: `onOpenChange`, `onValueChange`, `onclick`', notes: 'DOM event handlers are passed like any other attribute and merged with the internal ones.', source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/content/child-snippet.md' },
-		'binding': { value: '`bind:open` / `bind:value` / `bind:checked`, or a function binding', source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/content/state-management.md' },
-		'ref': { value: '`bind:ref`', notes: 'Every part that renders an element exposes it.', source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/content/ref.md' },
-		'class': { value: '`class` and `style` go on the rendered element; no library classes', source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/content/styling.md' },
-		'rest-props': { value: 'forwarded to the element each part renders', source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/content/child-snippet.md' },
-		'render-delegation': { value: '`child` snippet: spread its `props` onto your own element', source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/content/child-snippet.md' },
-		'composition': { value: 'compound parts (`Dialog.Root`, `Dialog.Trigger`, `Dialog.Content`...)', source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.20.4/docs/content/components/dialog.md' },
+		'events': { value: 'callback props: `onOpenChange`, `onValueChange`, `onclick`', notes: 'DOM event handlers are passed like any other attribute and merged with the internal ones.', source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/content/child-snippet.md' },
+		'binding': { value: '`bind:open` / `bind:value` / `bind:checked`, or a function binding', source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/content/state-management.md' },
+		'ref': { value: '`bind:ref`', notes: 'Every part that renders an element exposes it.', source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/content/ref.md' },
+		'class': { value: '`class` and `style` go on the rendered element; no library classes', source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/content/styling.md' },
+		'rest-props': { value: 'forwarded to the element each part renders', source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/content/child-snippet.md' },
+		'render-delegation': { value: '`child` snippet: spread its `props` onto your own element', source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/content/child-snippet.md' },
+		'composition': { value: 'compound parts (`Dialog.Root`, `Dialog.Trigger`, `Dialog.Content`...)', source: 'https://github.com/huntabyte/bits-ui/blob/bits-ui@2.24.3/docs/content/components/dialog.md' },
 	},
 	maintenance: {
-		lastRelease: { version: '2.22.0', date: '2026-11-21' },
-		lastCommit: '2026-11-21',
-		checked: '2026-11-24',
+		lastRelease: { version: '2.24.3', date: '2026-12-19' },
+		lastCommit: '2026-12-23',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/bits-ui', 'https://github.com/huntabyte/bits-ui'],
 	},
-	lastVerified: '2026-11-22',
+	lastVerified: '2026-12-24',
 })

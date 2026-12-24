@@ -19,7 +19,7 @@ export default defineTool({
 		peerRange: '^5.0.0',
 		runes: true,
 	},
-	version: '2.0.1',
+	version: '2.1.0',
 	components: ['map'],
 	usedBy: [],
 	ai: {
@@ -35,12 +35,12 @@ export default defineTool({
 			'Say in each pull request how much of it was AI-assisted and what you checked by hand. In bug reports, describe the symptoms you see rather than pasting an AI-generated diagnosis.',
 	},
 	maintenance: {
-		lastRelease: { version: '2.0.1', date: '2026-09-25' },
-		lastCommit: '2026-10-02',
-		checked: '2026-11-24',
+		lastRelease: { version: '2.1.0', date: '2026-11-28' },
+		lastCommit: '2026-11-27',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/svelte-maplibre', 'https://github.com/dimfeld/svelte-maplibre'],
 	},
-	lastVerified: '2026-11-23',
+	lastVerified: '2026-12-24',
 	notes: [
 		'maplibre-gl (^6.7.0) is a regular dependency, so it is installed with the package. With Vite you import the MapLibre worker URL and pass it to setWorkerUrl before the first map is created (see the README).',
 		'2.0.0 moved to MapLibre GL JS 6 and dropped 4 and 5. The 1.x line also declares a Svelte ^5.0.0 peer range; 0.9.x accepted Svelte 3, 4 and 5.',

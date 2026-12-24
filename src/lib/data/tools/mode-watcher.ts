@@ -23,6 +23,11 @@ export default defineTool({
 	components: ['theme-switcher'],
 	usedBy: [
 		{
+			library: 'material-svelte',
+			how: 'Its Sonner component reads the current mode from mode-watcher.',
+			source: 'https://github.com/olegpolin/material-svelte/blob/main/src/lib/registry/ui/sonner/sonner.svelte',
+		},
+		{
 			library: 'neobrutalism-svelte',
 			how: 'Its Sonner component reads the current mode from mode-watcher.',
 			source: 'https://github.com/olegpolin/neobrutalism-svelte/blob/main/src/lib/registry/ui/sonner/sonner.svelte',

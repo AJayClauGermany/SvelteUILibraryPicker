@@ -3,8 +3,8 @@ import { defineLibrary } from '../schema'
 // Ark's own llms.txt uses the `/svelte/docs/<slug>` form for Svelte-specific links.
 const c = 'https://ark-ui.com/svelte/docs/components'
 const u = 'https://ark-ui.com/svelte/docs/utilities'
-// Source at the @ark-ui/svelte@5.25.1 release commit.
-const src = 'https://github.com/chakra-ui/ark/blob/9f342015959e69e4cd0c407f3d8fa2fe9e1f34aa'
+// Source at the @ark-ui/svelte@5.25.4 release commit.
+const src = 'https://github.com/chakra-ui/ark/blob/8ba3f39d38cc5dfcd9b0b7c0f0135911d0e8e215'
 const types = `${src}/website/src/content/types/svelte`
 const comp = `${src}/packages/svelte/src/lib/components`
 
@@ -26,7 +26,7 @@ export default defineLibrary({
 		peerRange: '>=5.29.0',
 		runes: true,
 	},
-	version: '5.25.1',
+	version: '5.25.4',
 	styling: ['headless'],
 	dependencies: [],
 	features: ['typescript', 'accessibility', 'i18n', 'rtl', 'forms'],
@@ -607,7 +607,19 @@ export default defineLibrary({
 			docs: `${c}/tree-view`,
 			notes: 'A JSON Tree View utility is also available.',
 		},
+		{
+			id: 'deferred-render',
+			name: 'Client Only',
+			docs: `${u}/client-only`,
+			notes: 'Renders children only in the browser, with an optional fallback.',
+		},
 		{ id: 'focus-trap', name: 'Focus Trap', docs: `${u}/focus-trap` },
+		{
+			id: 'format',
+			name: 'Format',
+			docs: `${u}/format-number`,
+			notes: 'Format.Number here; Format.Byte, Format.Time and Format.RelativeTime are documented on their own utility pages (format-byte, format-time, format-relative-time).',
+		},
 		{
 			id: 'hotkeys',
 			name: 'Hotkeys',
@@ -669,16 +681,16 @@ export default defineLibrary({
 		},
 	},
 	maintenance: {
-		lastRelease: { version: '5.25.2', date: '2026-11-23' },
-		lastCommit: '2026-11-23',
-		checked: '2026-11-24',
+		lastRelease: { version: '5.25.4', date: '2026-12-10' },
+		lastCommit: '2026-12-22',
+		checked: '2026-12-24',
 		sources: ['https://www.npmjs.com/package/@ark-ui/svelte', 'https://github.com/chakra-ui/ark'],
 	},
-	lastVerified: '2026-11-22',
+	lastVerified: '2026-12-24',
 	notes: [
 		'Headless: ships behaviour and accessibility only, so all styling is up to you.',
 		'The site chooses the framework with a selector stored in a cookie; /svelte/docs/... links (the form used in Ark\'s llms.txt) redirect to the shared /docs/... page, which may open on React until Svelte is selected.',
 		'A 6.0 pre-release is on the npm "next" tag; facts here describe the 5.x "latest" release.',
-		'Not mapped to a canonical id: Fieldset, Progress - Circular and Segment Group (noted on related entries), and utilities such as Client Only, Download Trigger, Environment, Format helpers, Frame, Highlight, JSON Tree View, Presence, Swap.',
+		'Documented components with no canonical id here: Progress - Circular, Segment Group, Download Trigger, Frame, Highlight, JSON Tree View, Presence, Swap. Fieldset is noted on the Field entry and Environment on the Locale entry.',
 	],
 })

@@ -68,7 +68,7 @@ export default defineLibrary({
 		{ id: 'drawer', name: 'NavigationDrawer', docs: c('navigation-drawers'), notes: 'Left or right side panel, modal or persistent; meant to hold app navigation, so it also covers the sidebar role.' },
 		{ id: 'progress', name: 'ProgressLinear / ProgressCircular', docs: c('progress-indicators'), notes: 'Determinate and indeterminate, linear and circular.' },
 		{ id: 'spinner', name: 'ProgressCircular', docs: c('progress-indicators'), notes: 'The indeterminate circular indicator.' },
-		{ id: 'badge', name: 'Chip', docs: c('chips'), notes: 'Filled or outlined, selectable and removable, with an optional icon.' },
+		{ id: 'chip', name: 'Chip', docs: c('chips'), notes: 'Filled or outlined, selectable and removable, with an optional icon.' },
 		{ id: 'tabs', name: 'Tabs', docs: c('tabs'), notes: 'Can also act as navigation links (the docs site header uses it that way).' },
 		{ id: 'card', name: 'Card', docs: c('cards') },
 		{ id: 'dropdown-menu', name: 'Menu', docs: c('menus') },
