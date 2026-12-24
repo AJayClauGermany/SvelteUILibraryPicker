@@ -108,22 +108,15 @@ function previewCode(themeOptions: ThemeOptions): Plugin {
 
 /**
  * Everything besides the preview's source that the highlighted output depends on: the
- * highlighter options, the installed packages (twoslash hovers show their types) and our
- * patches to them. Bump the version string when the cached format changes.
+ * highlighter options and the installed packages (twoslash hovers show their types). Bump the version string when the cached format changes.
  */
 function cacheSalt(highlighterOptions: unknown): string {
-	const hash = createHash('sha256')
+	return createHash('sha256')
 		.update('svp-code v1\0')
 		.update(`${process.cwd()}\0`)
 		.update(`${JSON.stringify(highlighterOptions)}\0`)
 		.update(readFileSync(new URL('./pnpm-lock.yaml', import.meta.url)))
-	const patches = fileURLToPath(new URL('./patches/', import.meta.url))
-	const files = readdirSync(patches, { recursive: true, withFileTypes: true })
-		.filter(entry => entry.isFile())
-		.map(entry => join(entry.parentPath, entry.name))
-		.sort()
-	for (const file of files) hash.update(`${file}\0`).update(readFileSync(file))
-	return hash.digest('hex')
+		.digest('hex')
 }
 
 /**

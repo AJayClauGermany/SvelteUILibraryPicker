@@ -1,7 +1,7 @@
 <!--
   Framework7's default theme "auto" picks Material on desktop and Android, iOS on iPhone and iPad.
   ./lib/F7App.svelte loads the CSS bundle and mounts App > View > Page as the install docs do.
-  Click the field and pick a start and an end date. It starts with a value: in 9.3.0 a datepicker
+  Click the field and pick a start and an end date. It starts with a value: in 9.4.0 a datepicker
   ListInput without one throws when Svelte re-runs its value effect.
   Docs: https://framework7.io/svelte/calendar.html
 -->
